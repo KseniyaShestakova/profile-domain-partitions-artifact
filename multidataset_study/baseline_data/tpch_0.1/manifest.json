@@ -1,0 +1,553 @@
+{
+  "dataset": "tpch_0.1",
+  "relationships": [
+    [
+      "lineitem",
+      "l_orderkey",
+      "orders",
+      "o_orderkey"
+    ],
+    [
+      "orders",
+      "o_custkey",
+      "customer",
+      "c_custkey"
+    ],
+    [
+      "partsupp",
+      "ps_suppkey",
+      "supplier",
+      "s_suppkey"
+    ],
+    [
+      "customer",
+      "c_nationkey",
+      "nation",
+      "n_nationkey"
+    ]
+  ],
+  "columns": {
+    "orders": [
+      "o_orderkey",
+      "o_custkey",
+      "o_orderdate",
+      "o_totalprice"
+    ],
+    "lineitem": [
+      "l_orderkey",
+      "l_quantity",
+      "l_discount"
+    ],
+    "customer": [
+      "c_custkey",
+      "c_nationkey",
+      "c_mktsegment"
+    ],
+    "supplier": [
+      "s_suppkey",
+      "s_acctbal"
+    ],
+    "partsupp": [
+      "ps_suppkey",
+      "ps_availqty"
+    ],
+    "nation": [
+      "n_nationkey",
+      "n_regionkey"
+    ]
+  },
+  "table_rows": {
+    "orders": 150000,
+    "lineitem": 600572,
+    "customer": 15000,
+    "supplier": 1000,
+    "partsupp": 80000,
+    "nation": 25
+  },
+  "category_encoding": {
+    "AUTOMOBILE": 0,
+    "BUILDING": 1,
+    "FURNITURE": 2,
+    "HOUSEHOLD": 3,
+    "MACHINERY": 4
+  },
+  "queries": [
+    {
+      "query": 0,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1993-01-01' AND l.l_quantity<=10",
+      "truth": 101462.0,
+      "exact_seconds": 0.016829541003971826,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=8401 AND l.l_quantity<=10"
+    },
+    {
+      "query": 1,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='AUTOMOBILE' AND o.o_totalprice>50000",
+      "truth": 25265.0,
+      "exact_seconds": 0.0034510640034568496,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=0 AND o.o_totalprice>50000"
+    },
+    {
+      "query": 2,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='AUTOMOBILE' AND l.l_discount>=0.00",
+      "truth": 119575.0,
+      "exact_seconds": 0.01930702699610265,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=0 AND l.l_discount>=0.00"
+    },
+    {
+      "query": 3,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>0 AND ps.ps_availqty>0",
+      "truth": 72960.0,
+      "exact_seconds": 0.001734256002237089,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>0 AND ps.ps_availqty>0"
+    },
+    {
+      "query": 4,
+      "template": "nation_customer_orders",
+      "sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=0 AND o.o_orderdate>=DATE '1993-01-01'",
+      "truth": 25526.0,
+      "exact_seconds": 0.005003985999792349,
+      "native_estimate": 6653.0,
+      "encoded_sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=0 AND o.o_orderdate>=8401"
+    },
+    {
+      "query": 5,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1994-01-01' AND l.l_quantity<=20",
+      "truth": 167389.0,
+      "exact_seconds": 0.020840309000050183,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=8766 AND l.l_quantity<=20"
+    },
+    {
+      "query": 6,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='BUILDING' AND o.o_totalprice>60000",
+      "truth": 25205.0,
+      "exact_seconds": 0.004561478999676183,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=1 AND o.o_totalprice>60000"
+    },
+    {
+      "query": 7,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='BUILDING' AND l.l_discount>=0.01",
+      "truth": 113854.0,
+      "exact_seconds": 0.025706847998662852,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=1 AND l.l_discount>=0.01"
+    },
+    {
+      "query": 8,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>1000 AND ps.ps_availqty>500",
+      "truth": 61889.0,
+      "exact_seconds": 0.0020979640030418523,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>1000 AND ps.ps_availqty>500"
+    },
+    {
+      "query": 9,
+      "template": "nation_customer_orders",
+      "sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=1 AND o.o_orderdate>=DATE '1994-01-01'",
+      "truth": 20692.0,
+      "exact_seconds": 0.004780038994795177,
+      "native_estimate": 6653.0,
+      "encoded_sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=1 AND o.o_orderdate>=8766"
+    },
+    {
+      "query": 10,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1995-01-01' AND l.l_quantity<=30",
+      "truth": 196385.0,
+      "exact_seconds": 0.015718825998192187,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=9131 AND l.l_quantity<=30"
+    },
+    {
+      "query": 11,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='FURNITURE' AND o.o_totalprice>70000",
+      "truth": 22186.0,
+      "exact_seconds": 0.003264572995249182,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=2 AND o.o_totalprice>70000"
+    },
+    {
+      "query": 12,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='FURNITURE' AND l.l_discount>=0.02",
+      "truth": 95495.0,
+      "exact_seconds": 0.018917139001132455,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=2 AND l.l_discount>=0.02"
+    },
+    {
+      "query": 13,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>2000 AND ps.ps_availqty>1000",
+      "truth": 52132.0,
+      "exact_seconds": 0.0017917820005095564,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>2000 AND ps.ps_availqty>1000"
+    },
+    {
+      "query": 14,
+      "template": "nation_customer_orders",
+      "sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=2 AND o.o_orderdate>=DATE '1995-01-01'",
+      "truth": 16432.0,
+      "exact_seconds": 0.003629934995842632,
+      "native_estimate": 6653.0,
+      "encoded_sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=2 AND o.o_orderdate>=9131"
+    },
+    {
+      "query": 15,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1996-01-01' AND l.l_quantity<=40",
+      "truth": 188286.0,
+      "exact_seconds": 0.014577052999811713,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=9496 AND l.l_quantity<=40"
+    },
+    {
+      "query": 16,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='MACHINERY' AND o.o_totalprice>80000",
+      "truth": 21962.0,
+      "exact_seconds": 0.0032380440025008284,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=4 AND o.o_totalprice>80000"
+    },
+    {
+      "query": 17,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='MACHINERY' AND l.l_discount>=0.03",
+      "truth": 88348.0,
+      "exact_seconds": 0.019021225998585578,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=4 AND l.l_discount>=0.03"
+    },
+    {
+      "query": 18,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>3000 AND ps.ps_availqty>1500",
+      "truth": 42256.0,
+      "exact_seconds": 0.0016923820003285073,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>3000 AND ps.ps_availqty>1500"
+    },
+    {
+      "query": 19,
+      "template": "nation_customer_orders",
+      "sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=3 AND o.o_orderdate>=DATE '1996-01-01'",
+      "truth": 11736.0,
+      "exact_seconds": 0.0037796109972987324,
+      "native_estimate": 6653.0,
+      "encoded_sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=3 AND o.o_orderdate>=9496"
+    },
+    {
+      "query": 20,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1997-01-01' AND l.l_quantity<=10",
+      "truth": 28964.0,
+      "exact_seconds": 0.009131571001489647,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=9862 AND l.l_quantity<=10"
+    },
+    {
+      "query": 21,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='HOUSEHOLD' AND o.o_totalprice>90000",
+      "truth": 20016.0,
+      "exact_seconds": 0.0032128449965966865,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=3 AND o.o_totalprice>90000"
+    },
+    {
+      "query": 22,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='HOUSEHOLD' AND l.l_discount>=0.04",
+      "truth": 75092.0,
+      "exact_seconds": 0.01652354899852071,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=3 AND l.l_discount>=0.04"
+    },
+    {
+      "query": 23,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>4000 AND ps.ps_availqty>2000",
+      "truth": 34752.0,
+      "exact_seconds": 0.0016465029984829016,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>4000 AND ps.ps_availqty>2000"
+    },
+    {
+      "query": 24,
+      "template": "nation_customer_orders",
+      "sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=4 AND o.o_orderdate>=DATE '1997-01-01'",
+      "truth": 7415.0,
+      "exact_seconds": 0.0033478289988124743,
+      "native_estimate": 6653.0,
+      "encoded_sql": "SELECT COUNT(*) FROM nation n,customer c,orders o WHERE n.n_nationkey=c.c_nationkey AND c.c_custkey=o.o_custkey AND n.n_regionkey=4 AND o.o_orderdate>=9862"
+    },
+    {
+      "query": 25,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1993-01-01' AND l.l_quantity<=20",
+      "truth": 203075.0,
+      "exact_seconds": 0.014118201004748698,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=8401 AND l.l_quantity<=20"
+    },
+    {
+      "query": 26,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='AUTOMOBILE' AND o.o_totalprice>100000",
+      "truth": 19239.0,
+      "exact_seconds": 0.00286672299989732,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=0 AND o.o_totalprice>100000"
+    },
+    {
+      "query": 27,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='AUTOMOBILE' AND l.l_discount>=0.05",
+      "truth": 65598.0,
+      "exact_seconds": 0.015543279994744807,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=0 AND l.l_discount>=0.05"
+    },
+    {
+      "query": 28,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>5000 AND ps.ps_availqty>2500",
+      "truth": 26771.0,
+      "exact_seconds": 0.0015488860008190386,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>5000 AND ps.ps_availqty>2500"
+    },
+    {
+      "query": 30,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1994-01-01' AND l.l_quantity<=30",
+      "truth": 251770.0,
+      "exact_seconds": 0.015384641003038269,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=8766 AND l.l_quantity<=30"
+    },
+    {
+      "query": 31,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='BUILDING' AND o.o_totalprice>110000",
+      "truth": 18901.0,
+      "exact_seconds": 0.0030277159967226908,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=1 AND o.o_totalprice>110000"
+    },
+    {
+      "query": 32,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='BUILDING' AND l.l_discount>=0.06",
+      "truth": 56897.0,
+      "exact_seconds": 0.01590941200265661,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=1 AND l.l_discount>=0.06"
+    },
+    {
+      "query": 33,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>6000 AND ps.ps_availqty>3000",
+      "truth": 20488.0,
+      "exact_seconds": 0.0017716310030664317,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>6000 AND ps.ps_availqty>3000"
+    },
+    {
+      "query": 35,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1995-01-01' AND l.l_quantity<=40",
+      "truth": 261869.0,
+      "exact_seconds": 0.016390917997341603,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=9131 AND l.l_quantity<=40"
+    },
+    {
+      "query": 36,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='FURNITURE' AND o.o_totalprice>120000",
+      "truth": 16413.0,
+      "exact_seconds": 0.00297069000225747,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=2 AND o.o_totalprice>120000"
+    },
+    {
+      "query": 37,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='FURNITURE' AND l.l_discount>=0.00",
+      "truth": 116577.0,
+      "exact_seconds": 0.018049018995952792,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=2 AND l.l_discount>=0.00"
+    },
+    {
+      "query": 38,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>7000 AND ps.ps_availqty>3500",
+      "truth": 13892.0,
+      "exact_seconds": 0.0014021750030224212,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>7000 AND ps.ps_availqty>3500"
+    },
+    {
+      "query": 40,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1996-01-01' AND l.l_quantity<=10",
+      "truth": 46955.0,
+      "exact_seconds": 0.009252374002244323,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=9496 AND l.l_quantity<=10"
+    },
+    {
+      "query": 41,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='MACHINERY' AND o.o_totalprice>130000",
+      "truth": 15889.0,
+      "exact_seconds": 0.002720893004152458,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=4 AND o.o_totalprice>130000"
+    },
+    {
+      "query": 42,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='MACHINERY' AND l.l_discount>=0.01",
+      "truth": 110325.0,
+      "exact_seconds": 0.018564947000413667,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=4 AND l.l_discount>=0.01"
+    },
+    {
+      "query": 43,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>8000 AND ps.ps_availqty>0",
+      "truth": 13920.0,
+      "exact_seconds": 0.001557289004267659,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>8000 AND ps.ps_availqty>0"
+    },
+    {
+      "query": 45,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1997-01-01' AND l.l_quantity<=20",
+      "truth": 57837.0,
+      "exact_seconds": 0.010525925004913006,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=9862 AND l.l_quantity<=20"
+    },
+    {
+      "query": 46,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='HOUSEHOLD' AND o.o_totalprice>140000",
+      "truth": 14225.0,
+      "exact_seconds": 0.002932772993517574,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=3 AND o.o_totalprice>140000"
+    },
+    {
+      "query": 47,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='HOUSEHOLD' AND l.l_discount>=0.02",
+      "truth": 96559.0,
+      "exact_seconds": 0.01909772100043483,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=3 AND l.l_discount>=0.02"
+    },
+    {
+      "query": 48,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>9000 AND ps.ps_availqty>500",
+      "truth": 7994.0,
+      "exact_seconds": 0.0015817659950698726,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>9000 AND ps.ps_availqty>500"
+    },
+    {
+      "query": 50,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1993-01-01' AND l.l_quantity<=30",
+      "truth": 305470.0,
+      "exact_seconds": 0.017005625006277114,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=8401 AND l.l_quantity<=30"
+    },
+    {
+      "query": 51,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='AUTOMOBILE' AND o.o_totalprice>150000",
+      "truth": 13387.0,
+      "exact_seconds": 0.0029569999969680794,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=0 AND o.o_totalprice>150000"
+    },
+    {
+      "query": 52,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='AUTOMOBILE' AND l.l_discount>=0.03",
+      "truth": 87255.0,
+      "exact_seconds": 0.017827896001108456,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=0 AND l.l_discount>=0.03"
+    },
+    {
+      "query": 53,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>10000 AND ps.ps_availqty>1000",
+      "truth": 0.0,
+      "exact_seconds": 0.0014525700025842525,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>10000 AND ps.ps_availqty>1000"
+    },
+    {
+      "query": 55,
+      "template": "orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=DATE '1994-01-01' AND l.l_quantity<=40",
+      "truth": 335761.0,
+      "exact_seconds": 0.016045288000896107,
+      "native_estimate": 24193.0,
+      "encoded_sql": "SELECT COUNT(*) FROM orders o,lineitem l WHERE o.o_orderkey=l.l_orderkey AND o.o_orderdate>=8766 AND l.l_quantity<=40"
+    },
+    {
+      "query": 56,
+      "template": "customer_orders",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment='BUILDING' AND o.o_totalprice>160000",
+      "truth": 12695.0,
+      "exact_seconds": 0.002694673996302299,
+      "native_estimate": 8649.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o WHERE c.c_custkey=o.o_custkey AND c.c_mktsegment=1 AND o.o_totalprice>160000"
+    },
+    {
+      "query": 57,
+      "template": "customer_orders_lineitem",
+      "sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment='BUILDING' AND l.l_discount>=0.04",
+      "truth": 79691.0,
+      "exact_seconds": 0.016449276998173445,
+      "native_estimate": 34876.0,
+      "encoded_sql": "SELECT COUNT(*) FROM customer c,orders o,lineitem l WHERE c.c_custkey=o.o_custkey AND o.o_orderkey=l.l_orderkey AND c.c_mktsegment=1 AND l.l_discount>=0.04"
+    },
+    {
+      "query": 58,
+      "template": "supplier_partsupp",
+      "sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>11000 AND ps.ps_availqty>1500",
+      "truth": 0.0,
+      "exact_seconds": 0.002009791998716537,
+      "native_estimate": 2582.0,
+      "encoded_sql": "SELECT COUNT(*) FROM supplier s,partsupp ps WHERE s.s_suppkey=ps.ps_suppkey AND s.s_acctbal>11000 AND ps.ps_availqty>1500"
+    }
+  ]
+}

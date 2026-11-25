@@ -1,0 +1,93 @@
+{
+  "method": "BayesCard",
+  "source": {
+    "path": "multidataset_study/BayesCard",
+    "url": "https://github.com/wuziniu/BayesCard",
+    "commit": "a6ca7e2c1450930ab17e40269d149e7abeb3fd52",
+    "local_changes": ""
+  },
+  "source_archive_sha256": "0e9176c19f818f26dbf5c66027d1fc33471beefa14c9f7163c81cded20b5120d",
+  "track": "original-artifact-cli",
+  "stages": [
+    {
+      "name": "preprocess",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "imdb",
+        "--generate_hdf",
+        "--csv_path",
+        "/artifact/full_scale_benchmark/reproduction/data/imdb",
+        "--hdf_path",
+        "/artifact/full_scale_benchmark/results/bayescard_original_20261105/hdf"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/bayescard_original_20261105/source",
+      "status": "exited_successfully",
+      "dependency_path": null,
+      "log": "/artifact/full_scale_benchmark/results/bayescard_original_20261105/preprocess.log",
+      "wall_seconds": 84.478001042,
+      "exit_code": 0
+    },
+    {
+      "name": "train",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "imdb",
+        "--generate_models",
+        "--hdf_path",
+        "/artifact/full_scale_benchmark/results/bayescard_original_20261105/hdf",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/bayescard_original_20261105/models",
+        "--learning_algo",
+        "chow-liu",
+        "--max_parents",
+        "1",
+        "--sample_size",
+        "200000"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/bayescard_original_20261105/source",
+      "status": "exited_successfully",
+      "dependency_path": null,
+      "log": "/artifact/full_scale_benchmark/results/bayescard_original_20261105/train.log",
+      "wall_seconds": 136.870269667,
+      "exit_code": 0
+    },
+    {
+      "name": "infer",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "imdb",
+        "--evaluate_cardinalities",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/bayescard_original_20261105/models",
+        "--query_file_location",
+        "/artifact/full_scale_benchmark/results/bayescard_original_20261105/source/Benchmark/IMDB/job-light.sql",
+        "--learning_algo",
+        "chow-liu",
+        "--max_parents",
+        "1",
+        "--infer_algo",
+        "exact-jit"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/bayescard_original_20261105/source",
+      "status": "exited_successfully",
+      "dependency_path": null,
+      "log": "/artifact/full_scale_benchmark/results/bayescard_original_20261105/infer.log",
+      "wall_seconds": 2.160650583000006,
+      "exit_code": 0
+    }
+  ],
+  "timing_scope": "whole CLI stage wall time including interpreter/import/serialization",
+  "coverage_verified": false,
+  "paper_reproduction_complete": false,
+  "notes": [
+    "No estimator monkeypatches.",
+    "DeepDB inference here is interpreted; generated C++ still required for optimized latency.",
+    "CLI exit success alone does not establish query coverage."
+  ]
+}

@@ -1,0 +1,36 @@
+# One portable CPU implementation on all platforms; no external BLAS dependency.
+option(CARDEST_FETCH_EIGEN "Download pinned Eigen if no installation is found" OFF)
+set(CARDEST_EIGEN_INCLUDE_DIR "" CACHE PATH "Optional directory containing Eigen/Core")
+# Clear obsolete cached backend options when upgrading an existing build.
+unset(CARDEST_NUMERICS CACHE)
+unset(CARDEST_EIGEN_USE_BLAS CACHE)
+find_package(Eigen3 3.4 QUIET NO_MODULE)
+if(NOT TARGET Eigen3::Eigen)
+  if(CARDEST_EIGEN_INCLUDE_DIR)
+    set(_eigen_root "${CARDEST_EIGEN_INCLUDE_DIR}")
+  elseif(CARDEST_FETCH_EIGEN)
+    include(FetchContent)
+    if(POLICY CMP0135)
+      cmake_policy(SET CMP0135 NEW)
+    endif()
+    FetchContent_Declare(cardest_eigen
+      URL https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+      URL_HASH SHA256=8586084f71f9bde545ee7fa6d00288b264a2b7ac3607b974e54d13e7162c1c72
+      SOURCE_SUBDIR cardest-headers-only)
+    FetchContent_MakeAvailable(cardest_eigen)
+    set(_eigen_root "${cardest_eigen_SOURCE_DIR}")
+  else()
+    message(FATAL_ERROR "Install Eigen >=3.4 (Eigen3_DIR/CMAKE_PREFIX_PATH), or enable CARDEST_FETCH_EIGEN.")
+  endif()
+  if(NOT EXISTS "${_eigen_root}/Eigen/Core")
+    message(FATAL_ERROR "Eigen headers not found in ${_eigen_root}")
+  endif()
+  add_library(cardest_eigen_headers INTERFACE)
+  target_include_directories(cardest_eigen_headers SYSTEM INTERFACE "${_eigen_root}")
+  add_library(Eigen3::Eigen ALIAS cardest_eigen_headers)
+endif()
+target_sources(cardest PRIVATE src/numerics/eigen.cpp)
+target_link_libraries(cardest PRIVATE Eigen3::Eigen)
+# Avoid hidden Eigen OpenMP pools when embedded in another application.
+target_compile_definitions(cardest PRIVATE EIGEN_DONT_PARALLELIZE)
+message(STATUS "Cardest numerical backend: Eigen")

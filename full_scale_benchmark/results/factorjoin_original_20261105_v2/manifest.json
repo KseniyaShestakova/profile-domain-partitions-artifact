@@ -1,0 +1,109 @@
+{
+  "method": "FactorJoin",
+  "source": {
+    "path": "certification_50pct/FactorJoin",
+    "url": "https://github.com/wuziniu/FactorJoin.git",
+    "commit": "b1ba71475c5e505dc2ca80681a529a539f2eda9f",
+    "local_changes": ""
+  },
+  "source_archive_sha256": "41f9acbf38a978d178144edf4a70e6723af1225eb50a3e25f734646a74f74475",
+  "track": "original-artifact-cli",
+  "stages": [
+    {
+      "name": "preprocess",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "stats",
+        "--preprocess_data",
+        "--data_folder",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/data"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/source",
+      "status": "exited_successfully",
+      "wall_seconds": 138.362290292,
+      "exit_code": 0
+    },
+    {
+      "name": "train",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "stats",
+        "--generate_models",
+        "--data_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/data/{}.csv",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/models",
+        "--n_dim_dist",
+        "2",
+        "--n_bins",
+        "200",
+        "--bucket_method",
+        "greedy"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/source",
+      "status": "failed",
+      "wall_seconds": 27.024503957999997,
+      "exit_code": 1
+    },
+    {
+      "name": "train",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "stats",
+        "--generate_models",
+        "--data_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/data/{}.csv",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/models",
+        "--n_dim_dist",
+        "2",
+        "--n_bins",
+        "200",
+        "--bucket_method",
+        "greedy"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/source",
+      "status": "exited_successfully",
+      "dependency_path": "/artifact/full_scale_benchmark/reproduction/deps_factorjoin",
+      "log": "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/train.retry1.log",
+      "wall_seconds": 30.146944042,
+      "exit_code": 0
+    },
+    {
+      "name": "infer",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "stats",
+        "--evaluate",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/models/model_stats_greedy_200.pkl",
+        "--query_file_location",
+        "/artifact/real_ce_benchmark/archived/stats_CEB_sub_queries.sql",
+        "--save_folder",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/models"
+      ],
+      "cwd": "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/source",
+      "status": "exited_successfully",
+      "dependency_path": "/artifact/full_scale_benchmark/reproduction/deps_factorjoin",
+      "log": "/artifact/full_scale_benchmark/results/factorjoin_original_20261105_v2/infer.log",
+      "wall_seconds": 11.458970124999997,
+      "exit_code": 0
+    }
+  ],
+  "timing_scope": "whole CLI stage wall time including interpreter/import/serialization",
+  "coverage_verified": false,
+  "paper_reproduction_complete": false,
+  "notes": [
+    "No estimator monkeypatches.",
+    "DeepDB inference here is interpreted; generated C++ still required for optimized latency.",
+    "CLI exit success alone does not establish query coverage."
+  ]
+}

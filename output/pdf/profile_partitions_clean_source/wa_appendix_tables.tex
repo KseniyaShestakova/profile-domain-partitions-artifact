@@ -1,0 +1,98 @@
+\section{Workload-Aware Sampling and Historical Ablations}\label{app:wa}
+This appendix retains the workload-aware (WA) variant and its historical results. The main experiments use data-only Block and conditional counts (CC). All relocated measurements are unchanged; no experiments were rerun.
+\subsection{Construction and Information Access}
+
+WA crosses the block tuple with the truth signature of up to 24 training local conjunctions per table. The training inputs are predicates, not join-answer labels. The experiments use even-indexed queries for these signatures. If a filtered-cell event is constant inside each retained stratum, its weighted total is exact: an included stratum contributes $m_gN_g/m_g=N_g$. Coarsening or a new predicate can break this property. Odd-index instances may share predicates and templates with training queries; they are not a general unseen-template test.
+
+
+WA directly uses filters from the target workload. Block and CC do not use training predicates or target answer labels, although the retained schema projection is benchmark-specific. These variants do not receive identical information.
+
+\subsection{Accuracy, Latency, and Construction}
+Tables~\ref{tab:wa-prep} and~\ref{tab:wa-accuracy} collect the WA rows removed from the mixed baseline tables. Serialized state excludes RSS and construction peaks; historical construction costs exclude the offline compaction pass. Full-query CE quantiles use the saved successful-query cohort.
+\begin{table*}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Workload-aware sampling: historical preprocessing time (s) and compact serialized inference state (MiB). Original build boundaries and timing cohorts are retained.}\label{tab:wa-prep}
+\fitwidth{\textwidth}{\begin{tabular}{lrr}\toprule
+Dataset & Prep. (s) & State (MiB) \\
+\midrule
+STATS-CEB & 2.218 & 3.465 \\
+IMDb 1\% & 0.341 & 1.426 \\
+Full IMDb & 7.584 & 1.737 \\
+Financial & 0.611 & 1.861 \\
+TPC-H .01 & 0.172 & 0.952 \\
+TPC-H .1 & 0.660 & 1.346 \\
+TPC-DS 1 & 8.315 & 4.182 \\
+\bottomrule\end{tabular}}\end{table*}
+\begin{table*}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Workload-aware sampling: full-query CE latency (ms) and P50/P95/P99 q-error on all seven datasets. Values are unchanged from the original baseline comparison.}\label{tab:wa-accuracy}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{2}{c}{CE (ms)} & \multicolumn{3}{c}{q-error}\\
+Dataset & Mean & Median & P50 & P95 & P99\\
+\midrule
+STATS-CEB & 0.123 & 0.117 & 1.144 & 5.077 & 17.12 \\
+IMDb 1\% & 0.080 & 0.080 & 1.036 & 2.781 & 11.12 \\
+Full IMDb & 0.076 & 0.075 & 1.072 & 1.826 & 15.68 \\
+Financial & 0.032 & 0.033 & 1.007 & 1.256 & 1.898 \\
+TPC-H .01 & 0.036 & 0.031 & 1.006 & 1.023 & 1.026 \\
+TPC-H .1 & 0.044 & 0.042 & 1.007 & 1.021 & 1.026 \\
+TPC-DS 1 & 0.038 & 0.035 & 1.004 & 1.040 & 1.054 \\
+\bottomrule\end{tabular}}\end{table*}
+
+On full IMDb, WA and CC both give median/P95/P99 q-errors 1.072/1.826/15.68, compared with Block at 1.128/705.600/515962. Their median CE times are 0.075, 0.011, and 0.094 ms, respectively. Compact Block, WA, and CC occupy 1.733, 1.737, and 24.456 MiB. On STATS, WA gives 1.144/5.077/17.12, while Block and CC both give 1.153/3.244/13.57. Workload information does not uniformly improve tails.
+\clearpage
+\subsection{Historical Partition-Plus-Sampling Ablation}
+Table~\ref{tab:ablation} compares complete partition-plus-count pipelines. Serial V-optimal uses CC, whereas the four historical configurations use WA, so their differences do not isolate partition construction. On full IMDb, frequency P95 is 12.730 versus 1.826 with degree augmentation; on STATS, rank 32 reaches 2.333 while degree-preserving gives 5.077. No configuration wins every cell. These are single-seed measurements, and partition changes alter sampling strata, so this does not isolate deterministic partition error with a fixed sample.
+\begin{table*}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Real-data partition-plus-sampling ablation (TPC results: Table~\ref{tab:tpc-ablation}, this appendix): median/P95/P99 q-error per configuration. Native configurations use $K\le64$, 8,192 fallback rows/table and seed 17. The four historical columns use WA strata; Serial V-optimal (F,F) uses CC with block-stratified fallback and is a separate complete-pipeline comparison. Rank 32 uses a rank-32 embedding without degree preservation. Actual sampled rows can change with partitions. PostgreSQL is an external full-pipeline reference, with default statistics target 100, and is not a partition ablation.}\label{tab:ablation}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrrrrrrrrrrrrrrr}\toprule
+ & \multicolumn{3}{c}{frequency + heavy keys} & \multicolumn{3}{c}{Degree-preserving} & \multicolumn{3}{c}{Heavy-protected} & \multicolumn{3}{c}{Rank 32} & \multicolumn{3}{c}{Serial V-optimal (F,F), CC} & \multicolumn{3}{c}{PostgreSQL (external)}\\
+Dataset & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99\\\midrule
+% ABLATION_ROWS_START
+STATS-CEB & 1.499 & 8.813 & 38.06 & 1.144 & 5.077 & 17.12 & 1.097 & 3.798 & 7.634 & 1.175 & 2.333 & 3.008 & 1.266 & 3.953 & 33.06 & 10.60 & 3847.67 & 1462161 \\
+IMDb 1\% & 1.199 & 6.108 & 132.07 & 1.036 & 2.781 & 11.12 & 1.064 & 1.921 & 9.955 & 1.100 & 2.824 & 3222.66 & 1.168 & 2.577 & 24.66 & 1.987 & 14.57 & 39.47 \\
+Full IMDb & 1.452 & 12.730 & 24.85 & 1.072 & 1.826 & 15.68 & 1.136 & 2.934 & 30.10 & 1.120 & 2.145 & 28.18 & 1.174 & 2.007 & 16.58 & 2.349 & 15.28 & 40.09 \\
+Financial & 1.022 & 1.564 & 85.49 & 1.007 & 1.256 & 1.898 & 1.012 & 1.378 & 1.880 & 1.025 & 1.480 & 1.746 & 1.025 & 1.560 & 101.00 & 1.130 & 2.741 & 20.14 \\
+% ABLATION_ROWS_END
+\bottomrule\end{tabular}}\end{table*}
+\begin{table*}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{TPC partition-plus-sampling ablation: median/P95/P99 q-error per configuration. Native configurations use $K\le64$, 8,192 fallback rows/table and seed 17. The four historical columns use WA strata; Serial V-optimal (F,F) uses CC with block-stratified fallback and is a separate complete-pipeline comparison. Rank 32 uses a rank-32 embedding without degree preservation. Actual sampled rows can change with partitions. PostgreSQL is an external full-pipeline reference, with default statistics target 100, and is not a partition ablation.}\label{tab:tpc-ablation}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrrrrrrrrrrrrrrr}\toprule
+ & \multicolumn{3}{c}{frequency + heavy keys} & \multicolumn{3}{c}{Degree-preserving} & \multicolumn{3}{c}{Heavy-protected} & \multicolumn{3}{c}{Rank 32} & \multicolumn{3}{c}{Serial V-optimal (F,F), CC} & \multicolumn{3}{c}{PostgreSQL (external)}\\
+Dataset & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99 & P50 & P95 & P99\\\midrule
+% ABLATION_ROWS_START
+TPC-H .01 & 1.004 & 1.014 & 1.023 & 1.006 & 1.023 & 1.026 & 1.004 & 1.018 & 1.024 & 1.005 & 1.030 & 1.034 & 1.006 & 1.023 & 1.029 & 1.030 & 1.143 & 69.92 \\
+TPC-H .1 & 1.002 & 1.012 & 1.019 & 1.007 & 1.021 & 1.026 & 1.003 & 1.010 & 1.011 & 1.003 & 1.011 & 1.018 & 1.008 & 1.039 & 1.047 & 1.005 & 1.030 & 69.92 \\
+TPC-DS 1 & 1.009 & 1.239 & 1.250 & 1.004 & 1.040 & 1.054 & 1.005 & 1.047 & 1.074 & 1.004 & 1.047 & 1.103 & 1.012 & 1.072 & 1.336 & 1.080 & 41.34 & 41.98 \\
+% ABLATION_ROWS_END
+\bottomrule\end{tabular}}\end{table*}
+\clearpage
+\subsection{Shared-Engine Timings}
+Plan+CE includes optimizer search and intermediate estimates. Phase distributions need not add to E2E distributions. The ratios divide WA E2E by CC E2E on identical successful queries; values above one favor CC. Historical cross-cohort comparisons are descriptive.
+\begin{table*}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Workload-aware sampling: historical shared-engine timings (ms), with mean/P50/P95/P99 for each phase.}\label{tab:wa-e2e}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrrrrrrrrr}\toprule
+ & \multicolumn{4}{c}{Plan+CE (ms)} & \multicolumn{4}{c}{Execution (ms)} & \multicolumn{4}{c}{E2E (ms)}\\
+Dataset & Mean & P50 & P95 & P99 & Mean & P50 & P95 & P99 & Mean & P50 & P95 & P99\\
+\midrule
+STATS-CEB & 1.870 & 1.068 & 4.739 & 9.678 & 865.03 & 18.87 & 1301.44 & 25703 & 866.90 & 20.90 & 1302.41 & 25704 \\
+IMDb 1\% & 0.757 & 0.618 & 2.033 & 2.114 & 7.305 & 4.868 & 13.56 & 65.38 & 8.062 & 5.226 & 14.98 & 67.34 \\
+Full IMDb & 0.733 & 0.548 & 1.925 & 1.988 & 1063.57 & 417.49 & 2045.24 & 11356 & 1064.31 & 417.82 & 2046.69 & 11358 \\
+Financial & 0.167 & 0.178 & 0.239 & 0.258 & 6.799 & 0.658 & 19.70 & 21.38 & 6.966 & 0.887 & 19.84 & 21.57 \\
+TPC-H .01 & 0.146 & 0.126 & 0.247 & 0.279 & 0.828 & 0.584 & 1.494 & 1.558 & 0.974 & 0.740 & 1.727 & 1.807 \\
+TPC-H .1 & 0.178 & 0.145 & 0.295 & 0.313 & 6.486 & 3.079 & 14.22 & 15.21 & 6.664 & 3.334 & 14.47 & 15.48 \\
+TPC-DS 1 & 0.182 & 0.142 & 0.298 & 0.399 & 24.40 & 20.74 & 55.85 & 65.14 & 24.58 & 20.94 & 55.97 & 65.36 \\
+\bottomrule\end{tabular}}\end{table*}
+\begin{table*}[!htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Workload-aware sampling: paired WA/CC E2E ratios and successful timing/matched-query coverage. Ratios are aggregated per query, rather than computed from aggregate times.}\label{tab:wa-ratios}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
+Dataset & GMean & P50 & P95 & P99 & $n$/pairs\\
+\midrule
+STATS-CEB & 1.000 & 1.000 & 1.045 & 1.098 & 146/146 \\
+IMDb 1\% & 1.206 & 1.185 & 1.461 & 1.702 & 70/70 \\
+Full IMDb & 1.000 & 1.001 & 1.028 & 1.102 & 70/70 \\
+Financial & 1.130 & 1.105 & 1.352 & 1.463 & 106/106 \\
+TPC-H .01 & 1.113 & 1.085 & 1.358 & 1.853 & 53/53 \\
+TPC-H .1 & 1.118 & 1.113 & 1.253 & 1.389 & 53/53 \\
+TPC-DS 1 & 1.043 & 1.023 & 1.166 & 1.767 & 120/120 \\
+\bottomrule\end{tabular}}\end{table*}
+
+WA uses target-workload filter information to preserve selected distinctions without retaining a large joint dictionary; it needs a representative training workload. CC supports arbitrary constants on retained attributes when an eligible summary exists, paying in deployed bytes and potentially construction memory. A predicate outside summary coverage uses samples. Selection depends on memory, schema support, and available workload information.

@@ -1,0 +1,4859 @@
+{
+  "dataset": "tpch_0.1",
+  "method": "ours",
+  "status": "complete",
+  "rows": [
+    {
+      "index": 0,
+      "truth": 101462.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+      "estimate": 100253.04955382457,
+      "error": null,
+      "estimation_seconds": 5.0791999999910686e-05,
+      "estimation_timings": [
+        6.083299999981584e-05,
+        5.0791999999910686e-05,
+        4.875000000015284e-05
+      ],
+      "estimation_values": [
+        100253.04955382457,
+        100253.04955382457,
+        100253.04955382457
+      ],
+      "qerror": 1.0120589892432783,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00017491699999983013,
+          "execution_seconds": 0.005848542000000068,
+          "total_seconds": 0.006023458999999898,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"lineitem\" AS a1 CROSS JOIN \"orders\" AS a0) WHERE a1.\"l_quantity\" <= 10.0 AND a0.\"o_orderkey\"=a1.\"l_orderkey\" AND a0.\"o_orderdate\" >= 8401.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=10.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8401.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "l_orderkey = o_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "truth": 25265.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 50000.0",
+      "estimate": 23938.984667849087,
+      "error": null,
+      "estimation_seconds": 5.516599999988436e-05,
+      "estimation_timings": [
+        5.712500000010223e-05,
+        5.516599999988436e-05,
+        4.829200000000533e-05
+      ],
+      "estimation_values": [
+        23938.984667849087,
+        23938.984667849087,
+        23938.984667849087
+      ],
+      "qerror": 1.055391460855556,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00017154099999983075,
+          "execution_seconds": 0.002590749999999975,
+          "total_seconds": 0.0027622909999998058,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 50000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 0.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>50000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "truth": 119575.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0",
+      "estimate": 113594.9688274435,
+      "error": null,
+      "estimation_seconds": 8.204199999983786e-05,
+      "estimation_timings": [
+        8.204199999983786e-05,
+        8.237500000007891e-05,
+        8.104200000014217e-05
+      ],
+      "estimation_values": [
+        113594.9688274435,
+        113594.9688274435,
+        113594.9688274435
+      ],
+      "qerror": 1.0526434509757248,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003678339999999558,
+          "execution_seconds": 0.014996082999999993,
+          "total_seconds": 0.01536391699999995,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 0.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "truth": 72960.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 0.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0",
+      "estimate": 72959.99999999997,
+      "error": null,
+      "estimation_seconds": 4.4125000000061476e-05,
+      "estimation_timings": [
+        4.599999999999049e-05,
+        4.4125000000061476e-05,
+        4.354100000014682e-05
+      ],
+      "estimation_values": [
+        72959.99999999997,
+        72959.99999999997,
+        72959.99999999997
+      ],
+      "qerror": 1.0000000000000004,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00015241599999993305,
+          "execution_seconds": 0.001388083000000151,
+          "total_seconds": 0.001540499000000084,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 0.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>0.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "truth": 25526.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 0.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8401.0",
+      "estimate": 25196.168661273467,
+      "error": null,
+      "estimation_seconds": 5.733299999999275e-05,
+      "estimation_timings": [
+        6.07919999999762e-05,
+        5.654199999982623e-05,
+        5.733299999999275e-05
+      ],
+      "estimation_values": [
+        25196.168661273467,
+        25196.168661273467,
+        25196.168661273467
+      ],
+      "qerror": 1.0130905354365833,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0002418330000000246,
+          "execution_seconds": 0.003209042000000162,
+          "total_seconds": 0.0034508750000001864,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 0.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8401.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "nation",
+                            "Type": "Sequential Scan",
+                            "Projections": "n_nationkey",
+                            "Filters": "(CAST(n_regionkey AS DECIMAL(20,1)) = 0.0)",
+                            "Estimated Cardinality": "25"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "c_nationkey",
+                              "c_custkey"
+                            ],
+                            "Filters": "c_custkey<=14999",
+                            "Estimated Cardinality": "15000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "n_nationkey = c_nationkey",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8401.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "truth": 167389.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+      "estimate": 164930.22486906228,
+      "error": null,
+      "estimation_seconds": 5.88750000001248e-05,
+      "estimation_timings": [
+        7.487499999991876e-05,
+        5.88750000001248e-05,
+        5.312499999998721e-05
+      ],
+      "estimation_values": [
+        164930.22486906228,
+        164930.22486906228,
+        164930.22486906228
+      ],
+      "qerror": 1.0149079717370768,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0002251250000000482,
+          "execution_seconds": 0.009182000000000023,
+          "total_seconds": 0.009407125000000072,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8766.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=20.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "truth": 25205.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 60000.0",
+      "estimate": 25024.728656037885,
+      "error": null,
+      "estimation_seconds": 4.237500000003891e-05,
+      "estimation_timings": [
+        4.4999999999850715e-05,
+        4.237500000003891e-05,
+        4.0583999999954656e-05
+      ],
+      "estimation_values": [
+        25024.728656037885,
+        25024.728656037885,
+        25024.728656037885
+      ],
+      "qerror": 1.007203728217793,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00016558300000002468,
+          "execution_seconds": 0.002467333000000016,
+          "total_seconds": 0.0026329160000000407,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 60000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 1.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>60000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "truth": 113854.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01",
+      "estimate": 114189.14598758616,
+      "error": null,
+      "estimation_seconds": 8.295799999991083e-05,
+      "estimation_timings": [
+        8.387500000006654e-05,
+        8.295799999991083e-05,
+        7.587500000005853e-05
+      ],
+      "estimation_values": [
+        114189.14598758616,
+        114189.14598758616,
+        114189.14598758616
+      ],
+      "qerror": 1.0029436470179893,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003310420000000036,
+          "execution_seconds": 0.014190582999999979,
+          "total_seconds": 0.014521624999999982,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 1.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.01",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "truth": 61889.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 1000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0",
+      "estimate": 61778.80847665825,
+      "error": null,
+      "estimation_seconds": 4.362499999999159e-05,
+      "estimation_timings": [
+        4.558399999998741e-05,
+        4.362499999999159e-05,
+        4.3208999999988507e-05
+      ],
+      "estimation_values": [
+        61778.80847665825,
+        61778.80847665825,
+        61778.80847665825
+      ],
+      "qerror": 1.001783645979242,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00013670800000009642,
+          "execution_seconds": 0.0020931659999998686,
+          "total_seconds": 0.002229873999999965,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 1000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>1000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 500.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "truth": 20692.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 1.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8766.0",
+      "estimate": 20428.581102250642,
+      "error": null,
+      "estimation_seconds": 6.004200000009341e-05,
+      "estimation_timings": [
+        6.20000000000065e-05,
+        6.004200000009341e-05,
+        5.908300000001532e-05
+      ],
+      "estimation_values": [
+        20428.581102250642,
+        20428.581102250642,
+        20428.581102250642
+      ],
+      "qerror": 1.0128946252522812,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003282920000000633,
+          "execution_seconds": 0.0029738329999999813,
+          "total_seconds": 0.0033021250000000446,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 1.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8766.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "nation",
+                            "Type": "Sequential Scan",
+                            "Projections": "n_nationkey",
+                            "Filters": "(CAST(n_regionkey AS DECIMAL(20,1)) = 1.0)",
+                            "Estimated Cardinality": "25"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "c_nationkey",
+                              "c_custkey"
+                            ],
+                            "Filters": "c_custkey<=14999",
+                            "Estimated Cardinality": "15000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "n_nationkey = c_nationkey",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8766.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "truth": 196385.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+      "estimate": 197174.79289208428,
+      "error": null,
+      "estimation_seconds": 7.483299999999637e-05,
+      "estimation_timings": [
+        8.508400000017957e-05,
+        7.483299999999637e-05,
+        7.099999999993223e-05
+      ],
+      "estimation_values": [
+        197174.79289208428,
+        197174.79289208428,
+        197174.79289208428
+      ],
+      "qerror": 1.0040216558906447,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00026633299999989646,
+          "execution_seconds": 0.012404042000000004,
+          "total_seconds": 0.0126703749999999,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9131.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=30.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "truth": 22186.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 70000.0",
+      "estimate": 22719.53396106126,
+      "error": null,
+      "estimation_seconds": 4.829099999992259e-05,
+      "estimation_timings": [
+        5.72080000000863e-05,
+        4.829099999992259e-05,
+        4.483300000002188e-05
+      ],
+      "estimation_values": [
+        22719.53396106126,
+        22719.53396106126,
+        22719.53396106126
+      ],
+      "qerror": 1.0240482268575346,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00014954200000016904,
+          "execution_seconds": 0.0024939160000001515,
+          "total_seconds": 0.0026434580000003205,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 70000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 2.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>70000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "truth": 95495.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02",
+      "estimate": 98623.73195085427,
+      "error": null,
+      "estimation_seconds": 7.65829999997969e-05,
+      "estimation_timings": [
+        7.92920000001196e-05,
+        7.65829999997969e-05,
+        6.874999999983977e-05
+      ],
+      "estimation_values": [
+        98623.73195085427,
+        98623.73195085427,
+        98623.73195085427
+      ],
+      "qerror": 1.0327633064647812,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00030716699999988606,
+          "execution_seconds": 0.013425624999999997,
+          "total_seconds": 0.013732791999999883,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 2.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.02",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "truth": 52132.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 2000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0",
+      "estimate": 51900.659309873336,
+      "error": null,
+      "estimation_seconds": 3.879100000014901e-05,
+      "estimation_timings": [
+        3.879100000014901e-05,
+        3.695900000000307e-05,
+        3.941600000012535e-05
+      ],
+      "estimation_values": [
+        51900.659309873336,
+        51900.659309873336,
+        51900.659309873336
+      ],
+      "qerror": 1.0044573747848835,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00013733399999993345,
+          "execution_seconds": 0.0017483329999998798,
+          "total_seconds": 0.0018856669999998132,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 2000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>2000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 1000.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "truth": 16432.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 2.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9131.0",
+      "estimate": 16225.451946538291,
+      "error": null,
+      "estimation_seconds": 6.808299999994105e-05,
+      "estimation_timings": [
+        6.808299999994105e-05,
+        6.258300000006045e-05,
+        7.129100000002886e-05
+      ],
+      "estimation_values": [
+        16225.451946538291,
+        16225.451946538291,
+        16225.451946538291
+      ],
+      "qerror": 1.0127298798296818,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00031762499999987703,
+          "execution_seconds": 0.0026507090000000844,
+          "total_seconds": 0.0029683339999999614,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 2.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9131.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "nation",
+                            "Type": "Sequential Scan",
+                            "Projections": "n_nationkey",
+                            "Filters": "(CAST(n_regionkey AS DECIMAL(20,1)) = 2.0)",
+                            "Estimated Cardinality": "25"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "c_nationkey",
+                              "c_custkey"
+                            ],
+                            "Filters": "c_custkey<=14999",
+                            "Estimated Cardinality": "15000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "n_nationkey = c_nationkey",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9131.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "truth": 188286.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+      "estimate": 191409.03754174098,
+      "error": null,
+      "estimation_seconds": 6.733300000005826e-05,
+      "estimation_timings": [
+        7.74159999998858e-05,
+        6.733300000005826e-05,
+        6.433399999994371e-05
+      ],
+      "estimation_values": [
+        191409.03754174098,
+        191409.03754174098,
+        191409.03754174098
+      ],
+      "qerror": 1.0165866689065624,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00020533400000011248,
+          "execution_seconds": 0.012904999999999944,
+          "total_seconds": 0.013110334000000057,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9496.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=40.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "truth": 21962.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 80000.0",
+      "estimate": 21551.595784958572,
+      "error": null,
+      "estimation_seconds": 4.062500000001634e-05,
+      "estimation_timings": [
+        4.3416999999879025e-05,
+        4.062500000001634e-05,
+        3.9792000000149486e-05
+      ],
+      "estimation_values": [
+        21551.595784958572,
+        21551.595784958572,
+        21551.595784958572
+      ],
+      "qerror": 1.0190428689892124,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.000152000000000152,
+          "execution_seconds": 0.0023370840000001003,
+          "total_seconds": 0.0024890840000002523,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 80000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 4.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>80000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "truth": 88348.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03",
+      "estimate": 87876.98262108932,
+      "error": null,
+      "estimation_seconds": 6.90409999999364e-05,
+      "estimation_timings": [
+        7.866699999992122e-05,
+        6.90409999999364e-05,
+        6.737500000020269e-05
+      ],
+      "estimation_values": [
+        87876.98262108932,
+        87876.98262108932,
+        87876.98262108932
+      ],
+      "qerror": 1.0053599630399421,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00038554099999998925,
+          "execution_seconds": 0.01230550000000008,
+          "total_seconds": 0.01269104100000007,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 4.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.03",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "truth": 42256.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 3000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0",
+      "estimate": 42007.79389319171,
+      "error": null,
+      "estimation_seconds": 3.591699999994091e-05,
+      "estimation_timings": [
+        3.891699999991616e-05,
+        3.591699999994091e-05,
+        3.475000000019435e-05
+      ],
+      "estimation_values": [
+        42007.79389319171,
+        42007.79389319171,
+        42007.79389319171
+      ],
+      "qerror": 1.0059085727624586,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00015954099999992977,
+          "execution_seconds": 0.0017984589999999745,
+          "total_seconds": 0.0019579999999999043,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 3000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>3000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 1500.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "truth": 11736.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 3.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9496.0",
+      "estimate": 11725.044927036275,
+      "error": null,
+      "estimation_seconds": 6.395799999991958e-05,
+      "estimation_timings": [
+        6.700000000003925e-05,
+        6.395799999991958e-05,
+        6.354200000013854e-05
+      ],
+      "estimation_values": [
+        11725.044927036275,
+        11725.044927036275,
+        11725.044927036275
+      ],
+      "qerror": 1.0009343310010237,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0002894589999999919,
+          "execution_seconds": 0.0023795840000000457,
+          "total_seconds": 0.0026690430000000376,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 3.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9496.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "nation",
+                            "Type": "Sequential Scan",
+                            "Projections": "n_nationkey",
+                            "Filters": "(CAST(n_regionkey AS DECIMAL(20,1)) = 3.0)",
+                            "Estimated Cardinality": "25"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "c_nationkey",
+                              "c_custkey"
+                            ],
+                            "Filters": "c_custkey<=14999",
+                            "Estimated Cardinality": "15000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "n_nationkey = c_nationkey",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9496.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "truth": 28964.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+      "estimate": 29118.146805763186,
+      "error": null,
+      "estimation_seconds": 4.950000000003563e-05,
+      "estimation_timings": [
+        5.733299999999275e-05,
+        4.950000000003563e-05,
+        4.662499999996683e-05
+      ],
+      "estimation_values": [
+        29118.146805763186,
+        29118.146805763186,
+        29118.146805763186
+      ],
+      "qerror": 1.0053220137330199,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00016045900000016822,
+          "execution_seconds": 0.005892749999999891,
+          "total_seconds": 0.006053209000000059,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9862.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=10.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "truth": 20016.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 90000.0",
+      "estimate": 20554.05065494945,
+      "error": null,
+      "estimation_seconds": 4.558399999998741e-05,
+      "estimation_timings": [
+        4.862500000002434e-05,
+        4.558399999998741e-05,
+        4.483300000002188e-05
+      ],
+      "estimation_values": [
+        20554.05065494945,
+        20554.05065494945,
+        20554.05065494945
+      ],
+      "qerror": 1.0268810279251324,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00016291699999992915,
+          "execution_seconds": 0.0022969160000001487,
+          "total_seconds": 0.002459833000000078,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 90000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 3.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>90000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "truth": 75092.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04",
+      "estimate": 77258.40028796565,
+      "error": null,
+      "estimation_seconds": 9.095800000014087e-05,
+      "estimation_timings": [
+        0.00010220800000015906,
+        8.708300000015434e-05,
+        9.095800000014087e-05
+      ],
+      "estimation_values": [
+        77258.40028796565,
+        77258.40028796565,
+        77258.40028796565
+      ],
+      "qerror": 1.028849947903447,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003256659999999467,
+          "execution_seconds": 0.012001332999999947,
+          "total_seconds": 0.012326998999999894,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 3.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.04",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "truth": 34752.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 4000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2000.0",
+      "estimate": 34388.34692185987,
+      "error": null,
+      "estimation_seconds": 3.5290999999881834e-05,
+      "estimation_timings": [
+        3.945800000004773e-05,
+        3.5290999999881834e-05,
+        3.345899999995794e-05
+      ],
+      "estimation_values": [
+        34388.34692185987,
+        34388.34692185987,
+        34388.34692185987
+      ],
+      "qerror": 1.0105748926799667,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00014979199999998194,
+          "execution_seconds": 0.001594041000000157,
+          "total_seconds": 0.001743833000000139,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 4000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>4000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 2000.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "truth": 7415.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 4.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9862.0",
+      "estimate": 7272.566921677396,
+      "error": null,
+      "estimation_seconds": 5.9290999999905836e-05,
+      "estimation_timings": [
+        6.458299999989592e-05,
+        5.9290999999905836e-05,
+        5.862499999986781e-05
+      ],
+      "estimation_values": [
+        7272.566921677396,
+        7272.566921677396,
+        7272.566921677396
+      ],
+      "qerror": 1.0195849800842745,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00026412499999994843,
+          "execution_seconds": 0.0022863330000000293,
+          "total_seconds": 0.0025504579999999777,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 4.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9862.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "nation",
+                            "Type": "Sequential Scan",
+                            "Projections": "n_nationkey",
+                            "Filters": "(CAST(n_regionkey AS DECIMAL(20,1)) = 4.0)",
+                            "Estimated Cardinality": "25"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "c_nationkey",
+                              "c_custkey"
+                            ],
+                            "Filters": "c_custkey<=14999",
+                            "Estimated Cardinality": "15000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "n_nationkey = c_nationkey",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9862.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "truth": 203075.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+      "estimate": 201078.25359241047,
+      "error": null,
+      "estimation_seconds": 7.337499999993113e-05,
+      "estimation_timings": [
+        9.208299999996505e-05,
+        7.337499999993113e-05,
+        6.562500000018012e-05
+      ],
+      "estimation_values": [
+        201078.25359241047,
+        201078.25359241047,
+        201078.25359241047
+      ],
+      "qerror": 1.009930195692056,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00019154099999996177,
+          "execution_seconds": 0.00970579100000002,
+          "total_seconds": 0.009897331999999981,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8401.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=20.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "truth": 19239.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 100000.0",
+      "estimate": 18199.83588611978,
+      "error": null,
+      "estimation_seconds": 4.5250000000107704e-05,
+      "estimation_timings": [
+        4.820900000002126e-05,
+        4.5250000000107704e-05,
+        4.387500000002653e-05
+      ],
+      "estimation_values": [
+        18199.83588611978,
+        18199.83588611978,
+        18199.83588611978
+      ],
+      "qerror": 1.0570974441957877,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0001553749999998466,
+          "execution_seconds": 0.002064708000000026,
+          "total_seconds": 0.002220082999999873,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 100000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 0.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>100000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "truth": 65598.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.05",
+      "estimate": 61573.332928344855,
+      "error": null,
+      "estimation_seconds": 7.045799999993996e-05,
+      "estimation_timings": [
+        7.27499999999548e-05,
+        7.045799999993996e-05,
+        6.787500000005053e-05
+      ],
+      "estimation_values": [
+        61573.332928344855,
+        61573.332928344855,
+        61573.332928344855
+      ],
+      "qerror": 1.065363800857407,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00033970800000004964,
+          "execution_seconds": 0.010791334000000097,
+          "total_seconds": 0.011131042000000146,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.05",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 0.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.05",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "truth": 26771.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 5000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2500.0",
+      "estimate": 26352.362566930533,
+      "error": null,
+      "estimation_seconds": 3.316600000013992e-05,
+      "estimation_timings": [
+        3.816700000003337e-05,
+        3.316600000013992e-05,
+        3.195800000010962e-05
+      ],
+      "estimation_values": [
+        26352.362566930533,
+        26352.362566930533,
+        26352.362566930533
+      ],
+      "qerror": 1.0158861442501104,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00014766599999993524,
+          "execution_seconds": 0.0016309580000000157,
+          "total_seconds": 0.001778623999999951,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 5000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2500.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>5000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 2500.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "truth": 251770.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+      "estimate": 250229.29508915154,
+      "error": null,
+      "estimation_seconds": 6.808299999994105e-05,
+      "estimation_timings": [
+        7.695900000004308e-05,
+        6.808299999994105e-05,
+        6.0292000000128354e-05
+      ],
+      "estimation_values": [
+        250229.29508915154,
+        250229.29508915154,
+        250229.29508915154
+      ],
+      "qerror": 1.006157172405811,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0002856659999999067,
+          "execution_seconds": 0.011294417000000001,
+          "total_seconds": 0.011580082999999908,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8766.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=30.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "truth": 18901.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 110000.0",
+      "estimate": 18609.50494623907,
+      "error": null,
+      "estimation_seconds": 4.429199999989031e-05,
+      "estimation_timings": [
+        4.783299999999713e-05,
+        4.429199999989031e-05,
+        4.3332999999812216e-05
+      ],
+      "estimation_values": [
+        18609.50494623907,
+        18609.50494623907,
+        18609.50494623907
+      ],
+      "qerror": 1.0156637726045388,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00015354200000006202,
+          "execution_seconds": 0.002100624999999967,
+          "total_seconds": 0.002254167000000029,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 110000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 1.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>110000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "truth": 56897.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.06",
+      "estimate": 56940.60473854276,
+      "error": null,
+      "estimation_seconds": 7.795899999996081e-05,
+      "estimation_timings": [
+        8.070900000012315e-05,
+        7.795899999996081e-05,
+        7.695800000018238e-05
+      ],
+      "estimation_values": [
+        56940.60473854276,
+        56940.60473854276,
+        56940.60473854276
+      ],
+      "qerror": 1.0007663802756341,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003193749999998996,
+          "execution_seconds": 0.009907292000000067,
+          "total_seconds": 0.010226666999999967,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.06",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 1.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.06",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "truth": 20488.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 6000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3000.0",
+      "estimate": 20015.19732753752,
+      "error": null,
+      "estimation_seconds": 3.7166000000032895e-05,
+      "estimation_timings": [
+        4.220799999998803e-05,
+        3.7166000000032895e-05,
+        3.629100000002161e-05
+      ],
+      "estimation_values": [
+        20015.19732753752,
+        20015.19732753752,
+        20015.19732753752
+      ],
+      "qerror": 1.023622183919815,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00019454200000001975,
+          "execution_seconds": 0.0015488329999999717,
+          "total_seconds": 0.0017433749999999915,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 6000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>6000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 3000.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "truth": 261869.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+      "estimate": 262492.1186208973,
+      "error": null,
+      "estimation_seconds": 6.824999999999193e-05,
+      "estimation_timings": [
+        7.483399999985707e-05,
+        6.824999999999193e-05,
+        6.575000000008657e-05
+      ],
+      "estimation_values": [
+        262492.1186208973,
+        262492.1186208973,
+        262492.1186208973
+      ],
+      "qerror": 1.002379505099486,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00021654199999998625,
+          "execution_seconds": 0.01320633399999993,
+          "total_seconds": 0.013422875999999917,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9131.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=40.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "truth": 16413.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 120000.0",
+      "estimate": 16873.86363521761,
+      "error": null,
+      "estimation_seconds": 5.033300000012453e-05,
+      "estimation_timings": [
+        5.491699999993216e-05,
+        5.033300000012453e-05,
+        4.4625000000131365e-05
+      ],
+      "estimation_values": [
+        16873.86363521761,
+        16873.86363521761,
+        16873.86363521761
+      ],
+      "qerror": 1.0280791832826182,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00014175000000005156,
+          "execution_seconds": 0.0020198750000000043,
+          "total_seconds": 0.002161625000000056,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 120000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 2.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>120000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "truth": 116577.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0",
+      "estimate": 120264.37982661166,
+      "error": null,
+      "estimation_seconds": 8.454199999996526e-05,
+      "estimation_timings": [
+        8.900000000000574e-05,
+        8.454199999996526e-05,
+        7.600000000018703e-05
+      ],
+      "estimation_values": [
+        120264.37982661166,
+        120264.37982661166,
+        120264.37982661166
+      ],
+      "qerror": 1.03163042303895,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00037158299999995315,
+          "execution_seconds": 0.01317999999999997,
+          "total_seconds": 0.013551582999999923,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 2.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "truth": 13892.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 7000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3500.0",
+      "estimate": 13747.226596561435,
+      "error": null,
+      "estimation_seconds": 3.262500000000834e-05,
+      "estimation_timings": [
+        3.76250000000411e-05,
+        3.262500000000834e-05,
+        3.187499999990351e-05
+      ],
+      "estimation_values": [
+        13747.226596561435,
+        13747.226596561435,
+        13747.226596561435
+      ],
+      "qerror": 1.0105310989399692,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00017041600000000656,
+          "execution_seconds": 0.001333457999999954,
+          "total_seconds": 0.0015038739999999606,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 7000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3500.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>7000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 3500.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "truth": 46955.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+      "estimate": 47599.76883102669,
+      "error": null,
+      "estimation_seconds": 5.774999999985653e-05,
+      "estimation_timings": [
+        6.787499999982849e-05,
+        5.774999999985653e-05,
+        5.224999999997593e-05
+      ],
+      "estimation_values": [
+        47599.76883102669,
+        47599.76883102669,
+        47599.76883102669
+      ],
+      "qerror": 1.0137316330747883,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00018937499999993612,
+          "execution_seconds": 0.006062958000000007,
+          "total_seconds": 0.006252332999999943,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9496.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=10.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "truth": 15889.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 130000.0",
+      "estimate": 15703.745345987347,
+      "error": null,
+      "estimation_seconds": 4.262499999985181e-05,
+      "estimation_timings": [
+        4.599999999999049e-05,
+        4.262499999985181e-05,
+        4.133299999997675e-05
+      ],
+      "estimation_values": [
+        15703.745345987347,
+        15703.745345987347,
+        15703.745345987347
+      ],
+      "qerror": 1.0117968452704176,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0001631250000000417,
+          "execution_seconds": 0.001987417000000047,
+          "total_seconds": 0.0021505420000000885,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 130000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 4.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>130000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "truth": 110325.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01",
+      "estimate": 109574.52055090337,
+      "error": null,
+      "estimation_seconds": 8.304199999997763e-05,
+      "estimation_timings": [
+        8.304199999997763e-05,
+        8.32500000000902e-05,
+        8.079199999988518e-05
+      ],
+      "estimation_values": [
+        109574.52055090337,
+        109574.52055090337,
+        109574.52055090337
+      ],
+      "qerror": 1.0068490324696242,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003380000000001715,
+          "execution_seconds": 0.014296874999999876,
+          "total_seconds": 0.014634875000000047,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 4.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.01",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "truth": 13920.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 8000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0",
+      "estimate": 13919.999999999996,
+      "error": null,
+      "estimation_seconds": 4.35839999999299e-05,
+      "estimation_timings": [
+        4.4834000000104623e-05,
+        4.35839999999299e-05,
+        4.341600000001833e-05
+      ],
+      "estimation_values": [
+        13919.999999999996,
+        13919.999999999996,
+        13919.999999999996
+      ],
+      "qerror": 1.0000000000000002,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0001380420000001159,
+          "execution_seconds": 0.0012008750000001012,
+          "total_seconds": 0.001338917000000217,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 8000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>8000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "truth": 57837.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+      "estimate": 57649.403652286324,
+      "error": null,
+      "estimation_seconds": 5.524999999995117e-05,
+      "estimation_timings": [
+        6.241699999987027e-05,
+        5.524999999995117e-05,
+        5.312499999998721e-05
+      ],
+      "estimation_values": [
+        57649.403652286324,
+        57649.403652286324,
+        57649.403652286324
+      ],
+      "qerror": 1.0032540899962326,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00018804099999991664,
+          "execution_seconds": 0.008183875000000063,
+          "total_seconds": 0.00837191599999998,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 9862.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=20.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "truth": 14225.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 140000.0",
+      "estimate": 14618.674857066424,
+      "error": null,
+      "estimation_seconds": 3.987499999991151e-05,
+      "estimation_timings": [
+        4.1583000000011694e-05,
+        3.987499999991151e-05,
+        3.862499999995883e-05
+      ],
+      "estimation_values": [
+        14618.674857066424,
+        14618.674857066424,
+        14618.674857066424
+      ],
+      "qerror": 1.027674858141752,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00016341699999999904,
+          "execution_seconds": 0.0019286669999998285,
+          "total_seconds": 0.0020920839999998275,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 140000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 3.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>140000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "truth": 96559.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02",
+      "estimate": 99823.74731953349,
+      "error": null,
+      "estimation_seconds": 8.200000000013752e-05,
+      "estimation_timings": [
+        8.512500000001921e-05,
+        8.200000000013752e-05,
+        8.049999999992785e-05
+      ],
+      "estimation_values": [
+        99823.74731953349,
+        99823.74731953349,
+        99823.74731953349
+      ],
+      "qerror": 1.0338109064875722,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003292499999998366,
+          "execution_seconds": 0.0127695000000001,
+          "total_seconds": 0.013098749999999937,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 3.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.02",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "truth": 7994.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 9000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0",
+      "estimate": 7993.470007616476,
+      "error": null,
+      "estimation_seconds": 3.8334000000084245e-05,
+      "estimation_timings": [
+        3.945799999982569e-05,
+        3.8334000000084245e-05,
+        3.766699999996348e-05
+      ],
+      "estimation_values": [
+        7993.470007616476,
+        7993.470007616476,
+        7993.470007616476
+      ],
+      "qerror": 1.000066303167838,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00013820800000008404,
+          "execution_seconds": 0.0017044159999999309,
+          "total_seconds": 0.001842624000000015,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 9000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "supplier",
+                        "Type": "Sequential Scan",
+                        "Projections": "s_suppkey",
+                        "Filters": "s_acctbal>9000.0",
+                        "Estimated Cardinality": "1000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 500.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "truth": 305470.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+      "estimate": 304879.08539019123,
+      "error": null,
+      "estimation_seconds": 5.920799999992177e-05,
+      "estimation_timings": [
+        6.512500000011023e-05,
+        5.920799999992177e-05,
+        5.691699999998967e-05
+      ],
+      "estimation_values": [
+        304879.08539019123,
+        304879.08539019123,
+        304879.08539019123
+      ],
+      "qerror": 1.0019381933301608,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00019049999999998235,
+          "execution_seconds": 0.01211333300000006,
+          "total_seconds": 0.012303833000000042,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8401.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=30.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "truth": 13387.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 150000.0",
+      "estimate": 12647.499489859638,
+      "error": null,
+      "estimation_seconds": 4.245800000002298e-05,
+      "estimation_timings": [
+        4.5583000000126717e-05,
+        4.245800000002298e-05,
+        4.091599999989093e-05
+      ],
+      "estimation_values": [
+        12647.499489859638,
+        12647.499489859638,
+        12647.499489859638
+      ],
+      "qerror": 1.0584700960639113,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00013462500000005484,
+          "execution_seconds": 0.0018780419999999687,
+          "total_seconds": 0.0020126670000000235,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 150000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 0.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>150000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "truth": 87255.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03",
+      "estimate": 83173.56903771161,
+      "error": null,
+      "estimation_seconds": 7.870900000006564e-05,
+      "estimation_timings": [
+        7.979199999996744e-05,
+        7.870900000006564e-05,
+        7.754200000009703e-05
+      ],
+      "estimation_values": [
+        83173.56903771161,
+        83173.56903771161,
+        83173.56903771161
+      ],
+      "qerror": 1.049071249550898,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003223750000000969,
+          "execution_seconds": 0.012135000000000007,
+          "total_seconds": 0.012457375000000104,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 0.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.03",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 10000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0",
+      "estimate": 0.0,
+      "error": null,
+      "estimation_seconds": 4.020900000001326e-05,
+      "estimation_timings": [
+        4.1500000000027626e-05,
+        4.020900000001326e-05,
+        3.983299999998913e-05
+      ],
+      "estimation_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0001392500000001462,
+          "execution_seconds": 0.0016422920000001007,
+          "total_seconds": 0.0017815420000002469,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 10000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "EMPTY_RESULT",
+                      "children": [],
+                      "extra_info": {}
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 1000.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "truth": 335761.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+      "estimate": 332831.46536561166,
+      "error": null,
+      "estimation_seconds": 6.345899999993243e-05,
+      "estimation_timings": [
+        7.08330000001034e-05,
+        6.345899999993243e-05,
+        6.229100000010312e-05
+      ],
+      "estimation_values": [
+        332831.46536561166,
+        332831.46536561166,
+        332831.46536561166
+      ],
+      "qerror": 1.0088018560119316,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00019954099999996977,
+          "execution_seconds": 0.013221166999999978,
+          "total_seconds": 0.013420707999999948,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_orderkey",
+                        "Filters": "(CAST(o_orderdate AS DECIMAL(20,1)) >= 8766.0)",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_quantity<=40.0",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "truth": 12695.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 160000.0",
+      "estimate": 12515.37162801606,
+      "error": null,
+      "estimation_seconds": 4.325000000005019e-05,
+      "estimation_timings": [
+        4.545900000008096e-05,
+        4.325000000005019e-05,
+        4.216700000014839e-05
+      ],
+      "estimation_values": [
+        12515.37162801606,
+        12515.37162801606,
+        12515.37162801606
+      ],
+      "qerror": 1.0143526199079727,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00014775000000000205,
+          "execution_seconds": 0.0016118340000002007,
+          "total_seconds": 0.0017595840000002028,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 160000.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "FILTER",
+                      "children": [
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "customer",
+                            "Type": "Sequential Scan",
+                            "Projections": "c_custkey",
+                            "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 1.0)",
+                            "Estimated Cardinality": "0"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Expression": "(c_custkey <= 14999)",
+                        "Estimated Cardinality": "15000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "orders",
+                        "Type": "Sequential Scan",
+                        "Projections": "o_custkey",
+                        "Filters": "o_totalprice>160000.0",
+                        "Estimated Cardinality": "150000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "c_custkey = o_custkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "truth": 79691.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04",
+      "estimate": 79401.42268507081,
+      "error": null,
+      "estimation_seconds": 7.89170000001782e-05,
+      "estimation_timings": [
+        8.212500000004397e-05,
+        7.89170000001782e-05,
+        7.233300000009102e-05
+      ],
+      "estimation_values": [
+        79401.42268507081,
+        79401.42268507081,
+        79401.42268507081
+      ],
+      "qerror": 1.0036470041107166,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0003625419999999657,
+          "execution_seconds": 0.011351584000000026,
+          "total_seconds": 0.011714125999999991,
+          "estimator_calls": 6,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "HASH_JOIN",
+                      "children": [
+                        {
+                          "name": "FILTER",
+                          "children": [
+                            {
+                              "name": "SEQ_SCAN ",
+                              "children": [],
+                              "extra_info": {
+                                "Table": "customer",
+                                "Type": "Sequential Scan",
+                                "Projections": "c_custkey",
+                                "Filters": "(CAST(c_mktsegment AS DECIMAL(20,1)) = 1.0)",
+                                "Estimated Cardinality": "0"
+                              }
+                            }
+                          ],
+                          "extra_info": {
+                            "Expression": "(c_custkey <= 14999)",
+                            "Estimated Cardinality": "15000"
+                          }
+                        },
+                        {
+                          "name": "SEQ_SCAN ",
+                          "children": [],
+                          "extra_info": {
+                            "Table": "orders",
+                            "Type": "Sequential Scan",
+                            "Projections": [
+                              "o_custkey",
+                              "o_orderkey"
+                            ],
+                            "Estimated Cardinality": "150000"
+                          }
+                        }
+                      ],
+                      "extra_info": {
+                        "Join Type": "INNER",
+                        "Conditions": "c_custkey = o_custkey",
+                        "Estimated Cardinality": "150000"
+                      }
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "lineitem",
+                        "Type": "Sequential Scan",
+                        "Projections": "l_orderkey",
+                        "Filters": "l_discount>=0.04",
+                        "Estimated Cardinality": "600572"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "o_orderkey = l_orderkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 11000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0",
+      "estimate": 0.0,
+      "error": null,
+      "estimation_seconds": 3.495799999986282e-05,
+      "estimation_timings": [
+        3.812499999988894e-05,
+        3.495799999986282e-05,
+        3.395799999994509e-05
+      ],
+      "estimation_values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00015304199999999213,
+          "execution_seconds": 0.001576792000000049,
+          "total_seconds": 0.0017298340000000412,
+          "estimator_calls": 3,
+          "unsupported_subplans": [],
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 11000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0",
+          "physical_plan": [
+            {
+              "name": "UNGROUPED_AGGREGATE",
+              "children": [
+                {
+                  "name": "HASH_JOIN",
+                  "children": [
+                    {
+                      "name": "EMPTY_RESULT",
+                      "children": [],
+                      "extra_info": {}
+                    },
+                    {
+                      "name": "SEQ_SCAN ",
+                      "children": [],
+                      "extra_info": {
+                        "Table": "partsupp",
+                        "Type": "Sequential Scan",
+                        "Projections": "ps_suppkey",
+                        "Filters": "(CAST(ps_availqty AS DECIMAL(20,1)) > 1500.0)",
+                        "Estimated Cardinality": "80000"
+                      }
+                    }
+                  ],
+                  "extra_info": {
+                    "Join Type": "INNER",
+                    "Conditions": "s_suppkey = ps_suppkey",
+                    "Estimated Cardinality": "0"
+                  }
+                }
+              ],
+              "extra_info": {
+                "Aggregates": "count_star()"
+              }
+            }
+          ],
+          "physical_order_verified": true
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "preprocessing_seconds": 0.249378708,
+    "warm_preprocessing_seconds": null,
+    "preprocessing_note": "First native construction; optional extra warmed builds are separately recorded",
+    "preprocessing_stages": [
+      {
+        "repeat": -1,
+        "bytes": 3280466,
+        "block_encoding": 0.001484958,
+        "domain_statistics": 0.002448209,
+        "materialization": 0.000436875,
+        "other": 2.1293e-05,
+        "partition_fit": 0.176174624,
+        "profiles": 0.060202792,
+        "sampling_context": 1.6083e-05,
+        "sampling_draw": 0.001616416,
+        "sampling_plan": 0.00609275,
+        "total": 0.249378708,
+        "validation": 0.000884708
+      }
+    ],
+    "serialized_state_bytes": 3168362,
+    "state_size_kind": "packed binary synopsis; runtime encoded-column cache reported separately",
+    "backend": "Eigen",
+    "partition_strategy": "degree_preserved",
+    "sampling_strategy": "block",
+    "partition_rank": 16,
+    "preserve_degrees": true,
+    "protect_heavy": false,
+    "preprocess_binary_sha256": "070776e0f7c82bdbd0f5ccd74d0fbd8039928ee1906f204732006a8976fa337d",
+    "config": "degree_preserved/K64/8192 rows/table/block/seed17",
+    "adapter_build_wall_seconds": 0.38642841699999997,
+    "post_build_rss_delta_bytes": 15040512,
+    "rss_note": "Process RSS delta is diagnostic, not isolated model memory; serialized state is separately labelled.",
+    "runtime_encoded_cache_bytes": 200708
+  },
+  "configuration": {
+    "dataset": "tpch_0.1",
+    "method": "ours",
+    "output": "/artifact/full_scale_benchmark/results/block_only_comparison_20261106",
+    "repeats": 3,
+    "execution_repeats": 1,
+    "query_timeout": 60.0,
+    "limit": 0,
+    "skip_execution": false,
+    "allow_inference_policy_change": false,
+    "reuse_result": null,
+    "walks": 1000,
+    "seed": 17,
+    "training_rows": 100000,
+    "partition_strategy": "degree_preserved",
+    "sampling_strategy": "block",
+    "preprocess_repeats": 0
+  },
+  "timing_scope": "SQL/IR serialization, estimator parsing, query-specific inference preparation and evaluation; no answer caching",
+  "end_to_end_scope": "common external left-deep DP optimizer, cumulative estimated cardinality cost, DuckDB with join reordering disabled",
+  "total_query_count": 53,
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]"
+  },
+  "implementation_hashes": {
+    "full_scale_benchmark/run.py": "daa7087cb50c4bcf05de3f00c079c5fb41fc89bd22a82ddf3c21bf3d93dde179",
+    "full_scale_benchmark/write_paper_results.py": "fd4506d45e6d43c1e772aa4c9314834d37cb46397f44fe631dff3c2e3a91eff1",
+    "full_scale_benchmark/partition_ablation.py": "1d33310da0ca82f68181532c2540e30c432743f1c23e3c50f88449ae5503b973",
+    "full_scale_benchmark/report_stats_ceb.py": "3ed28b3c7b2f27f02085e21ffbe9bcbded870f21ec0004897c32034c58930da5",
+    "full_scale_benchmark/report_sampling_ablation.py": "b7635d2596ff83e6d20f515e6aaa87f0e2d36bd74926bb6b97567f1a5faa72c5",
+    "full_scale_benchmark/verify_stats_ceb.py": "b3b52ee1653e1367e5401e473c9b9e534eb4966c6404a8026d9397834ebe975c",
+    "full_scale_benchmark/test_contract.py": "b4f9c85ba3ed46c62fcdf53d70cf6df6ff9444bfa64aec98ae848311361da436",
+    "full_scale_benchmark/setup.py": "b082bcb52b91cf9592c1c6a26fdcdd4dd95ba6fae5dbbec18cf1969ef8c932d3",
+    "full_scale_benchmark/common.py": "9fce09ed93b42f668d71294e8381e49e902f421edad9cafcede0b3f6e5ede28b",
+    "full_scale_benchmark/block_only_comparison.py": "3453a42fde5fce4f74bd3c38dc9bcf8542081a58840de5c0e98cf0c87bb12372",
+    "full_scale_benchmark/run_one.py": "3dd80be64af78e779a3294bcb479867dba7933192a8b7922334238807f62a583",
+    "full_scale_benchmark/report_partition_ablation.py": "4ea5adb01c7241a8eebd8bbe44973e829a30baf3c1ca46db24e37ad6d8b44877",
+    "full_scale_benchmark/optimizer.py": "438e1cbc398c8d751f2473b735b1014c531b10651088a01a18bd94b87d27f759",
+    "full_scale_benchmark/verify_native_session.py": "0affd482012338aa05bf57f430f095d94b6b68c6f785cb078b5cb9ee6cb50581",
+    "full_scale_benchmark/sampling_ablation.py": "f51e285f9f79f071d721d80aa60cdcc413efd4d4a4cf5dde7d2b8a03546506e7",
+    "full_scale_benchmark/refresh_report.py": "a7711c47d07f522e03b33de43a8db826741fdcdbd9c23b3f27f7bf912173d75f",
+    "full_scale_benchmark/replay_learned.py": "3212cf37cab293a26d00f891525ab6b385a8579c90f21070a5d1c70c2584e621",
+    "full_scale_benchmark/report.py": "c0a1b98bebdad3eb27f8cfb8d1e5e00a7e60deb626853c84da172a1c1279152f",
+    "full_scale_benchmark/adapters/lpbound.py": "e9607c50a088153e3faedf348e8f5f2f90c48d3c1b72def30e2f21de6b3d23de",
+    "full_scale_benchmark/adapters/local.py": "57467c9b34728822567e6657dacae6c2742219cc48c089371115430480977167",
+    "full_scale_benchmark/adapters/sumrdf.py": "477bc95453c3c28e9c3588232370f04f26dd85ed6e41612c39f2a081458ec526",
+    "full_scale_benchmark/adapters/flat.py": "3b119fd99761b45278982dd4e24fd03761a0d165020493e36bed47171af9f3c1",
+    "full_scale_benchmark/adapters/learned.py": "1619f1b0af201cde11ec10dc564b43feeb960d260bf19a8b9cd954a4709adbe7",
+    "full_scale_benchmark/adapters/membership.py": "6cefb09393f2f905ee883064c02fe1fa02c1efa8f13cf70bac548c16df88abd3",
+    "full_scale_benchmark/adapters/price.py": "86aa8aa4c5dc533400852e5470e38cfbe4ad060ce7a3655706bc34d2dc026ad8",
+    "full_scale_benchmark/reproduction/lpbound_native_check.py": "bc065ba197265b3e7d094b7399540d29ea5dbb5e2f942e7ac5c91023ca330837",
+    "full_scale_benchmark/reproduction/xdb_common.py": "f88c187ec2c85651f67b3cd98afa127e7fa0613230b04e39367cb271612d8f49",
+    "full_scale_benchmark/reproduction/lpbound_stats.py": "dceb4475611a8132e0bda0ad936542d7e334a0add502dc3eb95469e5c1286f17",
+    "full_scale_benchmark/reproduction/price_checkpoint.py": "fff76a5e135ddb32739f67336eae7edf08f80b1d0d261ffd0da99db6506504f2",
+    "full_scale_benchmark/reproduction/factorjoin_stats.py": "8bf04b1ec937fa92787bb08535a944049a360b3d82e5589210480aac191eaf90",
+    "full_scale_benchmark/reproduction/lpbound_server.py": "35b4004ceb5d0179a8b026cd853e0e14e44ef4b8e798ce18a1466ab928127232",
+    "full_scale_benchmark/reproduction/bayescard_imdb.py": "5168c287584541c73f712ff77f97d948954bf819cc617b5fe004ed4b96588b8d",
+    "full_scale_benchmark/reproduction/apply_compatibility.py": "758896b08697738dc1c693459da0d6ba151d75aa1c5cfea084804e3986773933",
+    "full_scale_benchmark/reproduction/price_common_subset.py": "e13f211b45d91c03ed975bacf2edcfe5e5157090da2f23e832c861ec39627468",
+    "full_scale_benchmark/reproduction/report_validated.py": "205e7875bc2f51622435b89b992c02c86e04c70266bee7ffa1b32d1372aa644b",
+    "full_scale_benchmark/reproduction/xdb_server.py": "3984f1ff8db3c9ad8236950f2f0fb03797df12edae3881b0e3906ef7635dcd00",
+    "full_scale_benchmark/reproduction/run_original.py": "0100112c31b50b97a28a6c5a7b251cb5963a20534b4ed83037f8c28e01bb15d4",
+    "full_scale_benchmark/reproduction/deepdb_entry.py": "3d8abd9a18062a7b6acddf259ab785567d8c9314edc82ac40631ce3fe8b91acd",
+    "full_scale_benchmark/reproduction/xdb_smoke.py": "84bff063a6b0099c70678acc0d7b35d47411dc239cb978b2798e688e465c6a35",
+    "full_scale_benchmark/reproduction/run_validated_comparison.py": "62ac5c13ef51e55dc81088214e9ab02b2d7d89c46ef1cc561c1591ea4c494d79",
+    "full_scale_benchmark/reproduction/deepdb_codegen.py": "bd8c3325b702de0413724da3eab0b854edd0ccf0e9a0e44ba0eb4d61a36d72ff",
+    "full_scale_benchmark/reproduction/run_xdb_matrix.py": "af8ac2f9a93bcb7364fa091f26c9b3726900185ded7ab75b57fae1712240c569",
+    "full_scale_benchmark/reproduction/price_statistics.py": "06f04a4c9ed5cb5cfe8e7e4837aeb947039ed868d00fa1e740e070f4a0a5fb46",
+    "full_scale_benchmark/reproduction/lpbound_common.py": "5eb316fff36acdcf3c6f24ba968cef3bef69d2dc4647a4890ebf93f1af64efcb",
+    "full_scale_benchmark/reproduction/deepdb_imdb.py": "f483afe67ce56e1ab1b37d5a6d2907a4f93189d3a8f0e9dafe655a1cbd280b6a",
+    "cpp/tools/native_bridge.cpp": "10529a2f1f53eb27c9d2168fb39290133459a46012ac346898c02e7827328248"
+  },
+  "summary": {
+    "queries": 53,
+    "succeeded": 53,
+    "median_qerror": 1.0120589892432783,
+    "p95_qerror": 1.0560738541916486,
+    "median_estimation_ms": 0.05524999999995117,
+    "false_zeros": 0
+  },
+  "workload_sha256": "bf0ff9a1684ed421c95c13913a34f8be63391a1ce53c6ac3127a874db5db01e0",
+  "source_rows": {
+    "orders": 150000,
+    "lineitem": 600572,
+    "customer": 15000,
+    "supplier": 1000,
+    "partsupp": 80000,
+    "nation": 25
+  },
+  "source_columns": {
+    "orders": [
+      "o_orderkey",
+      "o_custkey",
+      "o_orderdate",
+      "o_totalprice"
+    ],
+    "lineitem": [
+      "l_orderkey",
+      "l_quantity",
+      "l_discount"
+    ],
+    "customer": [
+      "c_custkey",
+      "c_nationkey",
+      "c_mktsegment"
+    ],
+    "supplier": [
+      "s_suppkey",
+      "s_acctbal"
+    ],
+    "partsupp": [
+      "ps_suppkey",
+      "ps_availqty"
+    ],
+    "nation": [
+      "n_nationkey",
+      "n_regionkey"
+    ]
+  },
+  "duckdb_version": "1.4.5",
+  "stage": "finished"
+}

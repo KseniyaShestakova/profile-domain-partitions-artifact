@@ -1,0 +1,625 @@
+{
+  "method": "LpBound",
+  "dataset": "imdb_full",
+  "benchmark": "joblight",
+  "status": "complete",
+  "source": {
+    "path": "full_scale_benchmark/vendor/LpBound",
+    "url": "https://github.com/fdbresearch/LpBound.git",
+    "commit": "ee01ad5d9ff0277c0e964a23e222cc1b4f522aa3",
+    "local_changes": ""
+  },
+  "config": {
+    "num_mcvs": 5000,
+    "num_buckets": 128,
+    "p_max": 10
+  },
+  "duckdb": "0.10.1",
+  "adaptations": [
+    "Single-thread connections with 8GB memory limit, including initial CSV import; estimator SQL and equations unchanged.",
+    "Statistics-only deployment copy; full-query parity checked against original build database.",
+    "Stored table counts for singleton optimizer bounds; shared DuckDB optimizer is not original PostgreSQL E2E."
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "sql": "SELECT * FROM movie_companies AS mc,title AS t,movie_info_idx AS mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2;",
+      "truth": 715,
+      "estimate": 7017.850235085449,
+      "online_seconds": 0.019305750000057742,
+      "deployment_estimate": 7017.850235085449
+    },
+    {
+      "index": 1,
+      "sql": "SELECT * FROM movie_companies AS mc,title AS t,movie_info_idx AS mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=113 AND mc.company_type_id=2 AND t.production_year>2005 AND t.production_year<2010;",
+      "truth": 9,
+      "estimate": 564.0506156741995,
+      "online_seconds": 0.010313666000001831,
+      "deployment_estimate": 564.0506156741995
+    },
+    {
+      "index": 2,
+      "sql": "SELECT * FROM movie_companies AS mc,title AS t,movie_info_idx AS mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2 AND t.production_year>2010;",
+      "truth": 47,
+      "estimate": 7017.850235085449,
+      "online_seconds": 0.009387333000177023,
+      "deployment_estimate": 7017.850235085449
+    },
+    {
+      "index": 3,
+      "sql": "SELECT * FROM movie_companies AS mc,title AS t,movie_info_idx AS mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=113 AND mc.company_type_id=2 AND t.production_year>2000;",
+      "truth": 16,
+      "estimate": 564.0506156741995,
+      "online_seconds": 0.009679374999905122,
+      "deployment_estimate": 564.0506156741995
+    },
+    {
+      "index": 4,
+      "sql": "SELECT * FROM movie_companies AS mc,title AS t,movie_keyword AS mk WHERE t.id=mc.movie_id AND t.id=mk.movie_id AND mk.keyword_id=117;",
+      "truth": 148552,
+      "estimate": 638953.8811275813,
+      "online_seconds": 0.007749541999601206,
+      "deployment_estimate": 638953.8811275813
+    },
+    {
+      "index": 5,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>2005;",
+      "truth": 62682311,
+      "estimate": 156694631.3611713,
+      "online_seconds": 0.009260792000077345,
+      "deployment_estimate": 156694631.3611713
+    },
+    {
+      "index": 6,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>2010;",
+      "truth": 11990578,
+      "estimate": 34952033.75746094,
+      "online_seconds": 0.009103124999910506,
+      "deployment_estimate": 34952033.75746094
+    },
+    {
+      "index": 7,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>1990;",
+      "truth": 157041640,
+      "estimate": 268777033.8346277,
+      "online_seconds": 0.009074833000340732,
+      "deployment_estimate": 268777033.8346277
+    },
+    {
+      "index": 8,
+      "sql": "SELECT * FROM title AS t,movie_info_idx AS mi_idx,movie_keyword AS mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>2005 AND mi_idx.info_type_id=101;",
+      "truth": 850677,
+      "estimate": 1855907.999999999,
+      "online_seconds": 0.00932254200006355,
+      "deployment_estimate": 1855907.999999999
+    },
+    {
+      "index": 9,
+      "sql": "SELECT * FROM title AS t,movie_info_idx AS mi_idx,movie_keyword AS mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>2010 AND mi_idx.info_type_id=101;",
+      "truth": 179616,
+      "estimate": 475877.9999999994,
+      "online_seconds": 0.00930870899992442,
+      "deployment_estimate": 475877.9999999994
+    },
+    {
+      "index": 10,
+      "sql": "SELECT * FROM title AS t,movie_info_idx AS mi_idx,movie_keyword AS mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>1990 AND mi_idx.info_type_id=101;",
+      "truth": 2031666,
+      "estimate": 2993112.0000000033,
+      "online_seconds": 0.009287374999985332,
+      "deployment_estimate": 2993112.0000000033
+    },
+    {
+      "index": 11,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND mc.company_type_id=2;",
+      "truth": 6333727,
+      "estimate": 24880944.634056423,
+      "online_seconds": 0.009270165999623714,
+      "deployment_estimate": 24880944.634056423
+    },
+    {
+      "index": 12,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>2010 AND mc.company_type_id=2;",
+      "truth": 1931628,
+      "estimate": 10698124.050084218,
+      "online_seconds": 0.009219957999903272,
+      "deployment_estimate": 10698124.050084218
+    },
+    {
+      "index": 13,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>1990 AND mc.company_type_id=2;",
+      "truth": 12738511,
+      "estimate": 33793177.31784498,
+      "online_seconds": 0.009290958999827126,
+      "deployment_estimate": 33793177.31784498
+    },
+    {
+      "index": 14,
+      "sql": "SELECT * FROM movie_keyword AS mk,title AS t,cast_info AS ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2010 AND mk.keyword_id=8200;",
+      "truth": 1224,
+      "estimate": 77517.12934287667,
+      "online_seconds": 0.009411374999672262,
+      "deployment_estimate": 77517.12934287667
+    },
+    {
+      "index": 15,
+      "sql": "SELECT * FROM movie_keyword AS mk,title AS t,cast_info AS ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2014;",
+      "truth": 13221,
+      "estimate": 434318.2576304162,
+      "online_seconds": 0.009394000000156666,
+      "deployment_estimate": 434318.2576304162
+    },
+    {
+      "index": 16,
+      "sql": "SELECT * FROM movie_keyword AS mk,title AS t,cast_info AS ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2014 AND mk.keyword_id=8200;",
+      "truth": 33,
+      "estimate": 11492.215528127634,
+      "online_seconds": 0.009399582999776612,
+      "deployment_estimate": 11492.215528127634
+    },
+    {
+      "index": 17,
+      "sql": "SELECT * FROM movie_keyword AS mk,title AS t,cast_info AS ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000 AND mk.keyword_id=8200;",
+      "truth": 1224,
+      "estimate": 81258.19871249924,
+      "online_seconds": 0.0093927910002094,
+      "deployment_estimate": 81258.19871249924
+    },
+    {
+      "index": 18,
+      "sql": "SELECT * FROM movie_keyword AS mk,title AS t,cast_info AS ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000;",
+      "truth": 114182642,
+      "estimate": 378975385.29089695,
+      "online_seconds": 0.009238083000127517,
+      "deployment_estimate": 378975385.29089695
+    },
+    {
+      "index": 19,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<1995;",
+      "truth": 4533382,
+      "estimate": 12472084.000000011,
+      "online_seconds": 0.007340499999827443,
+      "deployment_estimate": 12472084.000000011
+    },
+    {
+      "index": 20,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<1984;",
+      "truth": 695701,
+      "estimate": 1162162.9999999965,
+      "online_seconds": 0.007413124999857246,
+      "deployment_estimate": 1162162.9999999965
+    },
+    {
+      "index": 21,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<2010;",
+      "truth": 21454165,
+      "estimate": 34227673.999999985,
+      "online_seconds": 0.00731050000013056,
+      "deployment_estimate": 34227673.999999985
+    },
+    {
+      "index": 22,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t,movie_companies AS mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=2;",
+      "truth": 13355828,
+      "estimate": 32912278.935953707,
+      "online_seconds": 0.0074555000001055305,
+      "deployment_estimate": 32912278.935953707
+    },
+    {
+      "index": 23,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t,movie_companies AS mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=4;",
+      "truth": 4450853,
+      "estimate": 13196639.115977071,
+      "online_seconds": 0.007423042000027635,
+      "deployment_estimate": 13196639.115977071
+    },
+    {
+      "index": 24,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t,movie_companies AS mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=7;",
+      "truth": 794591,
+      "estimate": 2049605.8469793622,
+      "online_seconds": 0.0075834999997823616,
+      "deployment_estimate": 2049605.8469793622
+    },
+    {
+      "index": 25,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t,movie_companies AS mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND t.production_year<2015 AND ci.role_id=2;",
+      "truth": 4893437,
+      "estimate": 23384440.178927224,
+      "online_seconds": 0.009260708000056184,
+      "deployment_estimate": 23384440.178927224
+    },
+    {
+      "index": 26,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t,movie_companies AS mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND t.production_year>2007 AND t.production_year<2010 AND ci.role_id=2;",
+      "truth": 1381288,
+      "estimate": 19548534.68465388,
+      "online_seconds": 0.00926333400002477,
+      "deployment_estimate": 19548534.68465388
+    },
+    {
+      "index": 27,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_companies AS mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>2005 AND ci.role_id=1;",
+      "truth": 8720022,
+      "estimate": 37740152.04639736,
+      "online_seconds": 0.00919237499965675,
+      "deployment_estimate": 37740152.04639736
+    },
+    {
+      "index": 28,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_companies AS mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>2010 AND ci.role_id=1;",
+      "truth": 2873214,
+      "estimate": 21232915.89853117,
+      "online_seconds": 0.011597582999911538,
+      "deployment_estimate": 21232915.89853117
+    },
+    {
+      "index": 29,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_companies AS mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>1990;",
+      "truth": 56965394,
+      "estimate": 106690522.58576445,
+      "online_seconds": 0.009473292000166111,
+      "deployment_estimate": 106690522.58576445
+    },
+    {
+      "index": 30,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2000;",
+      "truth": 7153,
+      "estimate": 111942.09099191077,
+      "online_seconds": 0.00988983300021573,
+      "deployment_estimate": 111942.09099191077
+    },
+    {
+      "index": 31,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2;",
+      "truth": 14102,
+      "estimate": 111942.09099191077,
+      "online_seconds": 0.008573749999868596,
+      "deployment_estimate": 111942.09099191077
+    },
+    {
+      "index": 32,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.production_year>1950;",
+      "truth": 31339132,
+      "estimate": 59253999.48506835,
+      "online_seconds": 0.009336249999705615,
+      "deployment_estimate": 59253999.48506835
+    },
+    {
+      "index": 33,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2005 AND t.production_year<2008 AND mc.company_type_id=2;",
+      "truth": 75440,
+      "estimate": 2178535.033912415,
+      "online_seconds": 0.011602791999848705,
+      "deployment_estimate": 2178535.033912415
+    },
+    {
+      "index": 34,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=113 AND mi.info_type_id=105;",
+      "truth": 72,
+      "estimate": 4122.061858356494,
+      "online_seconds": 0.009473416999753681,
+      "deployment_estimate": 4122.061858356494
+    },
+    {
+      "index": 35,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2000 AND t.production_year<2010 AND mc.company_type_id=2;",
+      "truth": 305691,
+      "estimate": 2880612.8340578745,
+      "online_seconds": 0.011475540999981604,
+      "deployment_estimate": 2880612.8340578745
+    },
+    {
+      "index": 36,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,movie_info_idx AS mi_idx WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=mi_idx.movie_id AND t.kind_id=1 AND mc.company_type_id=2 AND mi_idx.info_type_id=101 AND mi.info_type_id=16;",
+      "truth": 1919495,
+      "estimate": 6634572.590444013,
+      "online_seconds": 0.0113047079998978,
+      "deployment_estimate": 6634572.590444013
+    },
+    {
+      "index": 37,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2010 AND t.kind_id=1 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 150780,
+      "estimate": 2586136.319529319,
+      "online_seconds": 0.011418000000048778,
+      "deployment_estimate": 2586136.319529319
+    },
+    {
+      "index": 38,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.kind_id=1 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 3243247,
+      "estimate": 11043870.138798472,
+      "online_seconds": 0.01105679100010093,
+      "deployment_estimate": 11043870.138798472
+    },
+    {
+      "index": 39,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2005 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 1043763,
+      "estimate": 7499854.3717523115,
+      "online_seconds": 0.011058791999857931,
+      "deployment_estimate": 7499854.3717523115
+    },
+    {
+      "index": 40,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>2000;",
+      "truth": 512575801,
+      "estimate": 1264006472.2955124,
+      "online_seconds": 0.010996833999797673,
+      "deployment_estimate": 1264006472.2955124
+    },
+    {
+      "index": 41,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2010;",
+      "truth": 206778521,
+      "estimate": 1020116831.7191652,
+      "online_seconds": 0.011303207999844744,
+      "deployment_estimate": 1020116831.7191652
+    },
+    {
+      "index": 42,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>1990;",
+      "truth": 625302823,
+      "estimate": 1264006472.2955124,
+      "online_seconds": 0.011137625000174012,
+      "deployment_estimate": 1264006472.2955124
+    },
+    {
+      "index": 43,
+      "sql": "SELECT * FROM cast_info AS ci,title AS t,movie_keyword AS mk,movie_companies AS mc WHERE t.id=ci.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=117;",
+      "truth": 7796926,
+      "estimate": 84843722.35933769,
+      "online_seconds": 0.008604540999840538,
+      "deployment_estimate": 84843722.35933769
+    },
+    {
+      "index": 44,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,cast_info AS ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=105 AND mi_idx.info_type_id=100;",
+      "truth": 1831108,
+      "estimate": 9430235.81017521,
+      "online_seconds": 0.009397082999839768,
+      "deployment_estimate": 9430235.81017521
+    },
+    {
+      "index": 45,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,cast_info AS ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=101 AND t.production_year>2008 AND t.production_year<2014;",
+      "truth": 2936093,
+      "estimate": 43681053.68479876,
+      "online_seconds": 0.011688209000112693,
+      "deployment_estimate": 43681053.68479876
+    },
+    {
+      "index": 46,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,cast_info AS ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100;",
+      "truth": 16461908,
+      "estimate": 62644826.28924099,
+      "online_seconds": 0.011328707999837206,
+      "deployment_estimate": 62644826.28924099
+    },
+    {
+      "index": 47,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2009;",
+      "truth": 24675801,
+      "estimate": 378643165.5524016,
+      "online_seconds": 0.012308458000006794,
+      "deployment_estimate": 378643165.5524016
+    },
+    {
+      "index": 48,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16;",
+      "truth": 132317651,
+      "estimate": 594216778.7289497,
+      "online_seconds": 0.010635166999691137,
+      "deployment_estimate": 594216778.7289497
+    },
+    {
+      "index": 49,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000;",
+      "truth": 90649859,
+      "estimate": 541410474.3421252,
+      "online_seconds": 0.011615291999987676,
+      "deployment_estimate": 541410474.3421252
+    },
+    {
+      "index": 50,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_keyword AS mk WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>1950 AND t.kind_id=1;",
+      "truth": 151179813,
+      "estimate": 315562701.3041168,
+      "online_seconds": 0.009516208000150073,
+      "deployment_estimate": 315562701.3041168
+    },
+    {
+      "index": 51,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_keyword AS mk WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000 AND t.kind_id=1;",
+      "truth": 84217062,
+      "estimate": 285868345.6847324,
+      "online_seconds": 0.009459250000418251,
+      "deployment_estimate": 285868345.6847324
+    },
+    {
+      "index": 52,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc,movie_info AS mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2000;",
+      "truth": 333474,
+      "estimate": 22363462.08045834,
+      "online_seconds": 0.011379875000329776,
+      "deployment_estimate": 22363462.08045834
+    },
+    {
+      "index": 53,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc,movie_info AS mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>2000 AND t.production_year<2010;",
+      "truth": 307213,
+      "estimate": 19073833.764486983,
+      "online_seconds": 0.012038625000059255,
+      "deployment_estimate": 19073833.764486983
+    },
+    {
+      "index": 54,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc,movie_info AS mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2010;",
+      "truth": 658557,
+      "estimate": 22363462.08045834,
+      "online_seconds": 0.011607332999574282,
+      "deployment_estimate": 22363462.08045834
+    },
+    {
+      "index": 55,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2008 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 8275169,
+      "estimate": 138980569.70353043,
+      "online_seconds": 0.012971624999863707,
+      "deployment_estimate": 138980569.70353043
+    },
+    {
+      "index": 56,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2009 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 5060606,
+      "estimate": 138980569.70353043,
+      "online_seconds": 0.012951959000019997,
+      "deployment_estimate": 138980569.70353043
+    },
+    {
+      "index": 57,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2010;",
+      "truth": 1352809555,
+      "estimate": 45988005730.32203,
+      "online_seconds": 0.01295612500007337,
+      "deployment_estimate": 45988005730.32203
+    },
+    {
+      "index": 58,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2010 AND mc.company_id=22956;",
+      "truth": 191935,
+      "estimate": 711947500.5545421,
+      "online_seconds": 0.013002334000248084,
+      "deployment_estimate": 711947500.5545421
+    },
+    {
+      "index": 59,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000;",
+      "truth": 9537310863,
+      "estimate": 105927576895.57642,
+      "online_seconds": 0.014865791999909561,
+      "deployment_estimate": 105927576895.57642
+    },
+    {
+      "index": 60,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100;",
+      "truth": 492943940,
+      "estimate": 2581860485.247346,
+      "online_seconds": 0.010499875000277825,
+      "deployment_estimate": 2581860485.247346
+    },
+    {
+      "index": 61,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 AND t.production_year>2010;",
+      "truth": 32355583,
+      "estimate": 578024273.846973,
+      "online_seconds": 0.012983457999780512,
+      "deployment_estimate": 578024273.846973
+    },
+    {
+      "index": 62,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_keyword AS mk,movie_info_idx AS mi_idx WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2000 AND t.kind_id=1 AND mi_idx.info_type_id=101;",
+      "truth": 81495003,
+      "estimate": 285868345.68473166,
+      "online_seconds": 0.011379375000160508,
+      "deployment_estimate": 285868345.68473166
+    },
+    {
+      "index": 63,
+      "sql": "SELECT * FROM title AS t,cast_info AS ci,movie_keyword AS mk,movie_info_idx AS mi_idx WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2005 AND t.kind_id=1 AND mi_idx.info_type_id=101;",
+      "truth": 51282842,
+      "estimate": 223709376.46108466,
+      "online_seconds": 0.011354166999808513,
+      "deployment_estimate": 223709376.46108466
+    },
+    {
+      "index": 64,
+      "sql": "SELECT * FROM title AS t,movie_keyword AS mk,movie_companies AS mc,movie_info AS mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year=1998;",
+      "truth": 19006,
+      "estimate": 2718946.807084439,
+      "online_seconds": 0.011489833000268845,
+      "deployment_estimate": 2718946.807084439
+    },
+    {
+      "index": 65,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2000 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 26718423,
+      "estimate": 187826851.30382583,
+      "online_seconds": 0.013060082999800215,
+      "deployment_estimate": 187826851.30382583
+    },
+    {
+      "index": 66,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,movie_keyword AS mk,movie_companies AS mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 15813608,
+      "estimate": 138980569.70353043,
+      "online_seconds": 0.014214709000043513,
+      "deployment_estimate": 138980569.70353043
+    },
+    {
+      "index": 67,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2010 AND mk.keyword_id=7084;",
+      "truth": 1067496,
+      "estimate": 259044079.42376152,
+      "online_seconds": 0.013178374999824882,
+      "deployment_estimate": 259044079.42376152
+    },
+    {
+      "index": 68,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_companies AS mc,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2005 AND mk.keyword_id=7084;",
+      "truth": 268172,
+      "estimate": 227000896.47257292,
+      "online_seconds": 0.013044041999819456,
+      "deployment_estimate": 227000896.47257292
+    },
+    {
+      "index": 69,
+      "sql": "SELECT * FROM title AS t,movie_info AS mi,movie_info_idx AS mi_idx,cast_info AS ci,movie_keyword AS mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 AND t.production_year>2000;",
+      "truth": 258385218,
+      "estimate": 2071444516.1192842,
+      "online_seconds": 0.012844249999943713,
+      "deployment_estimate": 2071444516.1192842
+    }
+  ],
+  "preprocessing_stages": {
+    "CREATE_NORM_TABLE": 0.0010901659998125979,
+    "COMMENT": 0.0002729160000853881,
+    "DROP_TEMP_TABLE": 0.005750245999934123,
+    "CREATE_MCV_TABLE": 0.17690708100053598,
+    "CREATE_HISTOGRAM_TABLE": 0.0032687919997442805,
+    "JOIN_FKPK": 2.142942501000107,
+    "PREFIX": 1.8841037849970235,
+    "BASE": 0.33828091599980326,
+    "MCV": 4.88068495799871,
+    "FKPK_MCV": 3.8514258350001,
+    "FKPK_RANGE": 21.76154762399983,
+    "RANGE": 6.9795272500000465
+  },
+  "original_build_seconds": 127.55287829200006,
+  "build_database_bytes": 3704893440,
+  "base_counts": {
+    "cast_info": 36244344,
+    "movie_info": 14835720,
+    "movie_info_idx": 1380035,
+    "movie_keyword": 4523930,
+    "movie_companies": 2609129,
+    "title": 2528312
+  },
+  "deployment_export_seconds": 0.029555083000104787,
+  "preprocessing_seconds": 127.58243337500016,
+  "retained_tables": [
+    "CAST_INFO_ROLE_ID_mcv",
+    "MOVIE_COMPANIES_COMPANY_ID_mcv",
+    "MOVIE_COMPANIES_COMPANY_TYPE_ID_mcv",
+    "MOVIE_INFO_IDX_INFO_TYPE_ID_mcv",
+    "MOVIE_INFO_INFO_TYPE_ID_mcv",
+    "MOVIE_KEYWORD_KEYWORD_ID_mcv",
+    "norms",
+    "TITLE_KIND_ID_mcv",
+    "TITLE_PRODUCTION_YEAR_histogram",
+    "TITLE_PRODUCTION_YEAR_mcv"
+  ],
+  "serialized_state_bytes": 1325802,
+  "deployment_parity": true
+}

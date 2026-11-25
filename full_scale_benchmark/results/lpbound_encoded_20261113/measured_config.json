@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "description": "Current manuscript evidence selection. Dated directories are explicit inputs, not defaults hidden in code. Copy this file for a fresh cohort; never overwrite historical evidence.",
+  "tools": {
+    "python": "multidataset_study/bc-env/bin/python",
+    "statistics_python": "full_scale_benchmark/reproduction/lp-env/bin/python",
+    "pdf_python": "python3",
+    "tectonic": "tmp/pdfs/tectonic",
+    "pdftoppm": "pdftoppm",
+    "pg_bin": "full_scale_benchmark/reproduction/pilot_install/bin",
+    "xdb_bin": "full_scale_benchmark/reproduction/xdb_install/bin"
+  },
+  "paths": {
+    "results": "full_scale_benchmark/results",
+    "paper_output": "output/pdf",
+    "qa_output": "tmp/pdfs",
+    "other_comparison": "full_scale_benchmark/results/conditional_other_20261109/comparison.json",
+    "imdb_comparison": "full_scale_benchmark/results/conditional_counts_20261109/comparison.json",
+    "legacy_sources": "full_scale_benchmark/results/paper_table_sources.json",
+    "overrides": "full_scale_benchmark/results/paper_source_overrides.json",
+    "selected_sources": "full_scale_benchmark/results/conditional_paper_sources.json",
+    "cc_comparison": "full_scale_benchmark/results/cc_baseline_comparison.json",
+    "native_price": "full_scale_benchmark/results/price_e2e_original_20261110",
+    "shared_price": "full_scale_benchmark/results/price_shared_duckdb_original_20261111",
+    "pg_data": "full_scale_benchmark/reproduction/pilot_data",
+    "block_reference": "full_scale_benchmark/results/block_only_comparison_20261106",
+    "imdb_workload_sources": "full_scale_benchmark/results/imdb_original_comparison_20261109/workload_aware_sources.json",
+    "previous_bayescard": "full_scale_benchmark/results/stats_ceb_20261104/stats/bayescard/result.json",
+    "previous_deepdb": "full_scale_benchmark/results/stats_ceb_20261104/stats/deepdb/result.json",
+    "native_stats_source": "full_scale_benchmark/results/price_statistics_stats_20261105/source",
+    "price_checkpoint": "full_scale_benchmark/results/price_original_checkpoint_20261105",
+    "partition_ablation": "full_scale_benchmark/results/partition_ablation_20261106",
+    "xdb_data": "full_scale_benchmark/reproduction/xdb_data",
+    "evidence_lock": "full_scale_benchmark/reproduction/evidence.lock.json"
+  },
+  "postgres": {
+    "host": "127.0.0.1",
+    "shared_port": 55435,
+    "native_port": 55434,
+    "socket_dir": "/tmp",
+    "xdb_port": 55433
+  },
+  "price": {
+    "timeout_seconds": 300,
+    "repeats": 3,
+    "execution_repeats": 3,
+    "retry_timeouts": false
+  },
+  "validation": {
+    "require_historical_native_indices": true,
+    "require_full_shared_coverage": true
+  },
+  "artifacts": {
+    "factorjoin_stats": "full_scale_benchmark/results/factorjoin_original_20261105_v2",
+    "bayescard_imdb": "full_scale_benchmark/results/bayescard_original_20261105",
+    "deepdb_imdb": "full_scale_benchmark/results/deepdb_original_20261105",
+    "lpbound_stats": "full_scale_benchmark/results/lpbound_original_stats_20261105",
+    "deepdb_stats": "full_scale_benchmark/results/deepdb_stats_original_20261110"
+  },
+  "additional_evidence": [
+    "cpp/benchmarks/eigen_full/*.json",
+    "certification_study/*_queries.json",
+    "certification_study/*_pairs.json",
+    "certification_study/*_rms.json",
+    "certification_study/*_summary.json",
+    "certification_study/*_assumptions.json",
+    "certification_study/verification.json",
+    "full_scale_benchmark/results/partition_ablation_20261106/*/*/ours/result.json",
+    "full_scale_benchmark/results/price_e2e_original_20261110/summary.json",
+    "full_scale_benchmark/results/price_shared_duckdb_original_20261111/inference_parity_audit.json",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/*/factorjoin/source_provenance.json",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/*/factorjoin/original_validation.json",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/*/factorjoin/transport.json",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/*/factorjoin/models/*.pkl",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/financial/factorjoin/pair_bucket_views.pkl",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/financial/factorjoin/pair_view_build_audit.pkl",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/coverage_validation.json",
+    "full_scale_benchmark/results/factorjoin_adapter_fixed_20261113/selection_validation.json",
+    "full_scale_benchmark/results/price_adapter_fixed_20261113/*/price/original_source/datas/statistics/test/*/*.pkl",
+    "full_scale_benchmark/results/price_adapter_fixed_20261113/*/price/postgres_statistics.pkl",
+    "full_scale_benchmark/results/price_adapter_fixed_20261113/transfer_validation.json",
+    "full_scale_benchmark/results/price_adapter_fixed_20261113/inference_parity_audit.json",
+    "full_scale_benchmark/results/price_adapter_fixed_20261113/selection_validation.json",
+    "full_scale_benchmark/results/price_adapter_fixed_20261113/measured_config.json",
+    "full_scale_benchmark/reproduction/metadata/price_financial/*",
+    "full_scale_benchmark/reproduction/metadata/price_tpch/*",
+    "full_scale_benchmark/vendor/PRICE/results/model_params.pth"
+  ]
+}

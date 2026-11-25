@@ -1,0 +1,4059 @@
+{
+  "dataset": "imdb_1pct",
+  "method": "factorjoin",
+  "status": "complete",
+  "rows": [
+    {
+      "index": 0,
+      "truth": 4.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+      "estimate": 63.99999999999999,
+      "error": null,
+      "estimation_seconds": 0.0015889169999994124,
+      "estimation_timings": [
+        0.0015196250000002465,
+        0.0015889169999994124,
+        0.0016165419999989439
+      ],
+      "qerror": 15.999999999999998,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005818208999999186,
+          "execution_seconds": 0.0015853329999995225,
+          "total_seconds": 0.0074035419999987084,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"info_type_id\" = 112.0 AND a1.\"id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006229417000000126,
+          "execution_seconds": 0.001371833000000322,
+          "total_seconds": 0.007601250000000448,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"info_type_id\" = 112.0 AND a1.\"id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006099417000001495,
+          "execution_seconds": 0.0013187920000010678,
+          "total_seconds": 0.0074182090000025624,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"info_type_id\" = 112.0 AND a1.\"id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+      "estimate": 0.0,
+      "error": null,
+      "estimation_seconds": 0.0018907919999993084,
+      "estimation_timings": [
+        0.0019462089999997545,
+        0.0018907919999993084,
+        0.0018807080000016185
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007637292000000073,
+          "execution_seconds": 0.001195750000000828,
+          "total_seconds": 0.008833042000000901,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"movie_companies\" AS a0) CROSS JOIN \"title\" AS a1) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00794041699999859,
+          "execution_seconds": 0.0012681669999992096,
+          "total_seconds": 0.0092085839999978,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"movie_companies\" AS a0) CROSS JOIN \"title\" AS a1) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007723042000000291,
+          "execution_seconds": 0.0011877499999997099,
+          "total_seconds": 0.008910792,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"movie_companies\" AS a0) CROSS JOIN \"title\" AS a1) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+      "estimate": 63.99999999999999,
+      "error": null,
+      "estimation_seconds": 0.001945375000000027,
+      "estimation_timings": [
+        0.001945375000000027,
+        0.001875000000000071,
+        0.001965124999999901
+      ],
+      "qerror": 63.99999999999999,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007689167000000552,
+          "execution_seconds": 0.0012045000000000528,
+          "total_seconds": 0.008893667000000605,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"info_type_id\" = 112.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007591166999999288,
+          "execution_seconds": 0.001162583999999356,
+          "total_seconds": 0.008753750999998644,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"info_type_id\" = 112.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00840325000000064,
+          "execution_seconds": 0.0012928329999990495,
+          "total_seconds": 0.009696082999999689,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"info_type_id\" = 112.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+      "estimate": 0.0,
+      "error": null,
+      "estimation_seconds": 0.001975332999998969,
+      "estimation_timings": [
+        0.0020759999999988565,
+        0.001975332999998969,
+        0.0018877499999998548
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007623291999999893,
+          "execution_seconds": 0.0012157919999999933,
+          "total_seconds": 0.008839083999999886,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"movie_companies\" AS a0) CROSS JOIN \"title\" AS a1) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00764754200000084,
+          "execution_seconds": 0.0012837920000006164,
+          "total_seconds": 0.008931334000001456,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"movie_companies\" AS a0) CROSS JOIN \"title\" AS a1) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007857124999999243,
+          "execution_seconds": 0.001210292000001445,
+          "total_seconds": 0.009067417000000688,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a2 CROSS JOIN \"movie_companies\" AS a0) CROSS JOIN \"title\" AS a1) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"movie_id\"=a2.\"movie_id\" AND a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a2.\"movie_id\" AND a1.\"production_year\" > 2000.0"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "truth": 1530.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0",
+      "estimate": 470.4484126984127,
+      "error": null,
+      "estimation_seconds": 0.0011607920000002991,
+      "estimation_timings": [
+        0.0011537500000002865,
+        0.0011607920000002991,
+        0.0011637079999999855
+      ],
+      "qerror": 3.2522163083177986,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004311792000001091,
+          "execution_seconds": 0.001660000000001105,
+          "total_seconds": 0.005971792000002196,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"keyword_id\" = 117.0 AND a1.\"id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004237665999999862,
+          "execution_seconds": 0.0015778749999988406,
+          "total_seconds": 0.005815540999998703,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"keyword_id\" = 117.0 AND a1.\"id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004413374999998609,
+          "execution_seconds": 0.00168008300000011,
+          "total_seconds": 0.006093457999998719,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a0) WHERE a2.\"keyword_id\" = 117.0 AND a1.\"id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "truth": 540938.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 4064708.0,
+      "error": null,
+      "estimation_seconds": 0.0012565000000002158,
+      "estimation_timings": [
+        0.0012622089999982933,
+        0.0012565000000002158,
+        0.0012252500000009547
+      ],
+      "qerror": 7.514184620048878,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004291458000000858,
+          "execution_seconds": 0.005018124999999429,
+          "total_seconds": 0.009309583000000288,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0046831669999995995,
+          "execution_seconds": 0.004641708999999494,
+          "total_seconds": 0.009324875999999094,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004321834000000635,
+          "execution_seconds": 0.004810875000000436,
+          "total_seconds": 0.009132709000001071,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "truth": 126452.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 3845979.0,
+      "error": null,
+      "estimation_seconds": 0.0011521670000007589,
+      "estimation_timings": [
+        0.0011521670000007589,
+        0.0011481670000001998,
+        0.001288959000000034
+      ],
+      "qerror": 30.414536741214057,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004325707999999651,
+          "execution_seconds": 0.00360116699999935,
+          "total_seconds": 0.007926874999999,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0042681659999992405,
+          "execution_seconds": 0.00388558299999886,
+          "total_seconds": 0.0081537489999981,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004502083000000212,
+          "execution_seconds": 0.0037562500000003496,
+          "total_seconds": 0.008258333000000562,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "truth": 1385376.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 4193684.0,
+      "error": null,
+      "estimation_seconds": 0.0012010839999998524,
+      "estimation_timings": [
+        0.0013031249999997385,
+        0.0012010839999998524,
+        0.0011836250000012427
+      ],
+      "qerror": 3.027108885963089,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004514332999999482,
+          "execution_seconds": 0.006681250000001526,
+          "total_seconds": 0.011195583000001008,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004416624999999286,
+          "execution_seconds": 0.0068398330000007945,
+          "total_seconds": 0.01125645800000008,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004336834000000067,
+          "execution_seconds": 0.007458583000000019,
+          "total_seconds": 0.011795417000000086,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "truth": 8190.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 120534.0,
+      "error": null,
+      "estimation_seconds": 0.0014245420000005282,
+      "estimation_timings": [
+        0.0016072080000011368,
+        0.0014245420000005282,
+        0.001423332999999971
+      ],
+      "qerror": 14.717216117216116,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00575324999999971,
+          "execution_seconds": 0.0016106249999996436,
+          "total_seconds": 0.007363874999999354,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_keyword\" AS a2) WHERE a1.\"info_type_id\" = 101.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005460000000001131,
+          "execution_seconds": 0.0016557920000010995,
+          "total_seconds": 0.00711579200000223,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_keyword\" AS a2) WHERE a1.\"info_type_id\" = 101.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005562292000000468,
+          "execution_seconds": 0.001620624999999265,
+          "total_seconds": 0.007182916999999733,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_keyword\" AS a2) WHERE a1.\"info_type_id\" = 101.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "truth": 1669.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 113756.0,
+      "error": null,
+      "estimation_seconds": 0.0013694169999993733,
+      "estimation_timings": [
+        0.0013675419999987781,
+        0.0013694169999993733,
+        0.0013875000000016513
+      ],
+      "qerror": 68.15817855002996,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005617874999998662,
+          "execution_seconds": 0.0016316249999999144,
+          "total_seconds": 0.0072494999999985765,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005659667000001534,
+          "execution_seconds": 0.0016286669999985293,
+          "total_seconds": 0.007288334000000063,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005633166999999162,
+          "execution_seconds": 0.0015456670000002504,
+          "total_seconds": 0.007178833999999412,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "truth": 19733.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 121907.0,
+      "error": null,
+      "estimation_seconds": 0.0014337910000001841,
+      "estimation_timings": [
+        0.0014493330000000526,
+        0.0014337910000001841,
+        0.001420541999999969
+      ],
+      "qerror": 6.1778239497288805,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00562141699999863,
+          "execution_seconds": 0.002124042000000159,
+          "total_seconds": 0.007745458999998789,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_keyword\" AS a2) WHERE a1.\"info_type_id\" = 101.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005702750000001089,
+          "execution_seconds": 0.0019668750000008117,
+          "total_seconds": 0.007669625000001901,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_keyword\" AS a2) WHERE a1.\"info_type_id\" = 101.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005965041999999698,
+          "execution_seconds": 0.001871500000000026,
+          "total_seconds": 0.007836541999999724,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_info_idx\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_keyword\" AS a2) WHERE a1.\"info_type_id\" = 101.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "truth": 58157.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+      "estimate": 732081.0031243211,
+      "error": null,
+      "estimation_seconds": 0.001724957999998722,
+      "estimation_timings": [
+        0.001724957999998722,
+        0.001832874999999845,
+        0.001683583000000155
+      ],
+      "qerror": 12.5880118149891,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0064596659999995865,
+          "execution_seconds": 0.0035352090000007053,
+          "total_seconds": 0.009994875000000292,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006717082999999846,
+          "execution_seconds": 0.0037363340000009515,
+          "total_seconds": 0.010453417000000798,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006471875000000793,
+          "execution_seconds": 0.003526416999999782,
+          "total_seconds": 0.009998292000000575,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "truth": 20245.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+      "estimate": 702319.6936571002,
+      "error": null,
+      "estimation_seconds": 0.0016289999999994365,
+      "estimation_timings": [
+        0.0016289999999994365,
+        0.0016088340000006696,
+        0.001812583000001311
+      ],
+      "qerror": 34.69101969163251,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006528583999999782,
+          "execution_seconds": 0.003340624999999875,
+          "total_seconds": 0.009869208999999657,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006849957999998324,
+          "execution_seconds": 0.0032244999999999635,
+          "total_seconds": 0.010074457999998288,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007381291999999817,
+          "execution_seconds": 0.0032142090000011336,
+          "total_seconds": 0.01059550100000095,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "truth": 126333.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+      "estimate": 750572.8282889432,
+      "error": null,
+      "estimation_seconds": 0.0017420000000001323,
+      "estimation_timings": [
+        0.0016695829999999745,
+        0.0017420000000001323,
+        0.0018181249999997817
+      ],
+      "qerror": 5.941225398660232,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006553583000000529,
+          "execution_seconds": 0.003562167000000116,
+          "total_seconds": 0.010115750000000645,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_companies\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"company_type_id\" = 2.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00651233299999987,
+          "execution_seconds": 0.0035146660000009433,
+          "total_seconds": 0.010026999000000814,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_companies\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"company_type_id\" = 2.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006513166999999598,
+          "execution_seconds": 0.0036361659999997187,
+          "total_seconds": 0.010149332999999316,
+          "estimator_calls": 7,
+          "order": [
+            2,
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_companies\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"company_type_id\" = 2.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 54.21169716541085,
+      "error": null,
+      "estimation_seconds": 0.0015337500000001114,
+      "estimation_timings": [
+        0.0015677089999996952,
+        0.0015337500000001114,
+        0.0015265000000006523
+      ],
+      "qerror": 54.21169716541085,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006026709000000352,
+          "execution_seconds": 0.006859791000000115,
+          "total_seconds": 0.012886500000000467,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006147625000000545,
+          "execution_seconds": 0.006402957999998904,
+          "total_seconds": 0.012550582999999449,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006072791999999438,
+          "execution_seconds": 0.0065177080000005105,
+          "total_seconds": 0.012590499999999949,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "truth": 90.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 2532.6923076923076,
+      "error": null,
+      "estimation_seconds": 0.001134999999999664,
+      "estimation_timings": [
+        0.0011425000000002683,
+        0.001134999999999664,
+        0.0011317080000008417
+      ],
+      "qerror": 28.14102564102564,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0040754999999990105,
+          "execution_seconds": 0.0067172079999995304,
+          "total_seconds": 0.010792707999998541,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"cast_info\" AS a2) CROSS JOIN \"movie_keyword\" AS a0) WHERE a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004543833999999691,
+          "execution_seconds": 0.006783459000001102,
+          "total_seconds": 0.011327293000000793,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"cast_info\" AS a2) CROSS JOIN \"movie_keyword\" AS a0) WHERE a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004611083999998655,
+          "execution_seconds": 0.008278999999999925,
+          "total_seconds": 0.01289008399999858,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"cast_info\" AS a2) CROSS JOIN \"movie_keyword\" AS a0) WHERE a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 0.32745438988711323,
+      "error": null,
+      "estimation_seconds": 0.001476709000000298,
+      "estimation_timings": [
+        0.0014952919999995373,
+        0.001476709000000298,
+        0.0014710000000004442
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005819333999999898,
+          "execution_seconds": 0.0060041249999986945,
+          "total_seconds": 0.011823458999998593,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006236624999999663,
+          "execution_seconds": 0.0077931669999991016,
+          "total_seconds": 0.014029791999998764,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0060602920000008,
+          "execution_seconds": 0.006044916000000455,
+          "total_seconds": 0.012105208000001255,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 55.29673484033011,
+      "error": null,
+      "estimation_seconds": 0.0015604159999984546,
+      "estimation_timings": [
+        0.0015604159999984546,
+        0.0015273330000002971,
+        0.0015739579999998199
+      ],
+      "qerror": 55.29673484033011,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005774750000000495,
+          "execution_seconds": 0.0063682919999994425,
+          "total_seconds": 0.012143041999999937,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0061259580000001534,
+          "execution_seconds": 0.006809916999999999,
+          "total_seconds": 0.012935875000000152,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006919249999999266,
+          "execution_seconds": 0.006926124999999672,
+          "total_seconds": 0.013845374999998938,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"cast_info\" AS a2) WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "truth": 1050004.0,
+      "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 2050333.0,
+      "error": null,
+      "estimation_seconds": 0.0012254580000004012,
+      "estimation_timings": [
+        0.0012254580000004012,
+        0.0011783750000002868,
+        0.0014070839999984486
+      ],
+      "qerror": 1.952690656416547,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00430216600000044,
+          "execution_seconds": 0.009788125000000036,
+          "total_seconds": 0.014090291000000477,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_keyword\" AS a0) CROSS JOIN \"cast_info\" AS a2) WHERE a1.\"production_year\" > 2000.0 AND a0.\"movie_id\"=a1.\"id\" AND a2.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00460704199999995,
+          "execution_seconds": 0.009461708999999985,
+          "total_seconds": 0.014068750999999935,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_keyword\" AS a0) CROSS JOIN \"cast_info\" AS a2) WHERE a1.\"production_year\" > 2000.0 AND a0.\"movie_id\"=a1.\"id\" AND a2.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004928542000000036,
+          "execution_seconds": 0.009781915999999669,
+          "total_seconds": 0.014710457999999704,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_keyword\" AS a0) CROSS JOIN \"cast_info\" AS a2) WHERE a1.\"production_year\" > 2000.0 AND a0.\"movie_id\"=a1.\"id\" AND a2.\"movie_id\"=a1.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "truth": 46893.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0",
+      "estimate": 48091.0,
+      "error": null,
+      "estimation_seconds": 0.0009874590000009675,
+      "estimation_timings": [
+        0.0009997080000001546,
+        0.0009874590000009675,
+        0.0009814999999999685
+      ],
+      "qerror": 1.0255475230844688,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016716670000000988,
+          "execution_seconds": 0.005873499999999865,
+          "total_seconds": 0.007545166999999964,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0 AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0020455419999994007,
+          "execution_seconds": 0.005892041000000958,
+          "total_seconds": 0.007937583000000359,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0 AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.002039417000000654,
+          "execution_seconds": 0.007902749999999514,
+          "total_seconds": 0.009942167000000168,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0 AND a0.\"movie_id\"=a1.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "truth": 6474.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0",
+      "estimate": 6692.0,
+      "error": null,
+      "estimation_seconds": 0.0010820830000000115,
+      "estimation_timings": [
+        0.001020500000000979,
+        0.0010820830000000115,
+        0.0010969999999996816
+      ],
+      "qerror": 1.0336731541550819,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016600839999991734,
+          "execution_seconds": 0.005667582999999254,
+          "total_seconds": 0.007327666999998428,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0 AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017733330000009317,
+          "execution_seconds": 0.005709791999999325,
+          "total_seconds": 0.007483125000000257,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0 AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017955409999999006,
+          "execution_seconds": 0.0059432499999996224,
+          "total_seconds": 0.007738790999999523,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0 AND a0.\"movie_id\"=a1.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "truth": 212305.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0",
+      "estimate": 217031.0,
+      "error": null,
+      "estimation_seconds": 0.001011249999999464,
+      "estimation_timings": [
+        0.001017916999998647,
+        0.001011249999999464,
+        0.0010033749999998065
+      ],
+      "qerror": 1.0222604272155624,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017071669999992878,
+          "execution_seconds": 0.006932708000000787,
+          "total_seconds": 0.008639875000000075,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0 AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001903167000000039,
+          "execution_seconds": 0.006702125000000336,
+          "total_seconds": 0.008605292000000375,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0 AND a0.\"movie_id\"=a1.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0018772919999996418,
+          "execution_seconds": 0.0064612090000011335,
+          "total_seconds": 0.008338501000000775,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"title\" AS a1 CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0 AND a0.\"movie_id\"=a1.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "truth": 126630.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 620064.0,
+      "error": null,
+      "estimation_seconds": 0.0011642090000005823,
+      "estimation_timings": [
+        0.0011526660000011901,
+        0.0014330840000003064,
+        0.0011642090000005823
+      ],
+      "qerror": 4.896659559346126,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0038985419999999493,
+          "execution_seconds": 0.005288291000001166,
+          "total_seconds": 0.009186833000001116,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003929874999998972,
+          "execution_seconds": 0.005551792000000333,
+          "total_seconds": 0.009481666999999305,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0045088330000009336,
+          "execution_seconds": 0.005284999999998874,
+          "total_seconds": 0.009793832999999807,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "truth": 43185.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 4.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 274917.0,
+      "error": null,
+      "estimation_seconds": 0.0010964169999994056,
+      "estimation_timings": [
+        0.0011281249999992582,
+        0.0010653329999996686,
+        0.0010964169999994056
+      ],
+      "qerror": 6.366029871483154,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0038671250000010815,
+          "execution_seconds": 0.004342000000001178,
+          "total_seconds": 0.00820912500000226,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 4.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003886250000000757,
+          "execution_seconds": 0.004258749999999978,
+          "total_seconds": 0.008145000000000735,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 4.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004014665999999778,
+          "execution_seconds": 0.004458874999999196,
+          "total_seconds": 0.008473540999998974,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 4.0"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "truth": 7611.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 37193.0,
+      "error": null,
+      "estimation_seconds": 0.0011141249999990777,
+      "estimation_timings": [
+        0.0012902079999985716,
+        0.0011141249999990777,
+        0.0010821249999999338
+      ],
+      "qerror": 4.886742872158718,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003820540999999622,
+          "execution_seconds": 0.0040824590000010375,
+          "total_seconds": 0.00790300000000066,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"cast_info\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a2) WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004243667000000784,
+          "execution_seconds": 0.003970665999998957,
+          "total_seconds": 0.00821433299999974,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"cast_info\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a2) WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003921000000000063,
+          "execution_seconds": 0.003765666999999695,
+          "total_seconds": 0.007686666999999758,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"cast_info\" AS a0 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a2) WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "truth": 44398.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 618086.0,
+      "error": null,
+      "estimation_seconds": 0.0015742500000008874,
+      "estimation_timings": [
+        0.0015742500000008874,
+        0.001743250000000529,
+        0.0015697499999998143
+      ],
+      "qerror": 13.921482949682417,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005969458000000927,
+          "execution_seconds": 0.004947082999999353,
+          "total_seconds": 0.01091654100000028,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005973166000000418,
+          "execution_seconds": 0.004935374999998743,
+          "total_seconds": 0.010908540999999161,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006118000000000734,
+          "execution_seconds": 0.005046000000000106,
+          "total_seconds": 0.01116400000000084,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "truth": 10797.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 433863.0,
+      "error": null,
+      "estimation_seconds": 0.0015662499999997692,
+      "estimation_timings": [
+        0.0014742499999993441,
+        0.0016411669999989442,
+        0.0015662499999997692
+      ],
+      "qerror": 40.183662128368994,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005857708000000628,
+          "execution_seconds": 0.004936125000000402,
+          "total_seconds": 0.01079383300000103,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005757416999999876,
+          "execution_seconds": 0.0045790839999995114,
+          "total_seconds": 0.010336500999999387,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005651124999999979,
+          "execution_seconds": 0.004986541999999261,
+          "total_seconds": 0.01063766699999924,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a1 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a0) WHERE a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"id\" AND a0.\"movie_id\"=a1.\"id\" AND a0.\"role_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "truth": 82297.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 751617.0,
+      "error": null,
+      "estimation_seconds": 0.001477209000000812,
+      "estimation_timings": [
+        0.0014054580000006922,
+        0.0015432090000011556,
+        0.001477209000000812
+      ],
+      "qerror": 9.13298176118206,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005391624999999678,
+          "execution_seconds": 0.005543875000000753,
+          "total_seconds": 0.010935500000000431,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005730583000000067,
+          "execution_seconds": 0.005648458000001355,
+          "total_seconds": 0.011379041000001422,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005668041999999929,
+          "execution_seconds": 0.005747249999998871,
+          "total_seconds": 0.0114152919999988,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "truth": 30727.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 623585.0,
+      "error": null,
+      "estimation_seconds": 0.0013950000000004792,
+      "estimation_timings": [
+        0.0013828330000009714,
+        0.0013950000000004792,
+        0.0015247499999997416
+      ],
+      "qerror": 20.29436651804602,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005932665999999642,
+          "execution_seconds": 0.005504208999999705,
+          "total_seconds": 0.011436874999999347,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006086124999999498,
+          "execution_seconds": 0.005574875000000645,
+          "total_seconds": 0.011661000000000143,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0058077500000006665,
+          "execution_seconds": 0.005741791000000163,
+          "total_seconds": 0.01154954100000083,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "truth": 553690.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 805107.0,
+      "error": null,
+      "estimation_seconds": 0.001280250000000649,
+      "estimation_timings": [
+        0.0012935000000009467,
+        0.001280250000000649,
+        0.0011853330000004547
+      ],
+      "qerror": 1.4540753851433112,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004232458000000605,
+          "execution_seconds": 0.008023708999999712,
+          "total_seconds": 0.012256167000000318,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004605416999998724,
+          "execution_seconds": 0.008356916000000325,
+          "total_seconds": 0.012962332999999049,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0047803340000012184,
+          "execution_seconds": 0.008356041000000758,
+          "total_seconds": 0.013136375000001976,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "truth": 89.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+      "estimate": 149.97531983390573,
+      "error": null,
+      "estimation_seconds": 0.002161749999999074,
+      "estimation_timings": [
+        0.002161749999999074,
+        0.002243415999998888,
+        0.0021210829999986913
+      ],
+      "qerror": 1.685115953189952,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.009345416000000384,
+          "execution_seconds": 0.001658208000000272,
+          "total_seconds": 0.011003624000000656,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00883529200000055,
+          "execution_seconds": 0.0017367500000009528,
+          "total_seconds": 0.010572042000001503,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.008818790999999493,
+          "execution_seconds": 0.0017914579999995794,
+          "total_seconds": 0.010610248999999072,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "truth": 147.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+      "estimate": 150.27258193928822,
+      "error": null,
+      "estimation_seconds": 0.0016475840000005348,
+      "estimation_timings": [
+        0.001722291000000098,
+        0.0016432500000007622,
+        0.0016475840000005348
+      ],
+      "qerror": 1.0222624621720287,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.007498542000000441,
+          "execution_seconds": 0.001632458999999642,
+          "total_seconds": 0.009131001000000083,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006654499999999786,
+          "execution_seconds": 0.0017397499999987076,
+          "total_seconds": 0.008394249999998493,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.006849833000000416,
+          "execution_seconds": 0.0015094169999994023,
+          "total_seconds": 0.008359249999999818,
+          "estimator_calls": 7,
+          "order": [
+            1,
+            0,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "truth": 295315.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 705568.0,
+      "error": null,
+      "estimation_seconds": 0.001188666000000893,
+      "estimation_timings": [
+        0.001188666000000893,
+        0.0011705839999986978,
+        0.001649166999998286
+      ],
+      "qerror": 2.389204747473037,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004822250000000139,
+          "execution_seconds": 0.0032193750000004684,
+          "total_seconds": 0.008041625000000607,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_keyword\" AS a1) WHERE a0.\"production_year\" > 1950.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0044272499999991055,
+          "execution_seconds": 0.003017249999999194,
+          "total_seconds": 0.0074444999999983,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_keyword\" AS a1) WHERE a0.\"production_year\" > 1950.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004718332999999575,
+          "execution_seconds": 0.003179750000001036,
+          "total_seconds": 0.00789808300000061,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_keyword\" AS a1) WHERE a0.\"production_year\" > 1950.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "truth": 726.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+      "estimate": 322635.6476389063,
+      "error": null,
+      "estimation_seconds": 0.0028174160000009607,
+      "estimation_timings": [
+        0.0028174160000009607,
+        0.002872625000000184,
+        0.002491750000000792
+      ],
+      "qerror": 444.40171851089025,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.021013541000000302,
+          "execution_seconds": 0.002657042000000942,
+          "total_seconds": 0.023670583000001244,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.021445458999998834,
+          "execution_seconds": 0.0025210840000013945,
+          "total_seconds": 0.02396654300000023,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.021717042000000575,
+          "execution_seconds": 0.0028516249999999133,
+          "total_seconds": 0.024568667000000488,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 113.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 0.0,
+      "error": null,
+      "estimation_seconds": 0.0017253340000014106,
+      "estimation_timings": [
+        0.0017253340000014106,
+        0.0016520829999997488,
+        0.001767208999998715
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013389709000000138,
+          "execution_seconds": 0.0025159999999999627,
+          "total_seconds": 0.0159057090000001,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a3) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 105.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013684959000000774,
+          "execution_seconds": 0.0025667089999998893,
+          "total_seconds": 0.016251668000000663,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a3) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 105.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013367332999999704,
+          "execution_seconds": 0.003103916000000595,
+          "total_seconds": 0.0164712490000003,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a3) WHERE a2.\"info_type_id\" = 113.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 105.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "truth": 3106.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+      "estimate": 350949.831652432,
+      "error": null,
+      "estimation_seconds": 0.002822500000000616,
+      "estimation_timings": [
+        0.0029838340000001295,
+        0.002692375000000524,
+        0.002822500000000616
+      ],
+      "qerror": 112.99093098919252,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.02167666700000126,
+          "execution_seconds": 0.003424166000000284,
+          "total_seconds": 0.025100833000001543,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a3.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.022031500000000648,
+          "execution_seconds": 0.0033546250000000555,
+          "total_seconds": 0.025386125000000703,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a3.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.021674041999999005,
+          "execution_seconds": 0.0029622919999994224,
+          "total_seconds": 0.024636333999998428,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a3.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "truth": 19218.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+      "estimate": 778249.7299612183,
+      "error": null,
+      "estimation_seconds": 0.002499000000000251,
+      "estimation_timings": [
+        0.0024686670000004796,
+        0.0024995420000006874,
+        0.002499000000000251
+      ],
+      "qerror": 40.495875219128855,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.02054062499999887,
+          "execution_seconds": 0.003081875000001233,
+          "total_seconds": 0.023622500000000102,
+          "estimator_calls": 15,
+          "order": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a3 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a3.\"info_type_id\" = 101.0 AND a0.\"id\"=a3.\"movie_id\" AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a3.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a3.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.020435792000000674,
+          "execution_seconds": 0.00340166700000033,
+          "total_seconds": 0.023837459000001004,
+          "estimator_calls": 15,
+          "order": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a3 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a3.\"info_type_id\" = 101.0 AND a0.\"id\"=a3.\"movie_id\" AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a3.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a3.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01963437500000076,
+          "execution_seconds": 0.003315833000000268,
+          "total_seconds": 0.022950208000001027,
+          "estimator_calls": 15,
+          "order": [
+            3,
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a3 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) WHERE a3.\"info_type_id\" = 101.0 AND a0.\"id\"=a3.\"movie_id\" AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a3.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a1.\"movie_id\"=a3.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "truth": 1329.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 1410015.9782133172,
+      "error": null,
+      "estimation_seconds": 0.0023791249999991493,
+      "estimation_timings": [
+        0.00282520799999908,
+        0.0023791249999991493,
+        0.002265875000000861
+      ],
+      "qerror": 1060.9601039979814,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.019402416000000144,
+          "execution_seconds": 0.003206332999999617,
+          "total_seconds": 0.02260874899999976,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01899070799999869,
+          "execution_seconds": 0.005183332999999735,
+          "total_seconds": 0.024174040999998425,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.018395333999999153,
+          "execution_seconds": 0.0032394579999994733,
+          "total_seconds": 0.021634791999998626,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "truth": 28823.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 1448171.0,
+      "error": null,
+      "estimation_seconds": 0.0019515840000003948,
+      "estimation_timings": [
+        0.0019515840000003948,
+        0.002036291999999662,
+        0.0019407920000009682
+      ],
+      "qerror": 50.24359018839122,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01547099999999979,
+          "execution_seconds": 0.0030837500000000517,
+          "total_seconds": 0.018554749999999842,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015178625000000778,
+          "execution_seconds": 0.0030649169999996673,
+          "total_seconds": 0.018243542000000446,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015394416000001243,
+          "execution_seconds": 0.0036404159999996466,
+          "total_seconds": 0.01903483200000089,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "truth": 8739.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 1444257.0,
+      "error": null,
+      "estimation_seconds": 0.0019967909999998312,
+      "estimation_timings": [
+        0.0019967909999998312,
+        0.0020537090000001257,
+        0.001994916999999319
+      ],
+      "qerror": 165.26570545829043,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015986208000001056,
+          "execution_seconds": 0.0032751669999999677,
+          "total_seconds": 0.019261375000001024,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016583750000000563,
+          "execution_seconds": 0.003040708000000336,
+          "total_seconds": 0.0196244580000009,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016041500000000042,
+          "execution_seconds": 0.002949917000000468,
+          "total_seconds": 0.01899141700000051,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "truth": 4674393.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 30722300.0,
+      "error": null,
+      "estimation_seconds": 0.001817457999999661,
+      "estimation_timings": [
+        0.0017525420000001901,
+        0.0020405829999994296,
+        0.001817457999999661
+      ],
+      "qerror": 6.572468339739513,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014376957999999718,
+          "execution_seconds": 0.014337582999999654,
+          "total_seconds": 0.02871454099999937,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014386832999999655,
+          "execution_seconds": 0.014017917000000324,
+          "total_seconds": 0.02840474999999998,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01486758299999913,
+          "execution_seconds": 0.014056540999998646,
+          "total_seconds": 0.028924123999997775,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "truth": 1831451.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 30317620.0,
+      "error": null,
+      "estimation_seconds": 0.0018330419999994518,
+      "estimation_timings": [
+        0.0018900840000011243,
+        0.0018049580000010224,
+        0.0018330419999994518
+      ],
+      "qerror": 16.55387995638431,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014549125000000274,
+          "execution_seconds": 0.007847875000001281,
+          "total_seconds": 0.022397000000001555,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014680249999999617,
+          "execution_seconds": 0.007837416000000985,
+          "total_seconds": 0.022517666000000602,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014997582999999537,
+          "execution_seconds": 0.007420749999999643,
+          "total_seconds": 0.02241833299999918,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "truth": 5527551.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 30804983.0,
+      "error": null,
+      "estimation_seconds": 0.001957291000000083,
+      "estimation_timings": [
+        0.0018576249999995298,
+        0.0019717499999991617,
+        0.001957291000000083
+      ],
+      "qerror": 5.572989376307881,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015676292000000203,
+          "execution_seconds": 0.01594804099999969,
+          "total_seconds": 0.03162433299999989,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014611791000000096,
+          "execution_seconds": 0.016538292000001675,
+          "total_seconds": 0.03115008300000177,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01471675000000161,
+          "execution_seconds": 0.01662083299999928,
+          "total_seconds": 0.03133758300000089,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a3) WHERE a0.\"production_year\" > 1990.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "truth": 89480.0,
+      "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0 AND a3.\"movie_id\"=a0.\"movie_id\"",
+      "estimate": 22628.214285714286,
+      "error": null,
+      "estimation_seconds": 0.0016154579999998475,
+      "estimation_timings": [
+        0.0016154579999998475,
+        0.0016346249999994455,
+        0.0014555420000004204
+      ],
+      "qerror": 3.954355340204233,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.010962915999998657,
+          "execution_seconds": 0.007815250000000162,
+          "total_seconds": 0.01877816599999882,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"keyword_id\" = 117.0 AND a1.\"id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.012178542000000903,
+          "execution_seconds": 0.007607750000000024,
+          "total_seconds": 0.019786292000000927,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"keyword_id\" = 117.0 AND a1.\"id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.011172417000000934,
+          "execution_seconds": 0.007638292000001101,
+          "total_seconds": 0.018810709000002035,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            1,
+            3,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a2 CROSS JOIN \"title\" AS a1) CROSS JOIN \"movie_companies\" AS a3) CROSS JOIN \"cast_info\" AS a0) WHERE a2.\"keyword_id\" = 117.0 AND a1.\"id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\" AND a0.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "truth": 18299.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 86507.0,
+      "error": null,
+      "estimation_seconds": 0.001679708999999363,
+      "estimation_timings": [
+        0.0017181669999999372,
+        0.001679708999999363,
+        0.0016191670000011982
+      ],
+      "qerror": 4.727416798732171,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013376166999998773,
+          "execution_seconds": 0.007919666999999464,
+          "total_seconds": 0.021295833999998237,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"cast_info\" AS a3) WHERE a1.\"info_type_id\" = 105.0 AND a0.\"id\"=a1.\"movie_id\" AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013245833999999235,
+          "execution_seconds": 0.007852666999999869,
+          "total_seconds": 0.021098500999999104,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"cast_info\" AS a3) WHERE a1.\"info_type_id\" = 105.0 AND a0.\"id\"=a1.\"movie_id\" AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013099834000000143,
+          "execution_seconds": 0.008103708000000154,
+          "total_seconds": 0.021203542000000297,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"cast_info\" AS a3) WHERE a1.\"info_type_id\" = 105.0 AND a0.\"id\"=a1.\"movie_id\" AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "truth": 29171.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 725990.0,
+      "error": null,
+      "estimation_seconds": 0.0020799169999996536,
+      "estimation_timings": [
+        0.002083667000000844,
+        0.0020303750000003618,
+        0.0020799169999996536
+      ],
+      "qerror": 24.88738815947345,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.017296250000001123,
+          "execution_seconds": 0.00773045800000105,
+          "total_seconds": 0.025026708000002174,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016691624999999988,
+          "execution_seconds": 0.00813054099999988,
+          "total_seconds": 0.024822165999999868,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.017195875000000527,
+          "execution_seconds": 0.007833874999999324,
+          "total_seconds": 0.02502974999999985,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "truth": 161262.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 731069.0,
+      "error": null,
+      "estimation_seconds": 0.0016219589999995065,
+      "estimation_timings": [
+        0.001627041000000773,
+        0.0016202500000002118,
+        0.0016219589999995065
+      ],
+      "qerror": 4.533423869231437,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013078625000000343,
+          "execution_seconds": 0.008883750000000745,
+          "total_seconds": 0.02196237500000109,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.014045582999999695,
+          "execution_seconds": 0.0088310000000007,
+          "total_seconds": 0.022876583000000394,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01321249999999985,
+          "execution_seconds": 0.008897291999998558,
+          "total_seconds": 0.022109791999998407,
+          "estimator_calls": 15,
+          "order": [
+            2,
+            0,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "truth": 196015.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+      "estimate": 18152486.0,
+      "error": null,
+      "estimation_seconds": 0.002235415999999546,
+      "estimation_timings": [
+        0.0022699170000013424,
+        0.002235415999999546,
+        0.0020645839999993143
+      ],
+      "qerror": 92.6076371706247,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.017259791999999052,
+          "execution_seconds": 0.007230124999999532,
+          "total_seconds": 0.024489916999998584,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.017155875000000265,
+          "execution_seconds": 0.006696208999999342,
+          "total_seconds": 0.023852083999999607,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016967333000000195,
+          "execution_seconds": 0.006815542000000008,
+          "total_seconds": 0.023782875000000203,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "truth": 1104794.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+      "estimate": 18306904.0,
+      "error": null,
+      "estimation_seconds": 0.0016506249999999056,
+      "estimation_timings": [
+        0.0016506249999999056,
+        0.0016208330000004878,
+        0.0016956249999999784
+      ],
+      "qerror": 16.570423083398353,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013331292000000161,
+          "execution_seconds": 0.010774542000000054,
+          "total_seconds": 0.024105834000000215,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013323375000000581,
+          "execution_seconds": 0.01046574999999983,
+          "total_seconds": 0.02378912500000041,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.013580833999998987,
+          "execution_seconds": 0.010600833999999892,
+          "total_seconds": 0.02418166799999888,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "truth": 766612.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+      "estimate": 18297930.0,
+      "error": null,
+      "estimation_seconds": 0.0022401670000000706,
+      "estimation_timings": [
+        0.0022915420000000353,
+        0.002053542000000519,
+        0.0022401670000000706
+      ],
+      "qerror": 23.86856715000548,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016998875000000524,
+          "execution_seconds": 0.00899033299999985,
+          "total_seconds": 0.025989208000000374,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016889084000000665,
+          "execution_seconds": 0.008944083999999464,
+          "total_seconds": 0.02583316800000013,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016868500000001063,
+          "execution_seconds": 0.008857374999999834,
+          "total_seconds": 0.025725875000000897,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            2,
+            1,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "truth": 1323485.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 2066767.7080046113,
+      "error": null,
+      "estimation_seconds": 0.0015531249999991559,
+      "estimation_timings": [
+        0.0015976660000003307,
+        0.0015077919999999523,
+        0.0015531249999991559
+      ],
+      "qerror": 1.5616102245243515,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005609666999999874,
+          "execution_seconds": 0.01082604099999962,
+          "total_seconds": 0.016435707999999494,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005728040999999351,
+          "execution_seconds": 0.013340249999998832,
+          "total_seconds": 0.019068290999998183,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005692500000000322,
+          "execution_seconds": 0.010333540999999613,
+          "total_seconds": 0.016026040999999935,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "truth": 751725.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+      "estimate": 2037593.1568213624,
+      "error": null,
+      "estimation_seconds": 0.001432250000000579,
+      "estimation_timings": [
+        0.0014574579999990789,
+        0.001432250000000579,
+        0.0014133330000003497
+      ],
+      "qerror": 2.7105565955919553,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005255583000000286,
+          "execution_seconds": 0.008852250000000339,
+          "total_seconds": 0.014107833000000625,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005424417000000403,
+          "execution_seconds": 0.009155791999999607,
+          "total_seconds": 0.01458020900000001,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.005803500000000739,
+          "execution_seconds": 0.010839792000000514,
+          "total_seconds": 0.016643292000001253,
+          "estimator_calls": 7,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"title\" AS a0 CROSS JOIN \"movie_keyword\" AS a2) CROSS JOIN \"cast_info\" AS a1) WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "truth": 2996.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 21590.382291236903,
+      "error": null,
+      "estimation_seconds": 0.0027993750000003814,
+      "estimation_timings": [
+        0.0029410419999997828,
+        0.0027993750000003814,
+        0.002493832999999057
+      ],
+      "qerror": 7.2064026339242,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0218808750000008,
+          "execution_seconds": 0.003937833000000168,
+          "total_seconds": 0.025818708000000967,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.020918832999999637,
+          "execution_seconds": 0.004595625000000325,
+          "total_seconds": 0.025514457999999962,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.022997292000001224,
+          "execution_seconds": 0.005095540999999315,
+          "total_seconds": 0.02809283300000054,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 53,
+      "truth": 1741.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 21535.728182043284,
+      "error": null,
+      "estimation_seconds": 0.0025753749999992692,
+      "estimation_timings": [
+        0.002620083000000051,
+        0.0025753749999992692,
+        0.0024003329999988665
+      ],
+      "qerror": 12.369746227480347,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01956045799999906,
+          "execution_seconds": 0.004023542000000546,
+          "total_seconds": 0.023583999999999605,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.019753166000000988,
+          "execution_seconds": 0.003971124999999631,
+          "total_seconds": 0.02372429100000062,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.019470542000000535,
+          "execution_seconds": 0.0039453330000007725,
+          "total_seconds": 0.023415875000001307,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 54,
+      "truth": 4789.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 21712.25975444372,
+      "error": null,
+      "estimation_seconds": 0.0026043750000006582,
+      "estimation_timings": [
+        0.002587624999998539,
+        0.0026043750000006582,
+        0.0026051249999987647
+      ],
+      "qerror": 4.533777355281629,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.020562915999999376,
+          "execution_seconds": 0.003915499999999739,
+          "total_seconds": 0.024478415999999115,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.02033091700000078,
+          "execution_seconds": 0.003991791999998995,
+          "total_seconds": 0.024322708999999776,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.020121250000000757,
+          "execution_seconds": 0.004145167000000782,
+          "total_seconds": 0.02426641700000154,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 55,
+      "truth": 59353.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 22747362.0,
+      "error": null,
+      "estimation_seconds": 0.0023258330000004435,
+      "estimation_timings": [
+        0.0023258330000004435,
+        0.002332875000000456,
+        0.0023153750000002304
+      ],
+      "qerror": 383.2554715010193,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03724587499999821,
+          "execution_seconds": 0.0038951660000030586,
+          "total_seconds": 0.041141041000001266,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.037639791999996675,
+          "execution_seconds": 0.003982541999999256,
+          "total_seconds": 0.04162233399999593,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03678087499999805,
+          "execution_seconds": 0.003994291999998012,
+          "total_seconds": 0.04077516699999606,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 56,
+      "truth": 36967.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 22717410.0,
+      "error": null,
+      "estimation_seconds": 0.002225332999998386,
+      "estimation_timings": [
+        0.0022358750000002203,
+        0.002225332999998386,
+        0.0022144170000011343
+      ],
+      "qerror": 614.5321502962101,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.037756500000000415,
+          "execution_seconds": 0.0039518750000020475,
+          "total_seconds": 0.04170837500000246,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.037598209000002214,
+          "execution_seconds": 0.0040267500000013,
+          "total_seconds": 0.041624959000003514,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03680562499999951,
+          "execution_seconds": 0.007994291000002818,
+          "total_seconds": 0.04479991600000233,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 57,
+      "truth": 12827780.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 2939253269.0,
+      "error": null,
+      "estimation_seconds": 0.0022604580000020746,
+      "estimation_timings": [
+        0.0023333329999992714,
+        0.0022599579999997843,
+        0.0022604580000020746
+      ],
+      "qerror": 229.13187387061518,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03846320799999958,
+          "execution_seconds": 0.03548308399999911,
+          "total_seconds": 0.07394629199999869,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.038315292000000056,
+          "execution_seconds": 0.0347831670000005,
+          "total_seconds": 0.07309845900000056,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0376234999999987,
+          "execution_seconds": 0.034705750000000535,
+          "total_seconds": 0.07232924999999923,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 58,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_id\" = 22956.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 85382.69023141632,
+      "error": null,
+      "estimation_seconds": 0.00258504199999976,
+      "estimation_timings": [
+        0.002604708999999872,
+        0.00258504199999976,
+        0.002573292000001004
+      ],
+      "qerror": 85382.69023141632,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04420304199999947,
+          "execution_seconds": 0.006866957999999812,
+          "total_seconds": 0.05106999999999928,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            3,
+            4,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_companies\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"company_id\" = 22956.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2010.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04520837499999786,
+          "execution_seconds": 0.007141916999998443,
+          "total_seconds": 0.0523502919999963,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            3,
+            4,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_companies\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"company_id\" = 22956.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2010.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04429508300000151,
+          "execution_seconds": 0.007150666999997668,
+          "total_seconds": 0.05144574999999918,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            3,
+            4,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_companies\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) CROSS JOIN \"movie_info\" AS a1) WHERE a2.\"company_id\" = 22956.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2010.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        }
+      ]
+    },
+    {
+      "index": 59,
+      "truth": 67370574.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 2946720855.0,
+      "error": null,
+      "estimation_seconds": 0.00238520799999975,
+      "estimation_timings": [
+        0.00238520799999975,
+        0.0023942500000018185,
+        0.0023752919999999733
+      ],
+      "qerror": 43.73898988896844,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03815116700000232,
+          "execution_seconds": 0.16253737499999943,
+          "total_seconds": 0.20068854200000175,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.039360166000001584,
+          "execution_seconds": 0.15403591699999808,
+          "total_seconds": 0.19339608299999966,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.036307000000000755,
+          "execution_seconds": 0.1551295830000008,
+          "total_seconds": 0.19143658300000155,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"id\" AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 60,
+      "truth": 4401435.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 66681921.0,
+      "error": null,
+      "estimation_seconds": 0.0031711660000013353,
+      "estimation_timings": [
+        0.002096040999997939,
+        0.0031711660000013353,
+        0.003771916999998126
+      ],
+      "qerror": 15.150041066152289,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.038098707999999704,
+          "execution_seconds": 0.02224704200000005,
+          "total_seconds": 0.060345749999999754,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a4.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.031143333000002826,
+          "execution_seconds": 0.020751875000001974,
+          "total_seconds": 0.0518952080000048,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a4.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.031436542000001566,
+          "execution_seconds": 0.021929625000002062,
+          "total_seconds": 0.05336616700000363,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a4.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 61,
+      "truth": 264392.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 66190386.0,
+      "error": null,
+      "estimation_seconds": 0.002395750000001584,
+      "estimation_timings": [
+        0.002395750000001584,
+        0.002420083000000517,
+        0.002353249999998752
+      ],
+      "qerror": 250.34942812187964,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.037536791999997376,
+          "execution_seconds": 0.009509209000000851,
+          "total_seconds": 0.04704600099999823,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03770654200000223,
+          "execution_seconds": 0.009533833999999075,
+          "total_seconds": 0.047240376000001305,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.038573582999998024,
+          "execution_seconds": 0.010000874999999354,
+          "total_seconds": 0.04857445799999738,
+          "estimator_calls": 31,
+          "order": [
+            0,
+            2,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a2) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a0.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 62,
+      "truth": 724212.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+      "estimate": 6147500.665437509,
+      "error": null,
+      "estimation_seconds": 0.0020279999999992526,
+      "estimation_timings": [
+        0.0020279999999992526,
+        0.001942000000003219,
+        0.002189707999999513
+      ],
+      "qerror": 8.488537424728545,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015995042000000126,
+          "execution_seconds": 0.009741583000000276,
+          "total_seconds": 0.0257366250000004,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a3) CROSS JOIN \"cast_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015732541999998517,
+          "execution_seconds": 0.020872458999999566,
+          "total_seconds": 0.03660500099999808,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a3) CROSS JOIN \"cast_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01635837499999937,
+          "execution_seconds": 0.010017416000000168,
+          "total_seconds": 0.026375790999999538,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a3) CROSS JOIN \"cast_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 63,
+      "truth": 442049.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+      "estimate": 6036925.216645745,
+      "error": null,
+      "estimation_seconds": 0.0019095000000000084,
+      "estimation_timings": [
+        0.001933959000002261,
+        0.0019093340000004844,
+        0.0019095000000000084
+      ],
+      "qerror": 13.656687870905136,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015447249999997581,
+          "execution_seconds": 0.008592542000002368,
+          "total_seconds": 0.02403979199999995,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a3) CROSS JOIN \"cast_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.015622042000000391,
+          "execution_seconds": 0.008914209000000284,
+          "total_seconds": 0.024536251000000675,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a3) CROSS JOIN \"cast_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.016551917000001026,
+          "execution_seconds": 0.008568624999998775,
+          "total_seconds": 0.0251205419999998,
+          "estimator_calls": 15,
+          "order": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"title\" AS a0 CROSS JOIN \"movie_info_idx\" AS a3) CROSS JOIN \"cast_info\" AS a1) CROSS JOIN \"movie_keyword\" AS a2) WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\""
+        }
+      ]
+    },
+    {
+      "index": 64,
+      "truth": 43.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" = 1998.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+      "estimate": 14497.89850330206,
+      "error": null,
+      "estimation_seconds": 0.0022467500000011853,
+      "estimation_timings": [
+        0.0022868749999993554,
+        0.002240458999999362,
+        0.0022467500000011853
+      ],
+      "qerror": 337.1604303093502,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.01828562500000075,
+          "execution_seconds": 0.003943541999998246,
+          "total_seconds": 0.022229166999998995,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" = 1998.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.019201041999998836,
+          "execution_seconds": 0.0042281670000008376,
+          "total_seconds": 0.023429208999999673,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" = 1998.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.019275291999999666,
+          "execution_seconds": 0.003835417000001229,
+          "total_seconds": 0.023110709000000895,
+          "estimator_calls": 15,
+          "order": [
+            1,
+            0,
+            2,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM (((\"movie_keyword\" AS a1 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"movie_info\" AS a3) WHERE a1.\"keyword_id\" = 398.0 AND a0.\"id\"=a1.\"movie_id\" AND a0.\"production_year\" = 1998.0 AND a2.\"movie_id\"=a1.\"movie_id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a1.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 65,
+      "truth": 224470.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 22857425.0,
+      "error": null,
+      "estimation_seconds": 0.00228375000000014,
+      "estimation_timings": [
+        0.00228375000000014,
+        0.0025191669999991007,
+        0.002263291000001999
+      ],
+      "qerror": 101.82841805140998,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.036471083000002125,
+          "execution_seconds": 0.004496540999998189,
+          "total_seconds": 0.04096762400000031,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.037342791000000375,
+          "execution_seconds": 0.0045551669999994715,
+          "total_seconds": 0.041897957999999846,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03750733300000064,
+          "execution_seconds": 0.004434291999999118,
+          "total_seconds": 0.04194162499999976,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 66,
+      "truth": 106992.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 22797859.0,
+      "error": null,
+      "estimation_seconds": 0.0023133340000001112,
+      "estimation_timings": [
+        0.002411042000002084,
+        0.0022620830000015246,
+        0.0023133340000001112
+      ],
+      "qerror": 213.08003402123524,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04232941700000126,
+          "execution_seconds": 0.0039421660000016345,
+          "total_seconds": 0.04627158300000289,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03844545900000185,
+          "execution_seconds": 0.004059334000000803,
+          "total_seconds": 0.04250479300000265,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03740033400000087,
+          "execution_seconds": 0.003827624999999557,
+          "total_seconds": 0.041227959000000425,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            4,
+            3
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"movie_companies\" AS a4) CROSS JOIN \"movie_keyword\" AS a3) WHERE a2.\"info_type_id\" = 101.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 8.0 AND a4.\"movie_id\"=a2.\"movie_id\" AND a3.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    },
+    {
+      "index": 67,
+      "truth": 12.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+      "estimate": 327282.5381165919,
+      "error": null,
+      "estimation_seconds": 0.0028284999999996785,
+      "estimation_timings": [
+        0.0028441659999991487,
+        0.0028284999999996785,
+        0.0027183750000006057
+      ],
+      "qerror": 27273.544843049327,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04506404099999983,
+          "execution_seconds": 0.007589209000002484,
+          "total_seconds": 0.052653250000002316,
+          "estimator_calls": 31,
+          "order": [
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_keyword\" AS a4 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a4.\"keyword_id\" = 7084.0 AND a0.\"id\"=a4.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a4.\"movie_id\" AND a3.\"movie_id\"=a4.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a1.\"movie_id\"=a4.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04424891700000089,
+          "execution_seconds": 0.007148832999998689,
+          "total_seconds": 0.051397749999999576,
+          "estimator_calls": 31,
+          "order": [
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_keyword\" AS a4 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a4.\"keyword_id\" = 7084.0 AND a0.\"id\"=a4.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a4.\"movie_id\" AND a3.\"movie_id\"=a4.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a1.\"movie_id\"=a4.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04597608399999942,
+          "execution_seconds": 0.007556208000000453,
+          "total_seconds": 0.05353229199999987,
+          "estimator_calls": 31,
+          "order": [
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_keyword\" AS a4 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a4.\"keyword_id\" = 7084.0 AND a0.\"id\"=a4.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a4.\"movie_id\" AND a3.\"movie_id\"=a4.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a1.\"movie_id\"=a4.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        }
+      ]
+    },
+    {
+      "index": 68,
+      "truth": 12.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+      "estimate": 326572.5784753363,
+      "error": null,
+      "estimation_seconds": 0.0027871250000011116,
+      "estimation_timings": [
+        0.002724833000002036,
+        0.0027871250000011116,
+        0.00295954199999926
+      ],
+      "qerror": 27214.38153961136,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04494258300000098,
+          "execution_seconds": 0.007345790999998769,
+          "total_seconds": 0.05228837399999975,
+          "estimator_calls": 31,
+          "order": [
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_keyword\" AS a4 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a4.\"keyword_id\" = 7084.0 AND a0.\"id\"=a4.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a2.\"movie_id\"=a4.\"movie_id\" AND a3.\"movie_id\"=a4.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a1.\"movie_id\"=a4.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.052045040999999514,
+          "execution_seconds": 0.01594162499999996,
+          "total_seconds": 0.06798666599999947,
+          "estimator_calls": 31,
+          "order": [
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_keyword\" AS a4 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a4.\"keyword_id\" = 7084.0 AND a0.\"id\"=a4.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a2.\"movie_id\"=a4.\"movie_id\" AND a3.\"movie_id\"=a4.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a1.\"movie_id\"=a4.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.04647599999999841,
+          "execution_seconds": 0.007390415999999789,
+          "total_seconds": 0.053866415999998196,
+          "estimator_calls": 31,
+          "order": [
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_keyword\" AS a4 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_companies\" AS a2) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_info\" AS a1) WHERE a4.\"keyword_id\" = 7084.0 AND a0.\"id\"=a4.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a2.\"movie_id\"=a4.\"movie_id\" AND a3.\"movie_id\"=a4.\"movie_id\" AND a3.\"role_id\" = 2.0 AND a1.\"movie_id\"=a4.\"movie_id\" AND a1.\"info_type_id\" = 16.0"
+        }
+      ]
+    },
+    {
+      "index": 69,
+      "truth": 2262348.0,
+      "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+      "estimate": 66561580.0,
+      "error": null,
+      "estimation_seconds": 0.0022808330000003707,
+      "estimation_timings": [
+        0.0022808330000003707,
+        0.0022656249999997158,
+        0.0023200410000008276
+      ],
+      "qerror": 29.421459474846486,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.037650874999997086,
+          "execution_seconds": 0.015142333000000008,
+          "total_seconds": 0.052793207999997094,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a4.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0383222080000003,
+          "execution_seconds": 0.01536216699999926,
+          "total_seconds": 0.05368437499999956,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a4.\"movie_id\"=a2.\"movie_id\""
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03870024999999799,
+          "execution_seconds": 0.015655709000000684,
+          "total_seconds": 0.05435595899999868,
+          "estimator_calls": 31,
+          "order": [
+            2,
+            0,
+            1,
+            3,
+            4
+          ],
+          "sql": "SELECT COUNT(*) FROM ((((\"movie_info_idx\" AS a2 CROSS JOIN \"title\" AS a0) CROSS JOIN \"movie_info\" AS a1) CROSS JOIN \"cast_info\" AS a3) CROSS JOIN \"movie_keyword\" AS a4) WHERE a2.\"info_type_id\" = 100.0 AND a0.\"id\"=a2.\"movie_id\" AND a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a2.\"movie_id\" AND a1.\"info_type_id\" = 3.0 AND a3.\"movie_id\"=a2.\"movie_id\" AND a4.\"movie_id\"=a2.\"movie_id\""
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "preprocessing_seconds": 10.536319292,
+    "serialized_state_bytes": 735380,
+    "state_size_kind": "upstream serialized inference model",
+    "config": "greedy 200 bins, 2-dimensional factors; small-domain/bin-zero/empty-support repairs; all key-pair bucket modes",
+    "adapter_build_wall_seconds": 12.082524625,
+    "post_build_rss_delta_bytes": 262995968,
+    "rss_note": "Process RSS delta is diagnostic, not isolated model memory; serialized state is separately labelled."
+  },
+  "configuration": {
+    "dataset": "imdb_1pct",
+    "method": "factorjoin",
+    "output": "/artifact/full_scale_benchmark/results/repaired_20261103",
+    "repeats": 3,
+    "execution_repeats": 3,
+    "query_timeout": 15.0,
+    "limit": 0,
+    "skip_execution": false,
+    "walks": 1000,
+    "seed": 17,
+    "training_rows": 100000
+  },
+  "timing_scope": "SQL/IR serialization, estimator parsing, query-specific inference preparation and evaluation; no answer caching",
+  "end_to_end_scope": "common external left-deep DP optimizer, cumulative estimated cardinality cost, DuckDB with join reordering disabled",
+  "summary": {
+    "queries": 70,
+    "succeeded": 70,
+    "median_qerror": 14.319349533449266,
+    "p95_qerror": 860.067524832183,
+    "median_estimation_ms": 1.7336670000007715,
+    "false_zeros": 0
+  },
+  "total_query_count": 70,
+  "source_rows": {
+    "movie_keyword": 43946,
+    "cast_info": 357578,
+    "title": 25282,
+    "movie_companies": 25948,
+    "movie_info_idx": 13745,
+    "movie_info": 146968
+  },
+  "source_columns": {
+    "movie_keyword": [
+      "movie_id",
+      "keyword_id"
+    ],
+    "cast_info": [
+      "movie_id",
+      "role_id"
+    ],
+    "title": [
+      "id",
+      "kind_id",
+      "production_year"
+    ],
+    "movie_companies": [
+      "movie_id",
+      "company_id",
+      "company_type_id"
+    ],
+    "movie_info_idx": [
+      "movie_id",
+      "info_type_id"
+    ],
+    "movie_info": [
+      "movie_id",
+      "info_type_id"
+    ]
+  },
+  "duckdb_version": "1.4.5"
+}

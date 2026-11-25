@@ -1,0 +1,377 @@
+
+\section{Empirical Audit of Error Certificates}
+\label{sec:certificate-experiments}
+We evaluate Section~\ref{sec:error-bounds} on STATS, full-row IMDb/JOB-light,
+and Financial/Berka. The purpose is to measure which bounds are informative
+and whether the sufficient comparison assumptions hold, not to select new
+partitions using the answers. The results support an advantage for spectral
+partitions on some workloads, but do not establish a general dominance theorem.
+
+\subsection{Data, Partitions, and Evaluation Populations}
+STATS contains 1,029,842 rows and 146 queries, all with positive counts.
+Full IMDb contains 62,121,470 rows in the six projected JOB-light tables,
+2,528,312 movie keys, and the existing 70 positive-answer queries; no 1\%
+subdatabase is used here. Financial contains 1,079,680 rows and the existing
+106 custom queries, including five zero answers. These are the same source
+snapshots and projections as the preceding experiments.
+
+We use the saved frequency (F), original 16-component spectral (S), and
+degree-preserved spectral (D) maps at $K=32,64$, with the domain-size caps
+and singleton rules of their original runs. No maps are refitted. In particular,
+F retains its heavy-key singleton reservation; S and D are the original
+unprotected variants. The comparison evaluates the complete saved methods,
+not an ablation that holds singleton placement fixed.
+
+The original queries have at most two equality-variable groups and between two
+and seven atoms. We separately form two-atom diagnostic joins from every pair
+of co-occurring atoms sharing a variable, retain their local predicates, and
+remove the other atoms. We deduplicate exact factor signatures and orient each
+pair lexicographically, without consulting its error. All such pairs share
+exactly one variable in these workloads. Other columns become private and are
+summed out. This yields 822 STATS, 174 IMDb, and 106 Financial pairs. They are
+diagnostic subjoins, not additional independent benchmark observations.
+
+An edge is classified as observed many-to-many when at least one common key has
+unfiltered multiplicity greater than one on both sides. This is checked from
+the data, rather than inferred from table names. We additionally record the
+same test after filtering. There are 389, 47, and 12 unfiltered many-to-many
+pairs, respectively; original queries containing such an edge number 141, 67,
+and 12. The Financial many-to-many cases are transaction/order joins. Thus the
+original full workloads and the many-to-many pair subsets are different
+evaluation populations and must not be pooled.
+
+\subsection{Certificates, Assumptions, and Verification}
+For every original query we compute the variance and boundary certificates from
+exact filtered atom counts. Missing Cartesian key tuples contribute zeros.
+The variance certificate takes the better of input and reverse atom orders
+within each complete block cell. The boundary certificate minimizes over all
+atom orders within each cell by a subset dynamic program.
+
+For clarity, fix one cell and an atom subset $S$. Let
+$J_i(S)=V_i\cap\bigcup_{j\in S\setminus\{i\}}V_j$, and let $d_i(J_i(S))$
+be its boundary discrepancy. Set $H(\varnothing)=0$. Then
+\begin{align}
+ H(S)=\min_{i\in S}\Biggl\{&\mu_i H(S\setminus\{i\})\nonumber\\
+ &+d_i(J_i(S))\Biggl[
+ \prod_{j\in S\setminus\{i\}}M_j
+ -\prod_{j\in S\setminus\{i\}}\ell_j\Biggr]\Biggr\}.
+ \label{eq:certificate-dp}
+\end{align}
+For a fixed first atom, its discrepancy term has the displayed suffix range;
+every remaining term is multiplied by its nonnegative mean $\mu_i$.
+Induction over subset size therefore proves that this recurrence computes the
+minimum ordered boundary certificate. Empty boundaries have discrepancy zero.
+
+For a two-atom query we also evaluate Theorem~\ref{thm:error-calibration} when
+the second canonical atom has a local predicate. We vary its first declared
+predicate over all category equalities or all thresholds of the same direction,
+holding the other predicates on both atoms fixed. This rule is fixed before
+evaluating errors. The actual predicate is a member of the family. The statistic
+$G_\pi$ is prepared from exact key counts and a grouped scan of the second table;
+no many-to-many result is materialized. The family certificate is available for
+663/822 STATS, 143/174 IMDb, and 93/106 Financial pairs; within the many-to-many
+subsets the counts are 300/389, 31/47, and 12/12. Pairs without such a predicate
+retain their structural certificate. A pair certificate is never substituted
+for a larger query's certificate.
+
+Let $B$ denote the minimum applicable structural/family radius and let
+$H=C_\pi$. We report $\rho=B/H$ for positive estimates, and slack
+$B/|C-H|$ on nonzero-error cases. These are different notions of tightness:
+a better point estimate can reduce $\rho$ while increasing slack.
+At tolerance $\varepsilon$, acceptance uses
+$B\le\varepsilon H/(1+\varepsilon)$, without q-error flooring.
+Positive-answer queries form the relative-certification denominators; zero
+answers are reported separately. For slack only, errors below
+$10^{-8}\max_{z\in\{1,C\}}z$ are treated as numerical zero and excluded.
+
+All 322 original truths were recomputed from grouped bag counts and matched the
+saved answers. All 1,932 census and all 1,932 seed-17 sampled estimates reproduced
+their saved results within numerical tolerance. There are 6,612 pair/configuration
+records. Sixty independent random small multitable instances also verify the
+subset dynamic program against exhaustive atom-order enumeration.
+
+The reported certificates are evaluations of exact-arithmetic theorems in
+binary64, not an implementation of validated interval arithmetic. All bound
+inequalities pass a relative numerical tolerance of $10^{-8}$ against the
+larger count/radius scale. The largest raw floating discrepancy was less than
+$5\times10^{-6}$ rows, on a sharp pair bound. Displayed interval endpoints are
+rounded outward to integer counts; this presentation rounding does not replace
+a formal rounding-error enclosure for production certification.
+
+\subsection{Original-Workload Certificates}
+Table~\ref{tab:cert-original} reports the complete original workloads. At 64
+blocks, spectral partitions reduce the median normalized radius on IMDb and
+Financial. For example, IMDb's median $\rho$ drops from 18.70 with F to 7.02
+with S and 4.77 with D. These radii remain too large for most relative claims:
+only 1, 1, and 2 of 70 queries, respectively, obtain a 25\% certificate.
+Financial improves from 29/101 certified positive queries with F to 39/101
+with S and 49/101 with D.
+
+STATS does not show uniform spectral improvement. At 64 blocks, S has a larger
+median radius than F and certifies fewer queries at 25\%; D has a smaller
+median radius but still certifies only 3/146. At 32 blocks all three methods
+certify at most three STATS queries. Small median point error or small feature
+loss is therefore insufficient to make the universal multitable certificate
+informative. At $K=64$, none of the 67 IMDb original queries containing a
+many-to-many edge obtains a 25\% certificate. All 12 Financial many-to-many
+queries do so under every method. For Financial's five zero answers, S and D
+give an integer upper bound below one on four cases, while F does so on none.
+
+
+\begin{table*}[t]
+\centering\small
+\caption{Original-workload census certificates. F: frequency; S: spectral; D: spectral with raw degrees. $n_+$ is the number of positive answers. $c_{25}$ and $c_{10}$ count certified 25\% and 10\% relative errors; all radii are evaluated without answer flooring. Slack uses nonzero-error cases.}\label{tab:cert-original}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Map & $n_+$ & $\rho_{32}$ med. & $c_{25,32}$ & $\rho_{64}$ med. & $c_{10,64}$ & $c_{25,64}$ & Slack$_{64}$ med.\\
+\midrule
+STATS & F & 146 & 134 & 1 & 54.1 & 1 & 7 & 171\\
+STATS & S & 146 & 124 & 2 & 61 & 2 & 2 & 234\\
+STATS & D & 146 & 98.4 & 3 & 27.2 & 2 & 3 & 118\\
+IMDb (full) & F & 70 & 28.4 & 1 & 18.7 & 1 & 1 & 57\\
+IMDb (full) & S & 70 & 11.4 & 1 & 7.02 & 1 & 1 & 39.5\\
+IMDb (full) & D & 70 & 6.22 & 2 & 4.77 & 1 & 2 & 45.8\\
+Financial & F & 101 & 1.31 & 29 & 1.14 & 23 & 29 & 25.3\\
+Financial & S & 101 & 0.753 & 27 & 0.575 & 35 & 39 & 9.95\\
+Financial & D & 101 & 0.365 & 39 & 0.218 & 45 & 49 & 15.5\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Many-to-Many Pair Tightness}
+Table~\ref{tab:cert-pairs} isolates the observed many-to-many pairs at 64 blocks.
+The family-aware bound is often much tighter than the generic variance and
+boundary bounds. On Financial, S's median variance radius relative to the
+estimate is 0.289, whereas its best radius is 0.00546. For IMDb, the best
+median radius improves from 0.977 with F to 0.340 with S and 0.259 with D;
+25\% coverage rises from 7/47 to 18/47 and 21/47.
+
+STATS has a mixed distribution: S certifies more many-to-many pairs at 10\%
+than F (124 versus 42), but fewer at 25\% (157 versus 184), and its median
+normalized radius is larger. Neither summary implies stochastic dominance.
+Directly comparing absolute radii, S is smaller than F on 212/389 STATS,
+43/47 IMDb, and 12/12 Financial many-to-many pairs; D is smaller on 217/389,
+46/47, and 12/12. Thus the comparison changes with the workload and the accuracy
+criterion. On IMDb, S and D also have larger median slack than F: their actual
+errors shrink faster than their certified radii.
+
+Table~\ref{tab:cert-intervals} gives concrete census intervals for the
+lowest-index original query with an observed many-to-many edge in each dataset.
+This deterministic selection rule includes an uninformative IMDb example rather
+than selecting only successful certificates. Complete intervals for both budgets
+and every query are provided in the CSV artifacts.
+
+
+\begin{table*}[t]
+\centering\small
+\caption{Observed many-to-many diagnostic pairs, $K=64$. All $n$ answers in these subsets are positive. Variance, boundary, and best columns are medians of their respective radius divided by the estimate. Best combines available certificates, including predicate-family maxima where applicable. Slack is best radius divided by actual absolute error.}\label{tab:cert-pairs}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Map & $n$ & Variance & Boundary & Best & Slack & $c_{10}$ & $c_{25}$\\
+\midrule
+STATS & F & 389 & 0.734 & 1.76 & 0.21 & 1.02 & 42 & 184\\
+STATS & S & 389 & 1.12 & 1.95 & 0.447 & 1.1 & 124 & 157\\
+STATS & D & 389 & 0.821 & 1.26 & 0.333 & 1.22 & 123 & 170\\
+IMDb (full) & F & 47 & 1.42 & 4.23 & 0.977 & 4.98 & 0 & 7\\
+IMDb (full) & S & 47 & 0.411 & 1.46 & 0.34 & 10.8 & 14 & 18\\
+IMDb (full) & D & 47 & 0.332 & 0.843 & 0.258 & 11 & 16 & 21\\
+Financial & F & 12 & 0.142 & 0.215 & 0.0406 & 1.03 & 12 & 12\\
+Financial & S & 12 & 0.289 & 0.343 & 0.00546 & 1.86 & 12 & 12\\
+Financial & D & 12 & 0.142 & 0.172 & 0.00661 & 1.4 & 12 & 12\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Concrete census certificates at $K=64$ for the first original many-to-many query in each dataset (zero-based query IDs). Decimal estimates/radii are rounded for display; interval endpoints are rounded outward from the unrounded computed values. These are structural intervals, not sampled-estimator intervals.}\label{tab:cert-intervals}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset / ID & Map & True count & $C_\pi$ & Radius $B$ & Count interval\\
+\midrule
+STATS / 1 & F & 10,220,614 & 9,294,721.19 & 925,892.81 & [8,368,828, 10,220,615]\\
+STATS / 1 & S & 10,220,614 & 4,799,694.90 & 5,420,919.10 & [0, 10,220,615]\\
+STATS / 1 & D & 10,220,614 & 5,682,150.88 & 4,538,463.12 & [1,143,687, 10,220,614]\\
+IMDb (full) / 0 & F & 715 & 608.38 & 8,127.75 & [0, 8,737]\\
+IMDb (full) / 0 & S & 715 & 911.11 & 4,492.90 & [0, 5,405]\\
+IMDb (full) / 0 & D & 715 & 964.26 & 3,942.21 & [0, 4,907]\\
+Financial / 3 & F & 515,205 & 551,469.21 & 36,264.21 & [515,205, 587,734]\\
+Financial / 3 & S & 515,205 & 515,546.66 & 1,024.01 & [514,522, 516,571]\\
+Financial / 3 & D & 515,205 & 514,955.07 & 1,271.79 & [513,683, 516,227]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Do the Sufficient Assumptions Hold?}
+We rebuild a full, untruncated diagnostic feature matrix
+$X=[H\ L\ A]$, using the marginal context histograms, scaled log degrees,
+and scaled raw degrees defined in Section~\ref{sec:partitions}. These float64
+diagnostic features are shared by all partitions and do not refit the maps.
+They are not claimed to reproduce the stored historical randomized embeddings.
+
+For each distinct nonconstant filtered atom on a projected join key, we fit
+an affine regression on combined frequency $g$, and an affine regression on
+$X$, as defined in Section~\ref{sec:error-affine-profiles}.
+Table~\ref{tab:cert-assumptions} reports in-sample $R^2$ using
+Equation~\eqref{eq:profile-r2-definition}. The much higher
+profile scores support feature sufficiency relative to a single combined-degree
+coordinate, but are not held-out predictive guarantees. This tests a global
+affine instantiation of the frequency assumption, not every possible nonlinear
+Lipschitz representation in Section~\ref{sec:error-frequency}.
+
+To test Theorem~\ref{thm:error-profile-comparison}, fit the first canonical
+atom's signal $Xa_q$ by centered least squares (pseudoinverse cutoff $10^{-10}$).
+Project the second atom onto that fitted signal to choose $\lambda_q$, and
+compute the exact residual energies needed for $D(\pi)$ from the full data.
+The intercepts are separated. No true join count is used in these fits.
+The fitted representation is fixed across all candidate partitions.
+We test the strict comparison with a numerical margin tolerance of $10^{-8}$
+times the larger of one and the four participating $J,D$ values.
+
+The sufficient inequality fails on every STATS and Financial pair for both
+spectral variants. On IMDb it passes for 2/174 pairs with S and 3/174 with D;
+all passing cases involve the unique-key title table. It passes on \emph{no}
+observed many-to-many pair in any dataset, at either block budget. The summed
+workload comparison also fails in each dataset. Thus this tested common-signal
+model does not prove the observed many-to-many spectral advantage. This is
+failure of a sufficient condition under the specified fit, not proof that no
+other representation could certify it.
+
+The strong small-variation regime of Equation~\eqref{eq:error-general-normalized}
+is also uncommon. At $K=64$, the median fraction of model contribution coming
+from cells in which \emph{every} atom has coefficient of variation at most 0.1
+is zero for S and D on all three datasets. For F it is zero on STATS, 0.00253
+on IMDb, and 0.00334 on Financial. Large variation remains even when the
+predicate-family discrepancy is small, explaining why generic variance bounds
+can discard useful cancellation.
+
+
+\begin{table*}[t]
+\centering\small
+\caption{Assumption audit. The $R^2$ medians use only distinct nonconstant filtered atom vectors; unfiltered and constant factors are excluded. Pass counts test the actual-error sufficient inequality at $K=64$ over all diagnostic pairs. No passing pair is observed many-to-many.}\label{tab:cert-assumptions}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Filtered atoms & $R^2(g)$ med. & $R^2(X)$ med. & S passes & D passes\\
+\midrule
+STATS & 398 & 0.138 & 0.951 & 0/822 & 0/822\\
+IMDb (full) & 45 & $7.67\!\times\!10^{-4}$ & 0.671 & 2/174 & 3/174\\
+Financial & 74 & 0.043 & 0.953 & 0/106 & 0/106\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{An Independent-Choice RMS Test}
+Theorem~\ref{thm:error-rms} assumes independent choices of the two predicates,
+which the co-occurring pair workload need not satisfy. We therefore construct
+an additional complete cross-product workload for one many-to-many role pair
+per dataset. Select the role pair with the most distinct co-occurring predicate
+pairs, breaking ties lexicographically, without consulting errors. Cross all
+distinct predicates observed on its two sides and weight the choices uniformly
+and independently. The selections are badges.UserId/posts.OwnerUserId on STATS
+($19\times41=779$ queries), movie\_companies.movie\_id/movie\_info.movie\_id on
+IMDb ($3\times5=15$), and orders.account\_id/trans.account\_id on Financial
+($12\times2=24$). These diagnostic workloads are additional to the original
+queries and the deduplicated co-occurring pairs.
+
+Table~\ref{tab:cert-rms} reports actual RMSE, the product-of-residual-norms
+certificate, and the balanced certificate using $t$ selected from F as in
+Section~\ref{sec:error-rms}. Only on IMDb do the spectral balanced certificates
+improve on F, by factors 0.481 and 0.311 at 64 blocks. On STATS both the actual
+RMSE and the certificate worsen. On Financial, actual spectral RMSE falls by
+about 91\%, yet the balanced certificate worsens. This is an empirical example
+of the distinction between improving an upper bound and improving the error.
+
+
+\begin{table*}[t]
+\centering\small
+\caption{Independent-choice many-to-many RMS diagnostics, $K=64$. $U$ is the product-of-residual-norms RMS certificate. The final column divides the balanced certificate by the frequency certificate; values below one establish certificate improvement, not a universal per-query error ordering.}\label{tab:cert-rms}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Map & Actual RMSE & $U$ & $U$/RMSE & Balanced/F\\
+\midrule
+STATS & F & $3.10\!\times\!10^{5}$ & $5.14\!\times\!10^{5}$ & 1.66 & 1\\
+STATS & S & $6.20\!\times\!10^{5}$ & $1.01\!\times\!10^{6}$ & 1.64 & 1.99\\
+STATS & D & $4.58\!\times\!10^{5}$ & $8.35\!\times\!10^{5}$ & 1.82 & 1.64\\
+IMDb (full) & F & $6.87\!\times\!10^{6}$ & $1.33\!\times\!10^{7}$ & 1.94 & 1\\
+IMDb (full) & S & $1.56\!\times\!10^{6}$ & $6.22\!\times\!10^{6}$ & 4 & 0.481\\
+IMDb (full) & D & $3.82\!\times\!10^{5}$ & $4.12\!\times\!10^{6}$ & 10.8 & 0.311\\
+Financial & F & 1.65e+04 & 5.11e+04 & 3.1 & 1\\
+Financial & S & 1.4e+03 & $1.04\!\times\!10^{5}$ & 74.8 & 4.62\\
+Financial & D & 1.49e+03 & 4.92e+04 & 33 & 1.18\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Sampled Estimates and Certified Intervals}
+We reproduce the existing uniform samples with seed 17 and at most 8,192 rows
+per table. Theorem~\ref{thm:error-sampling} is evaluated with $\delta=0.05$
+\emph{per dataset}, simultaneously over all original queries and all six
+partition configurations. The union counts every factor cell, including
+observed zeros: $L$ is 1,041,120 for STATS, 73,152 for IMDb, and 893,952 for
+Financial. No independence between queries or partition configurations is
+assumed. The three dataset-level guarantees are not asserted to be a single
+joint 95\% guarantee.
+
+For each query we export the asymmetric interval from
+Equation~\eqref{eq:error-final-interval}, as well as the symmetric radius $B+S$
+around the sampled estimate. Table~\ref{tab:cert-sampling} shows that this
+distribution-free additive sampling bound is very conservative. No original
+STATS or IMDb query obtains a 25\% relative certificate at either budget.
+Financial has 4, 22, and 22 certified queries at $K=64$, but all of them use
+only tables retained in full. No query with a genuinely sampled table is
+certified at 25\% in these runs. Every computed interval contains its saved
+true count in this seed; one realization is not an empirical validation of
+the nominal confidence level. Large upper radii for F partly reflect its
+small singleton cells under a cellwise additive envelope, not correspondingly
+large observed errors.
+
+\paragraph{Scope and reproducibility.}
+The audit uses exact filtered count vectors, conditional extension statistics,
+and extra predicate-family scans. It does not show that the deployed synopsis
+can compute these certificates at its existing memory budget or optimizer
+latency. The workloads are retrospective, with correlated predicates and
+templates; no significance or held-out-generalization claim is made. Saved map
+hashes identify the compared partitions. Results support tighter certificates
+for spectral methods on some datasets, while exposing substantial failures of
+the general sufficient assumptions and of the additive sampling certificate.
+
+Run \code{multidataset_study/bc-env/bin/python certification_study/run.py}
+with \code{stats}, \code{imdb}, or \code{financial}; then run
+\code{certification_study/verify.py} and \code{certification_study/report.py}
+with the same Python environment. The directory contains per-dataset JSON,
+\code{query_certificates.csv}, \code{pair_certificates.csv},
+\code{comparison_conditions.csv}, and \code{rms_certificates.csv}.
+Query CSVs include every absolute radius, census interval, and sampled interval
+at both block budgets; they retain zero-answer cases and identify many-to-many
+subsets. All source databases, queries, and fitted maps remain unchanged.
+
+
+\begin{table*}[t]
+\centering\small
+\caption{Sampled-estimator certificates, $K=64$, seed 17. Median $(B+S)/\widehat C_\pi$ excludes zero estimates and uses positive truths. Coverage is the observed number of containing intervals, not an estimated confidence level. Every accepted Financial case uses census tables only.}\label{tab:cert-sampling}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Map & $n_+$ & Median radius/estimate & $c_{25}$ & Observed coverage\\
+\midrule
+STATS & F & 146 & $6.07\!\times\!10^{9}$ & 0 & 146/146\\
+STATS & S & 146 & 6.45e+03 & 0 & 146/146\\
+STATS & D & 146 & 3.01e+04 & 0 & 146/146\\
+IMDb (full) & F & 70 & $6.36\!\times\!10^{13}$ & 0 & 70/70\\
+IMDb (full) & S & 70 & 910 & 0 & 70/70\\
+IMDb (full) & D & 70 & 4.34e+03 & 0 & 70/70\\
+Financial & F & 101 & 4.2 & 4 & 106/106\\
+Financial & S & 101 & 3.18 & 22 & 106/106\\
+Financial & D & 101 & 2.93 & 22 & 106/106\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+
+\input{block_point_spectral_experiments.tex}
+
+\clearpage

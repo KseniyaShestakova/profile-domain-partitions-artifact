@@ -1,0 +1,758 @@
+{
+  "status": "complete",
+  "protocol": {
+    "seeds": [
+      17,
+      23,
+      41,
+      53,
+      67,
+      79,
+      97,
+      109,
+      127,
+      149
+    ],
+    "datasets": [
+      "stats",
+      "imdb_1pct",
+      "imdb_full",
+      "financial"
+    ],
+    "methods": [
+      "conditional",
+      "block",
+      "block_matched"
+    ],
+    "configuration_runs": 120,
+    "seed_rounds_per_configuration": 10,
+    "build_repeats_per_seed": 1,
+    "ce_warmups": 2,
+    "ce_repeats": 7,
+    "aggregation": "Arithmetic mean across ten per-run values for every column; q-error quantiles computed within each run before averaging",
+    "byte_matching": "Per-seed CC deployed bytes; larger sampler fills >=99.9% without exceeding; calibration uses bytes only",
+    "build_boundary": "Native construction plus native mapping compaction; input I/O/encoding, startup, serialization/loading, calibration excluded",
+    "timing_order": "Rotate three-method build and inference order across seeds and queries; all three states resident for CE",
+    "implementation_hashes": {
+      "full_scale_benchmark/count_providers_ten_seeds.py": "3b14c0be60caa93781cc708533f0cd1d7c4c8c481b650d3c4cc518cccadeaf0f",
+      "full_scale_benchmark/common.py": "5e53807a64d424975462886939d26b91a201575ec0c8a7fcd8d2e8b154044f11",
+      "full_scale_benchmark/reproduction/compact_sampling_states.py": "763d5c4a6dde9bd89d92b7e16be2fcb53082393ba18fa3d74ec8d93e88b0919c",
+      "full_scale_benchmark/reproduction/conditional_reference.py": "5879181d1b69176e9231ec9885e6de70093c3d16341e55a8d9dc113b3bcdfe6a",
+      "full_scale_benchmark/reproduction/validate_conditional_counts.py": "bdd5eb37b361fe1df61d3b6d255b66d0f70fcfbdb5c4794f6d43d357eba41f80",
+      "cpp/build-historical/cardest_preprocess_benchmark": "98de36f4ddd47f9fbd8f18af2fc2e195d2a466d7b56b62ab7c5cee6b6a5c60e9",
+      "cpp/build-historical/cardest_compact": "4df6af554dab93cf98e106b515083152f1d69b2840d740786c0688400f2e54c1",
+      "cpp/build-historical/libcardest_native.dylib": "10ab626e361c5a745ac274cdde94f92e67d6d513af14402db25dadd76f76f45a"
+    },
+    "selection_sha256": "6ef56ab3be8c029ff586b876f31b6276a10f48662d3b30f072fafc08f281fbe4",
+    "environment": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "python": "3.9.6 (default, Apr 30 2025, 02:07:17) \n[Clang 17.0.0 (clang-1700.0.13.5)]",
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "dataset": "stats",
+      "seeds": [
+        17,
+        23,
+        41,
+        53,
+        67,
+        79,
+        97,
+        109,
+        127,
+        149
+      ],
+      "means": {
+        "conditional": {
+          "build_seconds": 0.9695959001,
+          "state_mib": 3.5478086471557617,
+          "mean_ce_ms": 0.11710397739726028,
+          "q_mean": 1.9574950491864995,
+          "q_median": 1.17137747652211,
+          "q_p95": 3.6766463422160176,
+          "q_p99": 16.871123846757094
+        },
+        "block": {
+          "build_seconds": 0.9149076292,
+          "state_mib": 3.476123809814453,
+          "mean_ce_ms": 0.1281280589041096,
+          "q_mean": 1.9576424555915364,
+          "q_median": 1.17137747652211,
+          "q_p95": 3.676646342216014,
+          "q_p99": 16.880504994043473
+        },
+        "block_matched": {
+          "build_seconds": 0.9147898251000001,
+          "state_mib": 3.546311950683594,
+          "mean_ce_ms": 0.13482751575342466,
+          "q_mean": 2.2360405172893594,
+          "q_median": 1.1694096998215964,
+          "q_p95": 3.581599128081375,
+          "q_p99": 17.3770191058483
+        }
+      },
+      "sample_cap_range": [
+        8363,
+        8366
+      ],
+      "runs": [
+        {
+          "dataset": "stats",
+          "seed": 17,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/17/result.json",
+          "sha256": "3e60ffc65109d76d4f6ef0422e67235286d56978676d7b1b839bed781e124c45"
+        },
+        {
+          "dataset": "stats",
+          "seed": 23,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/23/result.json",
+          "sha256": "5e02e21d7726b61f7a3af5b96e79504d763d6c37576d31b5c565afe26b9f5b38"
+        },
+        {
+          "dataset": "stats",
+          "seed": 41,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/41/result.json",
+          "sha256": "85bb506d8541458d7a2c180dffc76f9aa6ed8fcaa57656e3e053c193d9c62837"
+        },
+        {
+          "dataset": "stats",
+          "seed": 53,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/53/result.json",
+          "sha256": "794ed4e6d8eef0b52d517e6664583265644926bbb6fb825798ae8a810c350a64"
+        },
+        {
+          "dataset": "stats",
+          "seed": 67,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/67/result.json",
+          "sha256": "19afb10c237fb86229bec456a62ae19347682022996ff309a61d17645383afe1"
+        },
+        {
+          "dataset": "stats",
+          "seed": 79,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/79/result.json",
+          "sha256": "5344dbad14e578801d11dc2453cd2bd29009412803c1171b4e96e7e0f29a282c"
+        },
+        {
+          "dataset": "stats",
+          "seed": 97,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/97/result.json",
+          "sha256": "f9cc81adafcf86da180c626df048dc6281cb914f833e004090339ec013728a7c"
+        },
+        {
+          "dataset": "stats",
+          "seed": 109,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/109/result.json",
+          "sha256": "38efb101930525c62f1cb38e86f8a0d25cfbf08b5f13477e075334332211bfa9"
+        },
+        {
+          "dataset": "stats",
+          "seed": 127,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/127/result.json",
+          "sha256": "fe99bfedf2d873704d85af42a418d43baf5c2085c94c80943ab599fdf8451392"
+        },
+        {
+          "dataset": "stats",
+          "seed": 149,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/149/result.json",
+          "sha256": "1c69eef9cec4410f61337af459d3071de476223aed07b84129f4c49720a1a7a1"
+        }
+      ]
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seeds": [
+        17,
+        23,
+        41,
+        53,
+        67,
+        79,
+        97,
+        109,
+        127,
+        149
+      ],
+      "means": {
+        "conditional": {
+          "build_seconds": 0.13528340020000001,
+          "state_mib": 1.5720035552978515,
+          "mean_ce_ms": 0.011560122857142857,
+          "q_mean": 1.496836055165012,
+          "q_median": 1.0334611798232543,
+          "q_p95": 2.043045666992551,
+          "q_p99": 11.910982011152672
+        },
+        "block": {
+          "build_seconds": 0.11818634580000001,
+          "state_mib": 1.4252235412597656,
+          "mean_ce_ms": 0.08433971571428572,
+          "q_mean": 1.89294702661347,
+          "q_median": 1.0501549490514819,
+          "q_p95": 2.538974924539012,
+          "q_p99": 19.37995098147165
+        },
+        "block_matched": {
+          "build_seconds": 0.1191016167,
+          "state_mib": 1.571726417541504,
+          "mean_ce_ms": 0.09298248,
+          "q_mean": 2.337621498753542,
+          "q_median": 1.0412239777445502,
+          "q_p95": 4.416250894929704,
+          "q_p99": 29.389496322695873
+        }
+      },
+      "sample_cap_range": [
+        9078,
+        9084
+      ],
+      "runs": [
+        {
+          "dataset": "imdb_1pct",
+          "seed": 17,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/17/result.json",
+          "sha256": "21b230b3798b1e519d03561e348a8adf3398e6397d06a675871a9507bf52808b"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 23,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/result.json",
+          "sha256": "698964a8c3593626b2b983041b39a810468d3367ce3c06fe55f48e83b639f2bd"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 41,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/41/result.json",
+          "sha256": "ef8ec158d3ed57c8116af6409a5d8b8d394633dcfc4b443388b0ca6c4b24f31b"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 53,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/53/result.json",
+          "sha256": "384db06f2253aedfb94d0035beec0bcebc5de762f65c223231e1689921fdecd7"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 67,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/67/result.json",
+          "sha256": "f0fc51fd3bb23a4c6d7d82b4988611a42a37bc796e25971d9f199657bd3e999c"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 79,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/79/result.json",
+          "sha256": "e7beb78453341ade1d5291c651e4d1b60f8956a123f431af8efe81e13d23e285"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 97,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/97/result.json",
+          "sha256": "93ec6bfe9185556ab9201590098c967aeab1a2cbd814cac50a766a19d6088ab8"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 109,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/109/result.json",
+          "sha256": "7d7d86f34231bd75b173ea68e1131157c8519c527454e4f6775d8544d173c709"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 127,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/127/result.json",
+          "sha256": "e4020b331f5005a58bf1f40f0c472f50276096703d57a3babe12c5f709eb9575"
+        },
+        {
+          "dataset": "imdb_1pct",
+          "seed": 149,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/149/result.json",
+          "sha256": "4cd9a9a99d8becd1fd60f4fa429671baead9affac59baa7206eb9af1c6df86f3"
+        }
+      ]
+    },
+    {
+      "dataset": "imdb_full",
+      "seeds": [
+        17,
+        23,
+        41,
+        53,
+        67,
+        79,
+        97,
+        109,
+        127,
+        149
+      ],
+      "means": {
+        "conditional": {
+          "build_seconds": 5.1555151665,
+          "state_mib": 24.456758880615233,
+          "mean_ce_ms": 0.011512104285714286,
+          "q_mean": 1.7082318747735108,
+          "q_median": 1.0716820186644584,
+          "q_p95": 1.8259422731893986,
+          "q_p99": 15.680255119643732
+        },
+        "block": {
+          "build_seconds": 4.1916575086,
+          "state_mib": 1.7335170745849608,
+          "mean_ce_ms": 0.10205273857142858,
+          "q_mean": 9458.854030661012,
+          "q_median": 1.1263681371730414,
+          "q_p95": 477.9307498613026,
+          "q_p99": 239788.54200000095
+        },
+        "block_matched": {
+          "build_seconds": 4.3467505792,
+          "state_mib": 24.454204940795897,
+          "mean_ce_ms": 1.5214938685714285,
+          "q_mean": 29.615045452874785,
+          "q_median": 1.0752357546799776,
+          "q_p95": 3.1911173054839375,
+          "q_p99": 981.8553596284341
+        }
+      },
+      "sample_cap_range": [
+        127717,
+        127742
+      ],
+      "runs": [
+        {
+          "dataset": "imdb_full",
+          "seed": 17,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/17/result.json",
+          "sha256": "1b880b52a5ec8ff7bf767a96df5610ac8483a841d298cb16db606d4ad5145b15"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 23,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/23/result.json",
+          "sha256": "72a816533d023e79216c6951f8da82d2b1452a44501c29e4541f3377a5a9e61a"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 41,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/41/result.json",
+          "sha256": "38e17471a548b51ae39446bb4d25afb290a67bd2a597e5896907ee6ec0e16dda"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 53,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/53/result.json",
+          "sha256": "e0ce69fa6aba8a85d4ec15fbc400ee287bb16dba7b7dbf549143aa103a55e556"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 67,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/67/result.json",
+          "sha256": "ff62d586950d1294505693207af892d4e3de7f5755452e4900fefb8bb2fb5a11"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 79,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/79/result.json",
+          "sha256": "3f939b9fce40a595fb5de3777a7a3b3a3ec91e44b8c75d45c7464d26d440161c"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 97,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/97/result.json",
+          "sha256": "11d033628a143a5bc37cf69a81f20e116e9393534045ccfc6677c25953bc936f"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 109,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/109/result.json",
+          "sha256": "d8da13ebd7faa1ea02c0b0afd30bc7e97c06c2c0c7d18de7a690a8487f984d35"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 127,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/127/result.json",
+          "sha256": "0ba0f51c79ac15a145e4880e61c3d130ffe16b67116210342a031e813bf258c5"
+        },
+        {
+          "dataset": "imdb_full",
+          "seed": 149,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/149/result.json",
+          "sha256": "2ff07be7d6fc4e5520327780175a6ccf4f0be3c1676edb7df70b3f6d13d3fbea"
+        }
+      ]
+    },
+    {
+      "dataset": "financial",
+      "seeds": [
+        17,
+        23,
+        41,
+        53,
+        67,
+        79,
+        97,
+        109,
+        127,
+        149
+      ],
+      "means": {
+        "conditional": {
+          "build_seconds": 0.1979737248,
+          "state_mib": 1.9436368942260742,
+          "mean_ce_ms": 0.031781294339622644,
+          "q_mean": 1.0632917468000622,
+          "q_median": 1.013485191043721,
+          "q_p95": 1.2532108628306624,
+          "q_p99": 1.8977734906672554
+        },
+        "block": {
+          "build_seconds": 0.1815889749,
+          "state_mib": 1.8605384826660156,
+          "mean_ce_ms": 0.03216447924528302,
+          "q_mean": 1.0632917468000622,
+          "q_median": 1.013485191043721,
+          "q_p95": 1.2532108628306624,
+          "q_p99": 1.8977734906672554
+        },
+        "block_matched": {
+          "build_seconds": 0.1784901707,
+          "state_mib": 1.9436111450195312,
+          "mean_ce_ms": 0.034504126415094344,
+          "q_mean": 1.0613738661294652,
+          "q_median": 1.0130393927679806,
+          "q_p95": 1.244289247389405,
+          "q_p99": 1.8979087163724533
+        }
+      },
+      "sample_cap_range": [
+        9168,
+        9168
+      ],
+      "runs": [
+        {
+          "dataset": "financial",
+          "seed": 17,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/17/result.json",
+          "sha256": "f176be692f0f0af47070e20a2ef3ce07707b6d0394ef8e344386f53fd7d83fd0"
+        },
+        {
+          "dataset": "financial",
+          "seed": 23,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/23/result.json",
+          "sha256": "ce6d171bb1a16eca835cd133d2ca3535e41b5366f1274fe0c332ab768deccc68"
+        },
+        {
+          "dataset": "financial",
+          "seed": 41,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/41/result.json",
+          "sha256": "bd66534a3e6e73058a2d5348e236170605c6444b6566bcf5ae2a3622cfd18ce8"
+        },
+        {
+          "dataset": "financial",
+          "seed": 53,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/53/result.json",
+          "sha256": "d0ce141a8328e1681b48272b1895d15e69816f8566bf442ac3c8d9d76053c221"
+        },
+        {
+          "dataset": "financial",
+          "seed": 67,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/67/result.json",
+          "sha256": "5d477ee1e758e44f1f6623d84e0ef7182b9fd1eb3b57369614c5114a948d6272"
+        },
+        {
+          "dataset": "financial",
+          "seed": 79,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/79/result.json",
+          "sha256": "2a23a4cace5318ec257821948b605fb508c1a328ef0f340948c5a6961ad58941"
+        },
+        {
+          "dataset": "financial",
+          "seed": 97,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/97/result.json",
+          "sha256": "8c092d1025b99502893d841614a4ecf292465ee48ab4a4010032861fae4fbdb8"
+        },
+        {
+          "dataset": "financial",
+          "seed": 109,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/109/result.json",
+          "sha256": "15039cdc385b74ec9b74c5488f9a5855ecb7f5dc4daf895ff4e2fc18eb1b9e99"
+        },
+        {
+          "dataset": "financial",
+          "seed": 127,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/127/result.json",
+          "sha256": "c031e61c8a74fb09d433523a47ce3c431a8c4e8d783546f7b1506ae2922a3fb8"
+        },
+        {
+          "dataset": "financial",
+          "seed": 149,
+          "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/149/result.json",
+          "sha256": "0c3e095c165032c91ce749b715b1df6ddd062a8b1f7049f3e738dd35cc9fa351"
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "dataset": "stats",
+      "seed": 17,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/17/result.json",
+      "sha256": "3e60ffc65109d76d4f6ef0422e67235286d56978676d7b1b839bed781e124c45"
+    },
+    {
+      "dataset": "stats",
+      "seed": 23,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/23/result.json",
+      "sha256": "5e02e21d7726b61f7a3af5b96e79504d763d6c37576d31b5c565afe26b9f5b38"
+    },
+    {
+      "dataset": "stats",
+      "seed": 41,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/41/result.json",
+      "sha256": "85bb506d8541458d7a2c180dffc76f9aa6ed8fcaa57656e3e053c193d9c62837"
+    },
+    {
+      "dataset": "stats",
+      "seed": 53,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/53/result.json",
+      "sha256": "794ed4e6d8eef0b52d517e6664583265644926bbb6fb825798ae8a810c350a64"
+    },
+    {
+      "dataset": "stats",
+      "seed": 67,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/67/result.json",
+      "sha256": "19afb10c237fb86229bec456a62ae19347682022996ff309a61d17645383afe1"
+    },
+    {
+      "dataset": "stats",
+      "seed": 79,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/79/result.json",
+      "sha256": "5344dbad14e578801d11dc2453cd2bd29009412803c1171b4e96e7e0f29a282c"
+    },
+    {
+      "dataset": "stats",
+      "seed": 97,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/97/result.json",
+      "sha256": "f9cc81adafcf86da180c626df048dc6281cb914f833e004090339ec013728a7c"
+    },
+    {
+      "dataset": "stats",
+      "seed": 109,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/109/result.json",
+      "sha256": "38efb101930525c62f1cb38e86f8a0d25cfbf08b5f13477e075334332211bfa9"
+    },
+    {
+      "dataset": "stats",
+      "seed": 127,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/127/result.json",
+      "sha256": "fe99bfedf2d873704d85af42a418d43baf5c2085c94c80943ab599fdf8451392"
+    },
+    {
+      "dataset": "stats",
+      "seed": 149,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/stats/149/result.json",
+      "sha256": "1c69eef9cec4410f61337af459d3071de476223aed07b84129f4c49720a1a7a1"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 17,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/17/result.json",
+      "sha256": "21b230b3798b1e519d03561e348a8adf3398e6397d06a675871a9507bf52808b"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 23,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/result.json",
+      "sha256": "698964a8c3593626b2b983041b39a810468d3367ce3c06fe55f48e83b639f2bd"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 41,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/41/result.json",
+      "sha256": "ef8ec158d3ed57c8116af6409a5d8b8d394633dcfc4b443388b0ca6c4b24f31b"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 53,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/53/result.json",
+      "sha256": "384db06f2253aedfb94d0035beec0bcebc5de762f65c223231e1689921fdecd7"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 67,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/67/result.json",
+      "sha256": "f0fc51fd3bb23a4c6d7d82b4988611a42a37bc796e25971d9f199657bd3e999c"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 79,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/79/result.json",
+      "sha256": "e7beb78453341ade1d5291c651e4d1b60f8956a123f431af8efe81e13d23e285"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 97,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/97/result.json",
+      "sha256": "93ec6bfe9185556ab9201590098c967aeab1a2cbd814cac50a766a19d6088ab8"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 109,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/109/result.json",
+      "sha256": "7d7d86f34231bd75b173ea68e1131157c8519c527454e4f6775d8544d173c709"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 127,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/127/result.json",
+      "sha256": "e4020b331f5005a58bf1f40f0c472f50276096703d57a3babe12c5f709eb9575"
+    },
+    {
+      "dataset": "imdb_1pct",
+      "seed": 149,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/149/result.json",
+      "sha256": "4cd9a9a99d8becd1fd60f4fa429671baead9affac59baa7206eb9af1c6df86f3"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 17,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/17/result.json",
+      "sha256": "1b880b52a5ec8ff7bf767a96df5610ac8483a841d298cb16db606d4ad5145b15"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 23,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/23/result.json",
+      "sha256": "72a816533d023e79216c6951f8da82d2b1452a44501c29e4541f3377a5a9e61a"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 41,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/41/result.json",
+      "sha256": "38e17471a548b51ae39446bb4d25afb290a67bd2a597e5896907ee6ec0e16dda"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 53,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/53/result.json",
+      "sha256": "e0ce69fa6aba8a85d4ec15fbc400ee287bb16dba7b7dbf549143aa103a55e556"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 67,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/67/result.json",
+      "sha256": "ff62d586950d1294505693207af892d4e3de7f5755452e4900fefb8bb2fb5a11"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 79,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/79/result.json",
+      "sha256": "3f939b9fce40a595fb5de3777a7a3b3a3ec91e44b8c75d45c7464d26d440161c"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 97,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/97/result.json",
+      "sha256": "11d033628a143a5bc37cf69a81f20e116e9393534045ccfc6677c25953bc936f"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 109,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/109/result.json",
+      "sha256": "d8da13ebd7faa1ea02c0b0afd30bc7e97c06c2c0c7d18de7a690a8487f984d35"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 127,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/127/result.json",
+      "sha256": "0ba0f51c79ac15a145e4880e61c3d130ffe16b67116210342a031e813bf258c5"
+    },
+    {
+      "dataset": "imdb_full",
+      "seed": 149,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_full/149/result.json",
+      "sha256": "2ff07be7d6fc4e5520327780175a6ccf4f0be3c1676edb7df70b3f6d13d3fbea"
+    },
+    {
+      "dataset": "financial",
+      "seed": 17,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/17/result.json",
+      "sha256": "f176be692f0f0af47070e20a2ef3ce07707b6d0394ef8e344386f53fd7d83fd0"
+    },
+    {
+      "dataset": "financial",
+      "seed": 23,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/23/result.json",
+      "sha256": "ce6d171bb1a16eca835cd133d2ca3535e41b5366f1274fe0c332ab768deccc68"
+    },
+    {
+      "dataset": "financial",
+      "seed": 41,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/41/result.json",
+      "sha256": "bd66534a3e6e73058a2d5348e236170605c6444b6566bcf5ae2a3622cfd18ce8"
+    },
+    {
+      "dataset": "financial",
+      "seed": 53,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/53/result.json",
+      "sha256": "d0ce141a8328e1681b48272b1895d15e69816f8566bf442ac3c8d9d76053c221"
+    },
+    {
+      "dataset": "financial",
+      "seed": 67,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/67/result.json",
+      "sha256": "5d477ee1e758e44f1f6623d84e0ef7182b9fd1eb3b57369614c5114a948d6272"
+    },
+    {
+      "dataset": "financial",
+      "seed": 79,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/79/result.json",
+      "sha256": "2a23a4cace5318ec257821948b605fb508c1a328ef0f340948c5a6961ad58941"
+    },
+    {
+      "dataset": "financial",
+      "seed": 97,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/97/result.json",
+      "sha256": "8c092d1025b99502893d841614a4ecf292465ee48ab4a4010032861fae4fbdb8"
+    },
+    {
+      "dataset": "financial",
+      "seed": 109,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/109/result.json",
+      "sha256": "15039cdc385b74ec9b74c5488f9a5855ecb7f5dc4daf895ff4e2fc18eb1b9e99"
+    },
+    {
+      "dataset": "financial",
+      "seed": 127,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/127/result.json",
+      "sha256": "c031e61c8a74fb09d433523a47ce3c431a8c4e8d783546f7b1506ae2922a3fb8"
+    },
+    {
+      "dataset": "financial",
+      "seed": 149,
+      "path": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/149/result.json",
+      "sha256": "0c3e095c165032c91ce749b715b1df6ddd062a8b1f7049f3e738dd35cc9fa351"
+    }
+  ],
+  "raw_comparison": {
+    "path": "full_scale_benchmark/results/count_providers_ten_seeds_20261125/comparison.json",
+    "sha256": "4df1b7829804148caddef265f9aceeb0bf7d3920b5273ed5c5bcb58e8ce25234"
+  },
+  "build_time_overrides": [
+    {
+      "dataset": "financial",
+      "seed": 97,
+      "method": "block_matched",
+      "original_build": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/financial/97/final/block_matched/build.json",
+      "original_sha256": "9bc52972e2431f4249424323c09db33e4275698dac78ddbcc71b1b6197150b1c",
+      "replacement_build": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/diagnostic_financial97/build.json",
+      "replacement_sha256": "cb748ac9657d9d195291e20671732c4bf6fed3d757abdb1f186920a9f96f6719",
+      "same_synopsis": true,
+      "reason": "Retain identical-state diagnostic reconstruction for interrupted Financial seed97 build"
+    }
+  ]
+}

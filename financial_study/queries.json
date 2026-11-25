@@ -1,0 +1,744 @@
+[
+  {
+    "template": "account_trans",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=930101 AND t.amount>=100",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 930101 AND t.amount >= 100",
+    "truth": 1516
+  },
+  {
+    "template": "account_loan",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=930101 AND l.amount>=50000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 930101 AND l.amount >= 50000",
+    "truth": 0
+  },
+  {
+    "template": "trans_loan",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM trans t, loan l WHERE t.account_id=l.account_id AND t.amount>=100 AND l.status='A'",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, loan AS l WHERE t.account_id = l.account_id AND t.amount >= 100 AND l.status = 0",
+    "truth": 66937
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='PRIJEM' AND o.amount>=500",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 0 AND o.amount >= 500",
+    "truth": 515205
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=930101 AND c.birth_number>=300000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 930101 AND c.birth_number >= 300000",
+    "truth": 7
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=8000 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 8000 AND d.type = 1",
+    "truth": 4500
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='classic' AND c.birth_number>=300000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 0 AND c.birth_number >= 300000",
+    "truth": 650
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=8000 AND t.balance>=10000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 8000 AND t.balance >= 10000",
+    "truth": 1032741
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 0,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=930101 AND t.amount>=100 AND l.duration>=12",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 930101 AND t.amount >= 100 AND l.duration >= 12",
+    "truth": 0
+  },
+  {
+    "template": "account_disp_card",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, card k WHERE a.account_id=d.account_id AND d.disp_id=k.disp_id AND a.date<=930101 AND k.type='classic'",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, card AS k WHERE a.account_id = d.account_id AND d.disp_id = k.disp_id AND a.date <= 930101 AND k.type = 0",
+    "truth": 0
+  },
+  {
+    "template": "account_trans",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=940101 AND t.amount>=1000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 940101 AND t.amount >= 1000",
+    "truth": 260090
+  },
+  {
+    "template": "account_loan",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=940101 AND l.amount>=60000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 940101 AND l.amount >= 60000",
+    "truth": 115
+  },
+  {
+    "template": "trans_loan",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM trans t, loan l WHERE t.account_id=l.account_id AND t.amount>=1000 AND l.status='B'",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, loan AS l WHERE t.account_id = l.account_id AND t.amount >= 1000 AND l.status = 1",
+    "truth": 7153
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='VYDAJ' AND o.amount>=1000",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 2 AND o.amount >= 1000",
+    "truth": 825708
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=940101 AND c.birth_number>=400000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 940101 AND c.birth_number >= 400000",
+    "truth": 1048
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=8250 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 8250 AND d.type = 1",
+    "truth": 4229
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='junior' AND c.birth_number>=400000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 2 AND c.birth_number >= 400000",
+    "truth": 145
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=8250 AND t.balance>=14000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 8250 AND t.balance >= 14000",
+    "truth": 940651
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 1,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=940101 AND t.amount>=1000 AND l.duration>=24",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 940101 AND t.amount >= 1000 AND l.duration >= 24",
+    "truth": 34988
+  },
+  {
+    "template": "account_disp_card",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, card k WHERE a.account_id=d.account_id AND d.disp_id=k.disp_id AND a.date<=940101 AND k.type='junior'",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, card AS k WHERE a.account_id = d.account_id AND d.disp_id = k.disp_id AND a.date <= 940101 AND k.type = 2",
+    "truth": 38
+  },
+  {
+    "template": "account_trans",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=950101 AND t.amount>=5000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 950101 AND t.amount >= 5000",
+    "truth": 183388
+  },
+  {
+    "template": "account_loan",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=950101 AND l.amount>=70000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 950101 AND l.amount >= 70000",
+    "truth": 157
+  },
+  {
+    "template": "trans_loan",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM trans t, loan l WHERE t.account_id=l.account_id AND t.amount>=5000 AND l.status='C'",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, loan AS l WHERE t.account_id = l.account_id AND t.amount >= 5000 AND l.status = 2",
+    "truth": 37563
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='PRIJEM' AND o.amount>=1500",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 0 AND o.amount >= 1500",
+    "truth": 417137
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=950101 AND c.birth_number>=500000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 950101 AND c.birth_number >= 500000",
+    "truth": 1100
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=8500 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 8500 AND d.type = 1",
+    "truth": 3613
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='gold' AND c.birth_number>=500000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 1 AND c.birth_number >= 500000",
+    "truth": 55
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=8500 AND t.balance>=18000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 8500 AND t.balance >= 18000",
+    "truth": 739711
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 2,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=950101 AND t.amount>=5000 AND l.duration>=36",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 950101 AND t.amount >= 5000 AND l.duration >= 36",
+    "truth": 20542
+  },
+  {
+    "template": "account_disp_card",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, card k WHERE a.account_id=d.account_id AND d.disp_id=k.disp_id AND a.date<=950101 AND k.type='gold'",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, card AS k WHERE a.account_id = d.account_id AND d.disp_id = k.disp_id AND a.date <= 950101 AND k.type = 1",
+    "truth": 44
+  },
+  {
+    "template": "account_trans",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=960101 AND t.amount>=10000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 960101 AND t.amount >= 10000",
+    "truth": 135275
+  },
+  {
+    "template": "account_loan",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=960101 AND l.amount>=80000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 960101 AND l.amount >= 80000",
+    "truth": 223
+  },
+  {
+    "template": "trans_loan",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM trans t, loan l WHERE t.account_id=l.account_id AND t.amount>=10000 AND l.status='D'",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, loan AS l WHERE t.account_id = l.account_id AND t.amount >= 10000 AND l.status = 3",
+    "truth": 3047
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='VYDAJ' AND o.amount>=2000",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 2 AND o.amount >= 2000",
+    "truth": 626912
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=960101 AND c.birth_number>=600000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 960101 AND c.birth_number >= 600000",
+    "truth": 1081
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=8750 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 8750 AND d.type = 1",
+    "truth": 2846
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='classic' AND c.birth_number>=600000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 0 AND c.birth_number >= 600000",
+    "truth": 258
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=8750 AND t.balance>=22000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 8750 AND t.balance >= 22000",
+    "truth": 516709
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 3,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=960101 AND t.amount>=10000 AND l.duration>=48",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 960101 AND t.amount >= 10000 AND l.duration >= 48",
+    "truth": 12357
+  },
+  {
+    "template": "account_disp_card",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, card k WHERE a.account_id=d.account_id AND d.disp_id=k.disp_id AND a.date<=960101 AND k.type='classic'",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, card AS k WHERE a.account_id = d.account_id AND d.disp_id = k.disp_id AND a.date <= 960101 AND k.type = 0",
+    "truth": 314
+  },
+  {
+    "template": "account_trans",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=970101 AND t.amount>=100",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 970101 AND t.amount >= 100",
+    "truth": 769750
+  },
+  {
+    "template": "account_loan",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=970101 AND l.amount>=90000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 970101 AND l.amount >= 90000",
+    "truth": 341
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='PRIJEM' AND o.amount>=2500",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 0 AND o.amount >= 2500",
+    "truth": 304749
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=970101 AND c.birth_number>=300000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 970101 AND c.birth_number >= 300000",
+    "truth": 3812
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=9000 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 9000 AND d.type = 1",
+    "truth": 2125
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='junior' AND c.birth_number>=300000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 2 AND c.birth_number >= 300000",
+    "truth": 145
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=9000 AND t.balance>=26000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 9000 AND t.balance >= 26000",
+    "truth": 332719
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 4,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=970101 AND t.amount>=100 AND l.duration>=12",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 970101 AND t.amount >= 100 AND l.duration >= 12",
+    "truth": 147975
+  },
+  {
+    "template": "account_disp_card",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, card k WHERE a.account_id=d.account_id AND d.disp_id=k.disp_id AND a.date<=970101 AND k.type='junior'",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, card AS k WHERE a.account_id = d.account_id AND d.disp_id = k.disp_id AND a.date <= 970101 AND k.type = 2",
+    "truth": 122
+  },
+  {
+    "template": "account_trans",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=980101 AND t.amount>=1000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 980101 AND t.amount >= 1000",
+    "truth": 623177
+  },
+  {
+    "template": "account_loan",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=980101 AND l.amount>=100000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 980101 AND l.amount >= 100000",
+    "truth": 377
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='VYDAJ' AND o.amount>=3000",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 2 AND o.amount >= 3000",
+    "truth": 456155
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=980101 AND c.birth_number>=400000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 980101 AND c.birth_number >= 400000",
+    "truth": 4115
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=9250 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 9250 AND d.type = 1",
+    "truth": 1881
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='gold' AND c.birth_number>=400000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 1 AND c.birth_number >= 400000",
+    "truth": 75
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=9250 AND t.balance>=30000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 9250 AND t.balance >= 30000",
+    "truth": 252872
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 5,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=980101 AND t.amount>=1000 AND l.duration>=24",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 980101 AND t.amount >= 1000 AND l.duration >= 24",
+    "truth": 99186
+  },
+  {
+    "template": "account_disp_card",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, card k WHERE a.account_id=d.account_id AND d.disp_id=k.disp_id AND a.date<=980101 AND k.type='gold'",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, card AS k WHERE a.account_id = d.account_id AND d.disp_id = k.disp_id AND a.date <= 980101 AND k.type = 1",
+    "truth": 88
+  },
+  {
+    "template": "account_trans",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=930101 AND t.amount>=5000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 930101 AND t.amount >= 5000",
+    "truth": 612
+  },
+  {
+    "template": "account_loan",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=930101 AND l.amount>=110000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 930101 AND l.amount >= 110000",
+    "truth": 0
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='PRIJEM' AND o.amount>=3500",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 0 AND o.amount >= 3500",
+    "truth": 215205
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=930101 AND c.birth_number>=500000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 930101 AND c.birth_number >= 500000",
+    "truth": 2
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=9500 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 9500 AND d.type = 1",
+    "truth": 1677
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='classic' AND c.birth_number>=500000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 0 AND c.birth_number >= 500000",
+    "truth": 407
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=9500 AND t.balance>=34000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 9500 AND t.balance >= 34000",
+    "truth": 193798
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 6,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=930101 AND t.amount>=5000 AND l.duration>=36",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 930101 AND t.amount >= 5000 AND l.duration >= 36",
+    "truth": 0
+  },
+  {
+    "template": "account_trans",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=940101 AND t.amount>=10000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 940101 AND t.amount >= 10000",
+    "truth": 78354
+  },
+  {
+    "template": "account_loan",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=940101 AND l.amount>=120000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 940101 AND l.amount >= 120000",
+    "truth": 66
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='VYDAJ' AND o.amount>=4000",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 2 AND o.amount >= 4000",
+    "truth": 317404
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=940101 AND c.birth_number>=600000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 940101 AND c.birth_number >= 600000",
+    "truth": 537
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=9750 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 9750 AND d.type = 1",
+    "truth": 1407
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='junior' AND c.birth_number>=600000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 2 AND c.birth_number >= 600000",
+    "truth": 145
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=9750 AND t.balance>=38000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 9750 AND t.balance >= 38000",
+    "truth": 139095
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 7,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=940101 AND t.amount>=10000 AND l.duration>=48",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 940101 AND t.amount >= 10000 AND l.duration >= 48",
+    "truth": 4809
+  },
+  {
+    "template": "account_trans",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=950101 AND t.amount>=100",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 950101 AND t.amount >= 100",
+    "truth": 462335
+  },
+  {
+    "template": "account_loan",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=950101 AND l.amount>=130000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 950101 AND l.amount >= 130000",
+    "truth": 97
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='PRIJEM' AND o.amount>=4500",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 0 AND o.amount >= 4500",
+    "truth": 156267
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=950101 AND c.birth_number>=300000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 950101 AND c.birth_number >= 300000",
+    "truth": 1667
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=10000 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 10000 AND d.type = 1",
+    "truth": 1069
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='gold' AND c.birth_number>=300000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 1 AND c.birth_number >= 300000",
+    "truth": 88
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=10000 AND t.balance>=42000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 10000 AND t.balance >= 42000",
+    "truth": 89284
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 8,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=950101 AND t.amount>=100 AND l.duration>=12",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 950101 AND t.amount >= 100 AND l.duration >= 12",
+    "truth": 80136
+  },
+  {
+    "template": "account_trans",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=960101 AND t.amount>=1000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 960101 AND t.amount >= 1000",
+    "truth": 438296
+  },
+  {
+    "template": "account_loan",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=960101 AND l.amount>=140000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 960101 AND l.amount >= 140000",
+    "truth": 139
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='VYDAJ' AND o.amount>=5000",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 2 AND o.amount >= 5000",
+    "truth": 229457
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=960101 AND c.birth_number>=400000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 960101 AND c.birth_number >= 400000",
+    "truth": 2052
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=10250 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 10250 AND d.type = 1",
+    "truth": 839
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='classic' AND c.birth_number>=400000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 0 AND c.birth_number >= 400000",
+    "truth": 605
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=10250 AND t.balance>=46000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 10250 AND t.balance >= 46000",
+    "truth": 58169
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 9,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=960101 AND t.amount>=1000 AND l.duration>=24",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 960101 AND t.amount >= 1000 AND l.duration >= 24",
+    "truth": 67710
+  },
+  {
+    "template": "account_trans",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=970101 AND t.amount>=5000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 970101 AND t.amount >= 5000",
+    "truth": 309165
+  },
+  {
+    "template": "account_loan",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=970101 AND l.amount>=150000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 970101 AND l.amount >= 150000",
+    "truth": 234
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='PRIJEM' AND o.amount>=5500",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 0 AND o.amount >= 5500",
+    "truth": 113153
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=970101 AND c.birth_number>=500000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 970101 AND c.birth_number >= 500000",
+    "truth": 2500
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=10500 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 10500 AND d.type = 1",
+    "truth": 794
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='junior' AND c.birth_number>=500000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 2 AND c.birth_number >= 500000",
+    "truth": 145
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=10500 AND t.balance>=50000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 10500 AND t.balance >= 50000",
+    "truth": 46734
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 10,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=970101 AND t.amount>=5000 AND l.duration>=36",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 970101 AND t.amount >= 5000 AND l.duration >= 36",
+    "truth": 42425
+  },
+  {
+    "template": "account_trans",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM account a, trans t WHERE a.account_id=t.account_id AND a.date<=980101 AND t.amount>=10000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t WHERE a.account_id = t.account_id AND a.date <= 980101 AND t.amount >= 10000",
+    "truth": 197347
+  },
+  {
+    "template": "account_loan",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM account a, loan l WHERE a.account_id=l.account_id AND a.date<=980101 AND l.amount>=160000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, loan AS l WHERE a.account_id = l.account_id AND a.date <= 980101 AND l.amount >= 160000",
+    "truth": 262
+  },
+  {
+    "template": "trans_orders",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM trans t, orders o WHERE t.account_id=o.account_id AND t.type='VYDAJ' AND o.amount>=6000",
+    "encoded_sql": "SELECT COUNT(*) FROM trans AS t, orders AS o WHERE t.account_id = o.account_id AND t.type = 2 AND o.amount >= 6000",
+    "truth": 163718
+  },
+  {
+    "template": "account_disp_client",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM account a, disp d, client c WHERE a.account_id=d.account_id AND d.client_id=c.client_id AND a.date<=980101 AND c.birth_number>=600000",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, disp AS d, client AS c WHERE a.account_id = d.account_id AND d.client_id = c.client_id AND a.date <= 980101 AND c.birth_number >= 600000",
+    "truth": 2147
+  },
+  {
+    "template": "district_client_disp",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM district r, client c, disp d WHERE r.A1=c.district_id AND c.client_id=d.client_id AND r.A11>=10750 AND d.type='OWNER'",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, client AS c, disp AS d WHERE r.A1 = c.district_id AND c.client_id = d.client_id AND r.A11 >= 10750 AND d.type = 1",
+    "truth": 650
+  },
+  {
+    "template": "card_disp_client",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM card k, disp d, client c WHERE k.disp_id=d.disp_id AND d.client_id=c.client_id AND k.type='gold' AND c.birth_number>=600000",
+    "encoded_sql": "SELECT COUNT(*) FROM card AS k, disp AS d, client AS c WHERE k.disp_id = d.disp_id AND d.client_id = c.client_id AND k.type = 1 AND c.birth_number >= 600000",
+    "truth": 34
+  },
+  {
+    "template": "district_account_trans",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM district r, account a, trans t WHERE r.A1=a.district_id AND a.account_id=t.account_id AND r.A11>=10750 AND t.balance>=54000",
+    "encoded_sql": "SELECT COUNT(*) FROM district AS r, account AS a, trans AS t WHERE r.A1 = a.district_id AND a.account_id = t.account_id AND r.A11 >= 10750 AND t.balance >= 54000",
+    "truth": 31553
+  },
+  {
+    "template": "account_trans_loan",
+    "parameter": 11,
+    "sql": "SELECT COUNT(*) FROM account a, trans t, loan l WHERE a.account_id=t.account_id AND a.account_id=l.account_id AND a.date<=980101 AND t.amount>=10000 AND l.duration>=48",
+    "encoded_sql": "SELECT COUNT(*) FROM account AS a, trans AS t, loan AS l WHERE a.account_id = t.account_id AND a.account_id = l.account_id AND a.date <= 980101 AND t.amount >= 10000 AND l.duration >= 48",
+    "truth": 19195
+  }
+]

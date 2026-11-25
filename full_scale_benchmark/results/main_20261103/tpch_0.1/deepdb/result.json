@@ -1,0 +1,2886 @@
+{
+  "dataset": "tpch_0.1",
+  "method": "deepdb",
+  "status": "complete",
+  "rows": [
+    {
+      "index": 0,
+      "truth": 101462.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+      "estimate": 100757.38787115087,
+      "error": null,
+      "estimation_seconds": 0.0007547920000003927,
+      "estimation_timings": [
+        0.000784666000000378,
+        0.0007547920000003927,
+        0.0007265410000005801
+      ],
+      "qerror": 1.0069931559733385,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0021119580000004134,
+          "execution_seconds": 0.006804041999999733,
+          "total_seconds": 0.008916000000000146,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"lineitem\" AS a1 CROSS JOIN \"orders\" AS a0) WHERE a1.\"l_quantity\" <= 10.0 AND a0.\"o_orderkey\"=a1.\"l_orderkey\" AND a0.\"o_orderdate\" >= 8401.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001752541999999302,
+          "execution_seconds": 0.004858083000000235,
+          "total_seconds": 0.006610624999999537,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"lineitem\" AS a1 CROSS JOIN \"orders\" AS a0) WHERE a1.\"l_quantity\" <= 10.0 AND a0.\"o_orderkey\"=a1.\"l_orderkey\" AND a0.\"o_orderdate\" >= 8401.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001694749999999523,
+          "execution_seconds": 0.004754375000000088,
+          "total_seconds": 0.006449124999999611,
+          "estimator_calls": 3,
+          "order": [
+            1,
+            0
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"lineitem\" AS a1 CROSS JOIN \"orders\" AS a0) WHERE a1.\"l_quantity\" <= 10.0 AND a0.\"o_orderkey\"=a1.\"l_orderkey\" AND a0.\"o_orderdate\" >= 8401.0"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "truth": 25265.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 50000.0",
+      "estimate": 25291.866829168386,
+      "error": null,
+      "estimation_seconds": 0.0007648339999999365,
+      "estimation_timings": [
+        0.0007648339999999365,
+        0.0007497499999997714,
+        0.0008321669999995507
+      ],
+      "qerror": 1.0010634011149173,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0020317079999996324,
+          "execution_seconds": 0.003360625000000006,
+          "total_seconds": 0.005392332999999638,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 50000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017264580000002638,
+          "execution_seconds": 0.002754166999999974,
+          "total_seconds": 0.004480625000000238,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 50000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016695829999999745,
+          "execution_seconds": 0.0028213329999999814,
+          "total_seconds": 0.004490915999999956,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 50000.0"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "truth": 119575.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0",
+      "estimate": 119068.62427757391,
+      "error": null,
+      "estimation_seconds": 0.0010278330000002,
+      "estimation_timings": [
+        0.0009952079999999697,
+        0.00106937500000015,
+        0.0010278330000002
+      ],
+      "qerror": 1.0042528056866233,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0037858330000002383,
+          "execution_seconds": 0.014126040999999923,
+          "total_seconds": 0.01791187400000016,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00386029199999971,
+          "execution_seconds": 0.013967000000000063,
+          "total_seconds": 0.017827291999999773,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003568540999999925,
+          "execution_seconds": 0.013583500000000193,
+          "total_seconds": 0.017152041000000118,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "truth": 72960.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 0.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0",
+      "estimate": 72960.00000000093,
+      "error": null,
+      "estimation_seconds": 0.0006787920000004277,
+      "estimation_timings": [
+        0.0006830830000001953,
+        0.0006787920000004277,
+        0.0006734579999996271
+      ],
+      "qerror": 1.0000000000000127,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001582667000000093,
+          "execution_seconds": 0.0016117090000005163,
+          "total_seconds": 0.0031943760000006094,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 0.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001793209000000573,
+          "execution_seconds": 0.001425207999999678,
+          "total_seconds": 0.003218417000000251,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 0.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001542083999999555,
+          "execution_seconds": 0.0012662079999996578,
+          "total_seconds": 0.002808291999999213,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 0.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "truth": 25526.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 0.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8401.0",
+      "estimate": 25744.736290569617,
+      "error": null,
+      "estimation_seconds": 0.0010745419999995676,
+      "estimation_timings": [
+        0.0010745419999995676,
+        0.0011082089999998601,
+        0.0010054170000000084
+      ],
+      "qerror": 1.0085691565685817,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0038695409999993657,
+          "execution_seconds": 0.003640916999999355,
+          "total_seconds": 0.007510457999998721,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 0.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8401.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003534415999999929,
+          "execution_seconds": 0.0036323339999997373,
+          "total_seconds": 0.0071667499999996664,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 0.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8401.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034450420000000648,
+          "execution_seconds": 0.0035988749999997793,
+          "total_seconds": 0.007043916999999844,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 0.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8401.0"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "truth": 167389.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+      "estimate": 167586.70345809712,
+      "error": null,
+      "estimation_seconds": 0.0007857080000004402,
+      "estimation_timings": [
+        0.0009119580000005456,
+        0.0007276249999996764,
+        0.0007857080000004402
+      ],
+      "qerror": 1.0011811018531511,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0020009999999999195,
+          "execution_seconds": 0.010192666000000017,
+          "total_seconds": 0.012193665999999936,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001578749999999296,
+          "execution_seconds": 0.00990258399999977,
+          "total_seconds": 0.011481333999999066,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017619170000005013,
+          "execution_seconds": 0.00985408299999957,
+          "total_seconds": 0.01161600000000007,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "truth": 25205.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 60000.0",
+      "estimate": 25364.07218824084,
+      "error": null,
+      "estimation_seconds": 0.0007527500000001908,
+      "estimation_timings": [
+        0.0007626670000000502,
+        0.0007527500000001908,
+        0.0007504999999996542
+      ],
+      "qerror": 1.0063111362126895,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0022123329999992336,
+          "execution_seconds": 0.0027178330000001694,
+          "total_seconds": 0.004930165999999403,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 60000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015653340000003624,
+          "execution_seconds": 0.0025450840000003083,
+          "total_seconds": 0.004110418000000671,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 60000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017840419999997081,
+          "execution_seconds": 0.0024744580000000127,
+          "total_seconds": 0.004258499999999721,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 60000.0"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "truth": 113854.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01",
+      "estimate": 114690.72224212729,
+      "error": null,
+      "estimation_seconds": 0.0010353329999999161,
+      "estimation_timings": [
+        0.0010353329999999161,
+        0.0010122499999996037,
+        0.0010405000000002218
+      ],
+      "qerror": 1.007349080771227,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034735000000001293,
+          "execution_seconds": 0.015963790999999894,
+          "total_seconds": 0.019437291000000023,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003366500000000272,
+          "execution_seconds": 0.014699958000000457,
+          "total_seconds": 0.01806645800000073,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003564208000000235,
+          "execution_seconds": 0.014446125000000087,
+          "total_seconds": 0.018010333000000323,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "truth": 61889.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 1000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0",
+      "estimate": 61890.048000000825,
+      "error": null,
+      "estimation_seconds": 0.0006751249999998876,
+      "estimation_timings": [
+        0.000715417000000329,
+        0.0006751249999998876,
+        0.0006710000000005323
+      ],
+      "qerror": 1.000016933542323,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001715082999999673,
+          "execution_seconds": 0.002181958000000428,
+          "total_seconds": 0.003897041000000101,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 1000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015200000000001879,
+          "execution_seconds": 0.001795417000000299,
+          "total_seconds": 0.0033154170000004868,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 1000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014862090000002937,
+          "execution_seconds": 0.0017785420000002716,
+          "total_seconds": 0.0032647510000005653,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 1000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "truth": 20692.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 1.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8766.0",
+      "estimate": 20823.331056666735,
+      "error": null,
+      "estimation_seconds": 0.000977374999999725,
+      "estimation_timings": [
+        0.0011568329999995797,
+        0.000977374999999725,
+        0.0009667079999999828
+      ],
+      "qerror": 1.0063469484180714,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003700833999999986,
+          "execution_seconds": 0.003146667000000214,
+          "total_seconds": 0.0068475010000002,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 1.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8766.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003435875000000088,
+          "execution_seconds": 0.00294037500000055,
+          "total_seconds": 0.006376250000000638,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 1.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8766.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.03493612499999976,
+          "execution_seconds": 0.003115500000000715,
+          "total_seconds": 0.03805162500000048,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 1.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 8766.0"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "truth": 196385.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+      "estimate": 197440.32072524854,
+      "error": null,
+      "estimation_seconds": 0.0007753749999999116,
+      "estimation_timings": [
+        0.0007753749999999116,
+        0.0009161249999998233,
+        0.0007479999999997489
+      ],
+      "qerror": 1.0053737338658684,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0020882499999999027,
+          "execution_seconds": 0.011536582999999823,
+          "total_seconds": 0.013624832999999725,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016729170000004956,
+          "execution_seconds": 0.01104720799999992,
+          "total_seconds": 0.012720125000000415,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015698330000004646,
+          "execution_seconds": 0.012208250000000476,
+          "total_seconds": 0.01377808300000094,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "truth": 22186.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 70000.0",
+      "estimate": 22190.172924944418,
+      "error": null,
+      "estimation_seconds": 0.0007539159999998546,
+      "estimation_timings": [
+        0.0007719159999997061,
+        0.0007512920000003476,
+        0.0007539159999998546
+      ],
+      "qerror": 1.000188088206275,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00201933299999979,
+          "execution_seconds": 0.0026978749999999607,
+          "total_seconds": 0.004717207999999751,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 70000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016352079999997216,
+          "execution_seconds": 0.00236420900000045,
+          "total_seconds": 0.003999417000000172,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 70000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017757080000002645,
+          "execution_seconds": 0.0024895419999992896,
+          "total_seconds": 0.004265249999999554,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 70000.0"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "truth": 95495.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02",
+      "estimate": 95280.60062790841,
+      "error": null,
+      "estimation_seconds": 0.0010207500000003478,
+      "estimation_timings": [
+        0.0009932499999996125,
+        0.0010597919999995042,
+        0.0010207500000003478
+      ],
+      "qerror": 1.0022501891327162,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003377125000000092,
+          "execution_seconds": 0.013567290999999315,
+          "total_seconds": 0.016944415999999407,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0033943750000000605,
+          "execution_seconds": 0.01327075000000022,
+          "total_seconds": 0.01666512500000028,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034610840000004472,
+          "execution_seconds": 0.013656790999999835,
+          "total_seconds": 0.017117875000000282,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "truth": 52132.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 2000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0",
+      "estimate": 52151.89200000073,
+      "error": null,
+      "estimation_seconds": 0.0006744579999997669,
+      "estimation_timings": [
+        0.0006865829999993522,
+        0.000665624999999892,
+        0.0006744579999997669
+      ],
+      "qerror": 1.0003815698611358,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017961659999992108,
+          "execution_seconds": 0.002102166999999433,
+          "total_seconds": 0.003898332999998644,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 2000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001469625000000363,
+          "execution_seconds": 0.0017259169999999102,
+          "total_seconds": 0.0031955420000002732,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 2000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001471750000000327,
+          "execution_seconds": 0.001798749999999849,
+          "total_seconds": 0.003270500000000176,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 2000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "truth": 16432.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 2.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9131.0",
+      "estimate": 16477.708793333408,
+      "error": null,
+      "estimation_seconds": 0.0009831669999993409,
+      "estimation_timings": [
+        0.000996083000000425,
+        0.0009831669999993409,
+        0.000981041999999377
+      ],
+      "qerror": 1.002781693849404,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0037627090000000862,
+          "execution_seconds": 0.002793207999999936,
+          "total_seconds": 0.006555917000000022,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 2.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9131.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003292457999999776,
+          "execution_seconds": 0.002654999999999852,
+          "total_seconds": 0.005947457999999628,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 2.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9131.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003454915999999919,
+          "execution_seconds": 0.002610500000000293,
+          "total_seconds": 0.006065416000000212,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 2.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9131.0"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "truth": 188286.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+      "estimate": 189061.6927033778,
+      "error": null,
+      "estimation_seconds": 0.0007137089999993407,
+      "estimation_timings": [
+        0.0007137089999993407,
+        0.0007167909999994393,
+        0.000707499999999861
+      ],
+      "qerror": 1.004119757726957,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0019274999999998599,
+          "execution_seconds": 0.013179042000000862,
+          "total_seconds": 0.015106542000000722,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017679170000004518,
+          "execution_seconds": 0.013209125000000377,
+          "total_seconds": 0.014977042000000829,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016425829999997532,
+          "execution_seconds": 0.01315099999999969,
+          "total_seconds": 0.014793582999999444,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "truth": 21962.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 80000.0",
+      "estimate": 21949.758086118876,
+      "error": null,
+      "estimation_seconds": 0.0007262080000005611,
+      "estimation_timings": [
+        0.0009108750000006438,
+        0.000720416000000057,
+        0.0007262080000005611
+      ],
+      "qerror": 1.000557724319015,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0024029580000002326,
+          "execution_seconds": 0.002805834000000118,
+          "total_seconds": 0.005208792000000351,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 80000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001592709000000525,
+          "execution_seconds": 0.0026772500000005195,
+          "total_seconds": 0.0042699590000010446,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 80000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001773041999999947,
+          "execution_seconds": 0.0025601669999995025,
+          "total_seconds": 0.004333208999999449,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 80000.0"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "truth": 88348.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03",
+      "estimate": 88440.93529275407,
+      "error": null,
+      "estimation_seconds": 0.000921542000000386,
+      "estimation_timings": [
+        0.0011264999999998082,
+        0.000921542000000386,
+        0.0009199580000007757
+      ],
+      "qerror": 1.0010519229949073,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0035403330000001176,
+          "execution_seconds": 0.022672958000000243,
+          "total_seconds": 0.02621329100000036,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004362624999999731,
+          "execution_seconds": 0.013770083999999905,
+          "total_seconds": 0.018132708999999636,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003993667000000478,
+          "execution_seconds": 0.01260149999999971,
+          "total_seconds": 0.01659516700000019,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "truth": 42256.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 3000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0",
+      "estimate": 42337.67400000069,
+      "error": null,
+      "estimation_seconds": 0.0006803749999999553,
+      "estimation_timings": [
+        0.0006803749999999553,
+        0.0006813749999992069,
+        0.0006751249999998876
+      ],
+      "qerror": 1.0019328379401906,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015485840000000195,
+          "execution_seconds": 0.002116624999999317,
+          "total_seconds": 0.0036652089999993365,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 3000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0013785000000003933,
+          "execution_seconds": 0.0017127079999994521,
+          "total_seconds": 0.0030912079999998454,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 3000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015805829999999688,
+          "execution_seconds": 0.0017782920000000146,
+          "total_seconds": 0.0033588749999999834,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 3000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "truth": 11736.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 3.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9496.0",
+      "estimate": 11689.003013333377,
+      "error": null,
+      "estimation_seconds": 0.0009835840000000928,
+      "estimation_timings": [
+        0.0009835840000000928,
+        0.0009865830000004294,
+        0.000980792000000008
+      ],
+      "qerror": 1.0040206154975762,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003881916999999291,
+          "execution_seconds": 0.0027113750000005155,
+          "total_seconds": 0.006593291999999806,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 3.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9496.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003536541999999976,
+          "execution_seconds": 0.002585958000000055,
+          "total_seconds": 0.006122500000000031,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 3.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9496.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003376459000000054,
+          "execution_seconds": 0.0024701250000003228,
+          "total_seconds": 0.005846584000000377,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 3.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9496.0"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "truth": 28964.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+      "estimate": 28839.119874172713,
+      "error": null,
+      "estimation_seconds": 0.0007140000000003255,
+      "estimation_timings": [
+        0.0007159999999997169,
+        0.0007140000000003255,
+        0.0007095409999999802
+      ],
+      "qerror": 1.004330233598395,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00188324999999967,
+          "execution_seconds": 0.00590129200000078,
+          "total_seconds": 0.0077845420000004495,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015192920000002275,
+          "execution_seconds": 0.005932792000000298,
+          "total_seconds": 0.007452084000000525,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00170029199999977,
+          "execution_seconds": 0.0059416250000001725,
+          "total_seconds": 0.0076419169999999426,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "truth": 20016.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 90000.0",
+      "estimate": 20031.06238150735,
+      "error": null,
+      "estimation_seconds": 0.0008907499999999402,
+      "estimation_timings": [
+        0.0008907499999999402,
+        0.00075479100000031,
+        0.0009076249999999675
+      ],
+      "qerror": 1.000752517061718,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001992875000000005,
+          "execution_seconds": 0.0023075420000004954,
+          "total_seconds": 0.0043004170000005,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 90000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015560409999997304,
+          "execution_seconds": 0.002138833000000062,
+          "total_seconds": 0.0036948739999997926,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 90000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001885125000000265,
+          "execution_seconds": 0.002503916000000217,
+          "total_seconds": 0.004389041000000482,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 90000.0"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "truth": 75092.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04",
+      "estimate": 74720.51471331151,
+      "error": null,
+      "estimation_seconds": 0.0009764580000002354,
+      "estimation_timings": [
+        0.001141707999999575,
+        0.0009341669999995972,
+        0.0009764580000002354
+      ],
+      "qerror": 1.0049716639147068,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034738330000001483,
+          "execution_seconds": 0.012277000000000093,
+          "total_seconds": 0.01575083300000024,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0032606670000001614,
+          "execution_seconds": 0.012186458999999594,
+          "total_seconds": 0.015447125999999756,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003648708000000056,
+          "execution_seconds": 0.011717292000000157,
+          "total_seconds": 0.015366000000000213,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "truth": 34752.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 4000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2000.0",
+      "estimate": 34828.56300000074,
+      "error": null,
+      "estimation_seconds": 0.0006687909999998354,
+      "estimation_timings": [
+        0.0006807909999997364,
+        0.0006687909999998354,
+        0.0006530420000006032
+      ],
+      "qerror": 1.0022031250000212,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016190839999996598,
+          "execution_seconds": 0.0018799999999998818,
+          "total_seconds": 0.0034990839999995416,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 4000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017544579999997367,
+          "execution_seconds": 0.0017815419999998028,
+          "total_seconds": 0.0035359999999995395,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 4000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017244999999999067,
+          "execution_seconds": 0.0016432919999997964,
+          "total_seconds": 0.003367791999999703,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 4000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2000.0"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "truth": 7415.0,
+      "sql": "SELECT COUNT(*) FROM \"nation\" AS a0, \"customer\" AS a1, \"orders\" AS a2 WHERE a0.\"n_regionkey\" = 4.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9862.0",
+      "estimate": 7300.481582087515,
+      "error": null,
+      "estimation_seconds": 0.000973292000000292,
+      "estimation_timings": [
+        0.0009398340000004168,
+        0.0010996250000001595,
+        0.000973292000000292
+      ],
+      "qerror": 1.015686419673117,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0035154999999997827,
+          "execution_seconds": 0.0024654169999998032,
+          "total_seconds": 0.005980916999999586,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 4.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9862.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034989169999999348,
+          "execution_seconds": 0.0026098750000000948,
+          "total_seconds": 0.0061087920000000295,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 4.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9862.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003204042000000129,
+          "execution_seconds": 0.002268041999999859,
+          "total_seconds": 0.005472083999999988,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"nation\" AS a0 CROSS JOIN \"customer\" AS a1) CROSS JOIN \"orders\" AS a2) WHERE a0.\"n_regionkey\" = 4.0 AND a1.\"c_nationkey\"=a0.\"n_nationkey\" AND a2.\"o_custkey\"=a1.\"c_custkey\" AND a2.\"o_orderdate\" >= 9862.0"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "truth": 203075.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+      "estimate": 203314.08959212294,
+      "error": null,
+      "estimation_seconds": 0.0006883750000001854,
+      "estimation_timings": [
+        0.0007870829999996332,
+        0.000686791000000575,
+        0.0006883750000001854
+      ],
+      "qerror": 1.001177346261839,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014685839999994954,
+          "execution_seconds": 0.010360790999999203,
+          "total_seconds": 0.011829374999998699,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016039160000005381,
+          "execution_seconds": 0.010002584000000425,
+          "total_seconds": 0.011606500000000963,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017674169999999378,
+          "execution_seconds": 0.009453500000000226,
+          "total_seconds": 0.011220917000000163,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "truth": 19239.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 100000.0",
+      "estimate": 19230.08413151862,
+      "error": null,
+      "estimation_seconds": 0.0007869579999999488,
+      "estimation_timings": [
+        0.0008131250000005252,
+        0.0007869579999999488,
+        0.0007331659999998408
+      ],
+      "qerror": 1.0004636416783412,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0018168340000004335,
+          "execution_seconds": 0.002378332999999344,
+          "total_seconds": 0.004195166999999778,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 100000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017602920000001632,
+          "execution_seconds": 0.0025711249999993413,
+          "total_seconds": 0.0043314169999995045,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 100000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017966669999998075,
+          "execution_seconds": 0.0023362499999999287,
+          "total_seconds": 0.004132916999999736,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 100000.0"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "truth": 65598.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.05",
+      "estimate": 65073.38454017971,
+      "error": null,
+      "estimation_seconds": 0.0010385829999997043,
+      "estimation_timings": [
+        0.0010385829999997043,
+        0.0011338329999999175,
+        0.0009457500000005226
+      ],
+      "qerror": 1.0080619052401734,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0037251249999998848,
+          "execution_seconds": 0.011682292000000594,
+          "total_seconds": 0.015407417000000478,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.05"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003487291999999975,
+          "execution_seconds": 0.01120216700000043,
+          "total_seconds": 0.014689459000000404,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.05"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034300419999997445,
+          "execution_seconds": 0.011754667000000829,
+          "total_seconds": 0.015184709000000574,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.05"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "truth": 26771.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 5000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2500.0",
+      "estimate": 26838.0500000007,
+      "error": null,
+      "estimation_seconds": 0.0006950420000002566,
+      "estimation_timings": [
+        0.0006950420000002566,
+        0.000675667000000324,
+        0.0007552909999999358
+      ],
+      "qerror": 1.0025045758470248,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015870419999997054,
+          "execution_seconds": 0.0019953749999999104,
+          "total_seconds": 0.003582416999999616,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 5000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016953749999997214,
+          "execution_seconds": 0.001776208999999973,
+          "total_seconds": 0.0034715839999996945,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 5000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015212499999996965,
+          "execution_seconds": 0.001552792000000025,
+          "total_seconds": 0.0030740419999997215,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 5000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 2500.0"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "truth": 251770.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+      "estimate": 252435.4679479214,
+      "error": null,
+      "estimation_seconds": 0.0007184170000007484,
+      "estimation_timings": [
+        0.0007184170000007484,
+        0.0007215839999998863,
+        0.0007003750000000863
+      ],
+      "qerror": 1.0026431582314073,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014599579999998724,
+          "execution_seconds": 0.011888166000000311,
+          "total_seconds": 0.013348124000000183,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015613339999998033,
+          "execution_seconds": 0.012507709000000311,
+          "total_seconds": 0.014069043000000114,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016961669999995266,
+          "execution_seconds": 0.01243516699999958,
+          "total_seconds": 0.014131333999999107,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "truth": 18901.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 110000.0",
+      "estimate": 19058.96390963231,
+      "error": null,
+      "estimation_seconds": 0.0007417089999997017,
+      "estimation_timings": [
+        0.0007355410000000617,
+        0.0007539999999996994,
+        0.0007417089999997017
+      ],
+      "qerror": 1.0083574366241104,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0018536669999997812,
+          "execution_seconds": 0.0023761250000005063,
+          "total_seconds": 0.0042297920000002875,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 110000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0018035410000001306,
+          "execution_seconds": 0.002255583000000172,
+          "total_seconds": 0.004059124000000303,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 110000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017053749999993428,
+          "execution_seconds": 0.0023014999999997343,
+          "total_seconds": 0.004006874999999077,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 110000.0"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "truth": 56897.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.06",
+      "estimate": 57309.44899739824,
+      "error": null,
+      "estimation_seconds": 0.0009665000000005364,
+      "estimation_timings": [
+        0.0009665000000005364,
+        0.0009536670000001024,
+        0.0010505830000004934
+      ],
+      "qerror": 1.0072490464769361,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003472125000000048,
+          "execution_seconds": 0.010562333000000201,
+          "total_seconds": 0.01403445800000025,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.06"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0036128330000000375,
+          "execution_seconds": 0.01053933300000054,
+          "total_seconds": 0.014152166000000577,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.06"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00361187499999982,
+          "execution_seconds": 0.01026249999999962,
+          "total_seconds": 0.01387437499999944,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.06"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "truth": 20488.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 6000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3000.0",
+      "estimate": 20452.068000000523,
+      "error": null,
+      "estimation_seconds": 0.0006654169999995574,
+      "estimation_timings": [
+        0.0006569999999994636,
+        0.0006654169999995574,
+        0.0007611669999993964
+      ],
+      "qerror": 1.0017568883498469,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015417500000003415,
+          "execution_seconds": 0.001754749999999916,
+          "total_seconds": 0.0032965000000002576,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 6000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014396669999996448,
+          "execution_seconds": 0.0018377919999998937,
+          "total_seconds": 0.0032774589999995385,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 6000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016976660000000976,
+          "execution_seconds": 0.0016460419999999587,
+          "total_seconds": 0.0033437080000000563,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 6000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3000.0"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "truth": 261869.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+      "estimate": 262624.30562620354,
+      "error": null,
+      "estimation_seconds": 0.000689041999999418,
+      "estimation_timings": [
+        0.0006929160000002099,
+        0.000689041999999418,
+        0.0006857499999997074
+      ],
+      "qerror": 1.002884288045563,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015871250000003556,
+          "execution_seconds": 0.014224624999999769,
+          "total_seconds": 0.015811750000000124,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016780829999998303,
+          "execution_seconds": 0.013679166000000187,
+          "total_seconds": 0.015357249000000017,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016358749999998423,
+          "execution_seconds": 0.014326665999999655,
+          "total_seconds": 0.015962540999999497,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9131.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "truth": 16413.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 120000.0",
+      "estimate": 16385.502543504634,
+      "error": null,
+      "estimation_seconds": 0.0007586249999995687,
+      "estimation_timings": [
+        0.0007738749999983696,
+        0.0007586249999995687,
+        0.0007365420000002842
+      ],
+      "qerror": 1.0016781576532279,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001928957999998815,
+          "execution_seconds": 0.002270291000000313,
+          "total_seconds": 0.004199248999999128,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 120000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016401249999997702,
+          "execution_seconds": 0.0020705420000002306,
+          "total_seconds": 0.003710667000000001,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 120000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017416659999991424,
+          "execution_seconds": 0.0022278750000008785,
+          "total_seconds": 0.003969541000000021,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 120000.0"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "truth": 116577.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0",
+      "estimate": 116316.42632962023,
+      "error": null,
+      "estimation_seconds": 0.0009477079999999916,
+      "estimation_timings": [
+        0.0009414999999997065,
+        0.0009477079999999916,
+        0.0010291249999987429
+      ],
+      "qerror": 1.0022402138597464,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0033451249999991717,
+          "execution_seconds": 0.017668542000000897,
+          "total_seconds": 0.02101366700000007,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.004070374999999515,
+          "execution_seconds": 0.013515457999998759,
+          "total_seconds": 0.017585832999998274,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0035567080000014073,
+          "execution_seconds": 0.01336683299999919,
+          "total_seconds": 0.016923541000000597,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 2.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.0"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "truth": 13892.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 7000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3500.0",
+      "estimate": 13849.55600000036,
+      "error": null,
+      "estimation_seconds": 0.0006836250000006316,
+      "estimation_timings": [
+        0.0006836250000006316,
+        0.000663499999999928,
+        0.0007503340000010184
+      ],
+      "qerror": 1.0030646469821587,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001563250000000238,
+          "execution_seconds": 0.00182829199999901,
+          "total_seconds": 0.003391541999999248,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 7000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017140419999996936,
+          "execution_seconds": 0.001495334000001236,
+          "total_seconds": 0.0032093760000009297,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 7000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014374999999997584,
+          "execution_seconds": 0.0017957499999994297,
+          "total_seconds": 0.003233249999999188,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 7000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 3500.0"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "truth": 46955.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0",
+      "estimate": 46786.81024548574,
+      "error": null,
+      "estimation_seconds": 0.0007008339999998725,
+      "estimation_timings": [
+        0.0007238330000003401,
+        0.0007008339999998725,
+        0.0006954170000010862
+      ],
+      "qerror": 1.0035948113075412,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001471667000000565,
+          "execution_seconds": 0.006651459000000415,
+          "total_seconds": 0.00812312600000098,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001603708999999398,
+          "execution_seconds": 0.006140582999998756,
+          "total_seconds": 0.007744291999998154,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016432919999989082,
+          "execution_seconds": 0.006396374999999566,
+          "total_seconds": 0.008039666999998474,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9496.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 10.0"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "truth": 15889.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 130000.0",
+      "estimate": 15903.087131747887,
+      "error": null,
+      "estimation_seconds": 0.00075045800000062,
+      "estimation_timings": [
+        0.0008819170000009535,
+        0.0007162909999998135,
+        0.00075045800000062
+      ],
+      "qerror": 1.000886596497444,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017849999999999255,
+          "execution_seconds": 0.0023334589999990385,
+          "total_seconds": 0.004118458999998964,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 130000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015908749999997696,
+          "execution_seconds": 0.0021252500000006336,
+          "total_seconds": 0.003716125000000403,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 130000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015941250000004459,
+          "execution_seconds": 0.0020759580000007105,
+          "total_seconds": 0.0036700830000011564,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 130000.0"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "truth": 110325.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01",
+      "estimate": 110619.83632556252,
+      "error": null,
+      "estimation_seconds": 0.00098879199999935,
+      "estimation_timings": [
+        0.00098879199999935,
+        0.000946125000000464,
+        0.001026583999999886
+      ],
+      "qerror": 1.0026724344034672,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003238083999999475,
+          "execution_seconds": 0.015207832999999837,
+          "total_seconds": 0.018445916999999312,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0036267920000003784,
+          "execution_seconds": 0.01432720800000098,
+          "total_seconds": 0.017954000000001358,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0035908329999987387,
+          "execution_seconds": 0.014676207999999136,
+          "total_seconds": 0.018267040999997874,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 4.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.01"
+        }
+      ]
+    },
+    {
+      "index": 40,
+      "truth": 13920.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 8000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0",
+      "estimate": 13920.000000000175,
+      "error": null,
+      "estimation_seconds": 0.0006789160000000294,
+      "estimation_timings": [
+        0.0006789160000000294,
+        0.0006641249999983501,
+        0.0007597919999984271
+      ],
+      "qerror": 1.0000000000000124,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001730916999999721,
+          "execution_seconds": 0.0015453749999991828,
+          "total_seconds": 0.0032762919999989037,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 8000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014512079999988714,
+          "execution_seconds": 0.0013435000000008301,
+          "total_seconds": 0.0027947079999997015,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 8000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014494159999998146,
+          "execution_seconds": 0.0014550839999998288,
+          "total_seconds": 0.0029044999999996435,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 8000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 0.0"
+        }
+      ]
+    },
+    {
+      "index": 41,
+      "truth": 57837.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0",
+      "estimate": 58170.34210038545,
+      "error": null,
+      "estimation_seconds": 0.0006867919999997696,
+      "estimation_timings": [
+        0.0006740000000000634,
+        0.0006867919999997696,
+        0.0007041249999986121
+      ],
+      "qerror": 1.0057634749448527,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014863750000007059,
+          "execution_seconds": 0.008672375000001509,
+          "total_seconds": 0.010158750000002215,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017351249999997265,
+          "execution_seconds": 0.00886462500000107,
+          "total_seconds": 0.010599750000000796,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001876959000000511,
+          "execution_seconds": 0.008634625000000895,
+          "total_seconds": 0.010511584000001406,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 9862.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 20.0"
+        }
+      ]
+    },
+    {
+      "index": 42,
+      "truth": 14225.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 140000.0",
+      "estimate": 14206.64207147773,
+      "error": null,
+      "estimation_seconds": 0.000731832999999682,
+      "estimation_timings": [
+        0.0007461669999990761,
+        0.000729624999999956,
+        0.000731832999999682
+      ],
+      "qerror": 1.0012922074357828,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0019042499999990525,
+          "execution_seconds": 0.002101707999999647,
+          "total_seconds": 0.004005957999998699,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 140000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001625042000000576,
+          "execution_seconds": 0.0021725840000001995,
+          "total_seconds": 0.0037976260000007755,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 140000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017376670000004424,
+          "execution_seconds": 0.0020102089999998185,
+          "total_seconds": 0.003747876000000261,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 140000.0"
+        }
+      ]
+    },
+    {
+      "index": 43,
+      "truth": 96559.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02",
+      "estimate": 95952.76556680481,
+      "error": null,
+      "estimation_seconds": 0.0009789160000011066,
+      "estimation_timings": [
+        0.0010594160000003683,
+        0.0009483330000001899,
+        0.0009789160000011066
+      ],
+      "qerror": 1.0063180506535074,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0033346660000006523,
+          "execution_seconds": 0.013103250000000344,
+          "total_seconds": 0.016437916000000996,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.00352004199999989,
+          "execution_seconds": 0.013208249999999921,
+          "total_seconds": 0.01672829199999981,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0032480839999990962,
+          "execution_seconds": 0.013754290999999697,
+          "total_seconds": 0.017002374999998793,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 3.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.02"
+        }
+      ]
+    },
+    {
+      "index": 44,
+      "truth": 7994.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 9000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0",
+      "estimate": 7983.360000000101,
+      "error": null,
+      "estimation_seconds": 0.0006895409999998492,
+      "estimation_timings": [
+        0.0006772090000009001,
+        0.0006895409999998492,
+        0.0007718749999998664
+      ],
+      "qerror": 1.001332772166093,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016630000000006362,
+          "execution_seconds": 0.0019124580000013935,
+          "total_seconds": 0.0035754580000020297,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 9000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015520410000000595,
+          "execution_seconds": 0.0016335840000003543,
+          "total_seconds": 0.003185625000000414,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 9000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015760829999997839,
+          "execution_seconds": 0.001710917000000478,
+          "total_seconds": 0.003287000000000262,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 9000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 500.0"
+        }
+      ]
+    },
+    {
+      "index": 45,
+      "truth": 305470.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0",
+      "estimate": 306254.8381628779,
+      "error": null,
+      "estimation_seconds": 0.0007127909999997684,
+      "estimation_timings": [
+        0.0007127909999997684,
+        0.0007138750000006411,
+        0.0007072079999996816
+      ],
+      "qerror": 1.0025692806589122,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014848750000009403,
+          "execution_seconds": 0.01262841700000017,
+          "total_seconds": 0.01411329200000111,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016457919999997017,
+          "execution_seconds": 0.013388083000000606,
+          "total_seconds": 0.015033875000000307,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001767665999999224,
+          "execution_seconds": 0.013151125000000263,
+          "total_seconds": 0.014918790999999487,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8401.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 30.0"
+        }
+      ]
+    },
+    {
+      "index": 46,
+      "truth": 13387.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 150000.0",
+      "estimate": 13418.431022862127,
+      "error": null,
+      "estimation_seconds": 0.000784250000000597,
+      "estimation_timings": [
+        0.0007313750000008667,
+        0.000784250000000597,
+        0.0007954160000007704
+      ],
+      "qerror": 1.0023478765117,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0025532500000000624,
+          "execution_seconds": 0.002194582999999639,
+          "total_seconds": 0.0047478329999997015,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 150000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016454999999986342,
+          "execution_seconds": 0.0020913330000009722,
+          "total_seconds": 0.0037368329999996064,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 150000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001836624999999259,
+          "execution_seconds": 0.002085125000000687,
+          "total_seconds": 0.003921749999999946,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 150000.0"
+        }
+      ]
+    },
+    {
+      "index": 47,
+      "truth": 87255.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03",
+      "estimate": 86646.23788679054,
+      "error": null,
+      "estimation_seconds": 0.0010567500000000507,
+      "estimation_timings": [
+        0.0010567500000000507,
+        0.001148583000000869,
+        0.0010000419999993682
+      ],
+      "qerror": 1.0070258343357603,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.003632916999999125,
+          "execution_seconds": 0.01305016699999939,
+          "total_seconds": 0.016683083999998516,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0036342500000010602,
+          "execution_seconds": 0.013901209000000136,
+          "total_seconds": 0.017535459000001197,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0033075000000000188,
+          "execution_seconds": 0.012678707999999261,
+          "total_seconds": 0.01598620799999928,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 0.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.03"
+        }
+      ]
+    },
+    {
+      "index": 48,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 10000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0",
+      "estimate": 1.0,
+      "error": null,
+      "estimation_seconds": 0.0006482920000010495,
+      "estimation_timings": [
+        0.0006388330000000053,
+        0.0006482920000010495,
+        0.0007375829999993755
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014510420000011237,
+          "execution_seconds": 0.0023480410000011886,
+          "total_seconds": 0.0037990830000023124,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 10000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016885840000000485,
+          "execution_seconds": 0.0018829159999995682,
+          "total_seconds": 0.0035714999999996166,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 10000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0014610840000006675,
+          "execution_seconds": 0.001570125000000644,
+          "total_seconds": 0.0030312090000013114,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 10000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1000.0"
+        }
+      ]
+    },
+    {
+      "index": 49,
+      "truth": 335761.0,
+      "sql": "SELECT COUNT(*) FROM \"orders\" AS a0, \"lineitem\" AS a1 WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0",
+      "estimate": 335852.2329745301,
+      "error": null,
+      "estimation_seconds": 0.0007002080000013677,
+      "estimation_timings": [
+        0.0007002080000013677,
+        0.0006942499999986751,
+        0.0007106659999998044
+      ],
+      "qerror": 1.0002717199869255,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016563750000013755,
+          "execution_seconds": 0.014793875000000511,
+          "total_seconds": 0.016450250000001887,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0016354999999990127,
+          "execution_seconds": 0.015125541999999825,
+          "total_seconds": 0.016761041999998838,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0018255410000005412,
+          "execution_seconds": 0.01412820799999892,
+          "total_seconds": 0.015953748999999462,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"orders\" AS a0 CROSS JOIN \"lineitem\" AS a1) WHERE a0.\"o_orderdate\" >= 8766.0 AND a1.\"l_orderkey\"=a0.\"o_orderkey\" AND a1.\"l_quantity\" <= 40.0"
+        }
+      ]
+    },
+    {
+      "index": 50,
+      "truth": 12695.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 160000.0",
+      "estimate": 12834.71250240225,
+      "error": null,
+      "estimation_seconds": 0.0007163329999997359,
+      "estimation_timings": [
+        0.0007375829999993755,
+        0.0007122499999994147,
+        0.0007163329999997359
+      ],
+      "qerror": 1.0110053172431863,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0018609170000001285,
+          "execution_seconds": 0.0018854170000004444,
+          "total_seconds": 0.003746334000000573,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 160000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0017843750000015035,
+          "execution_seconds": 0.001881374999999963,
+          "total_seconds": 0.0036657500000014664,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 160000.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015693329999990624,
+          "execution_seconds": 0.001784959000000086,
+          "total_seconds": 0.0033542919999991483,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a1.\"o_totalprice\" > 160000.0"
+        }
+      ]
+    },
+    {
+      "index": 51,
+      "truth": 79691.0,
+      "sql": "SELECT COUNT(*) FROM \"customer\" AS a0, \"orders\" AS a1, \"lineitem\" AS a2 WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04",
+      "estimate": 80378.89321024246,
+      "error": null,
+      "estimation_seconds": 0.0009381660000009617,
+      "estimation_timings": [
+        0.0009381660000009617,
+        0.0009277920000005935,
+        0.001006916999999774
+      ],
+      "qerror": 1.0086320062521799,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0033182079999996006,
+          "execution_seconds": 0.012119082999999975,
+          "total_seconds": 0.015437290999999576,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0037043750000016473,
+          "execution_seconds": 0.011929291999999592,
+          "total_seconds": 0.01563366700000124,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0034052500000001373,
+          "execution_seconds": 0.011846915999999652,
+          "total_seconds": 0.01525216599999979,
+          "estimator_calls": 6,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "sql": "SELECT COUNT(*) FROM ((\"customer\" AS a0 CROSS JOIN \"orders\" AS a1) CROSS JOIN \"lineitem\" AS a2) WHERE a0.\"c_mktsegment\" = 1.0 AND a1.\"o_custkey\"=a0.\"c_custkey\" AND a2.\"l_orderkey\"=a1.\"o_orderkey\" AND a2.\"l_discount\" >= 0.04"
+        }
+      ]
+    },
+    {
+      "index": 52,
+      "truth": 0.0,
+      "sql": "SELECT COUNT(*) FROM \"supplier\" AS a0, \"partsupp\" AS a1 WHERE a0.\"s_acctbal\" > 11000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0",
+      "estimate": 1.0,
+      "error": null,
+      "estimation_seconds": 0.0007055830000002317,
+      "estimation_timings": [
+        0.0007055830000002317,
+        0.0006780840000004673,
+        0.000752000000000308
+      ],
+      "qerror": 1.0,
+      "end_to_end": [
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015072089999996763,
+          "execution_seconds": 0.0017151250000004836,
+          "total_seconds": 0.00322233400000016,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 11000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.0015976670000004134,
+          "execution_seconds": 0.001926832999998851,
+          "total_seconds": 0.0035244999999992643,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 11000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0"
+        },
+        {
+          "status": "ok",
+          "planning_and_estimation_seconds": 0.001478499999999272,
+          "execution_seconds": 0.0015256670000010075,
+          "total_seconds": 0.0030041670000002796,
+          "estimator_calls": 3,
+          "order": [
+            0,
+            1
+          ],
+          "sql": "SELECT COUNT(*) FROM (\"supplier\" AS a0 CROSS JOIN \"partsupp\" AS a1) WHERE a0.\"s_acctbal\" > 11000.0 AND a1.\"ps_suppkey\"=a0.\"s_suppkey\" AND a1.\"ps_availqty\" > 1500.0"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "preprocessing_seconds": 5.063739667,
+    "serialized_state_bytes": 6536421,
+    "state_size_kind": "ensemble plus planner metadata",
+    "intermediate_storage": "whole-frame pickle replaces HDF5; values unchanged",
+    "config": "Adapted pairwise ensemble; training_rows=100000; no RDC ensemble selection",
+    "adapter_build_wall_seconds": 6.047659958,
+    "post_build_rss_delta_bytes": 78888960,
+    "rss_note": "Process RSS delta is diagnostic, not isolated model memory; serialized state is separately labelled."
+  },
+  "configuration": {
+    "dataset": "tpch_0.1",
+    "method": "deepdb",
+    "output": "/artifact/full_scale_benchmark/results/main_20261103",
+    "repeats": 3,
+    "execution_repeats": 3,
+    "query_timeout": 15.0,
+    "limit": 0,
+    "skip_execution": false,
+    "walks": 1000,
+    "seed": 17,
+    "training_rows": 100000
+  },
+  "timing_scope": "SQL/IR serialization, estimator parsing, query-specific inference preparation and evaluation; no answer caching",
+  "end_to_end_scope": "common external left-deep DP optimizer, cumulative estimated cardinality cost, DuckDB with join reordering disabled",
+  "summary": {
+    "queries": 53,
+    "succeeded": 53,
+    "median_qerror": 1.0025692806589122,
+    "p95_qerror": 1.008594296442021,
+    "median_estimation_ms": 0.7527500000001908,
+    "false_zeros": 0
+  },
+  "source_rows": {
+    "orders": 150000,
+    "lineitem": 600572,
+    "customer": 15000,
+    "supplier": 1000,
+    "partsupp": 80000,
+    "nation": 25
+  },
+  "source_columns": {
+    "orders": [
+      "o_orderkey",
+      "o_custkey",
+      "o_orderdate",
+      "o_totalprice"
+    ],
+    "lineitem": [
+      "l_orderkey",
+      "l_quantity",
+      "l_discount"
+    ],
+    "customer": [
+      "c_custkey",
+      "c_nationkey",
+      "c_mktsegment"
+    ],
+    "supplier": [
+      "s_suppkey",
+      "s_acctbal"
+    ],
+    "partsupp": [
+      "ps_suppkey",
+      "ps_availqty"
+    ],
+    "nation": [
+      "n_nationkey",
+      "n_regionkey"
+    ]
+  },
+  "duckdb_version": "1.4.5"
+}

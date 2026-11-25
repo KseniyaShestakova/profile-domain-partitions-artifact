@@ -1,0 +1,4244 @@
+{
+  "status": "complete",
+  "dataset": "imdb_1pct",
+  "seed": 23,
+  "allocation": {
+    "target_bytes": 1648856,
+    "selected_rows": 9084,
+    "selected_bytes": 1648534,
+    "fill": 0.9998047130859213,
+    "trials": [
+      {
+        "rows": 8192,
+        "bytes": 1494946,
+        "build": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/calibration/8192/build.json"
+      },
+      {
+        "rows": 9084,
+        "bytes": 1648534,
+        "build": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/calibration/9084/build.json"
+      }
+    ]
+  },
+  "final_build_order": [
+    "block_matched",
+    "conditional",
+    "block"
+  ],
+  "final_builds": {
+    "block_matched": {
+      "method": "block",
+      "rows_per_table": 9084,
+      "byte_cap": 1729961,
+      "seed": 23,
+      "command": [
+        "/artifact/cpp/build-historical/cardest_preprocess_benchmark",
+        "/artifact/full_scale_benchmark/results/historical_partitions_optimized_20261124/imdb_1pct/source.bin",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block_matched/raw.bin",
+        "0",
+        "23",
+        "degree_preserved",
+        "block",
+        "9084",
+        "--packed-output"
+      ],
+      "compact_command": [
+        "/artifact/cpp/build-historical/cardest_compact",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block_matched/raw.bin.packed",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/roles.txt",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block_matched/synopsis.bin"
+      ],
+      "native_stages": {
+        "repeat": -1,
+        "bytes": 1991256,
+        "block_encoding": 0.004861748,
+        "domain_statistics": 0.004995,
+        "materialization": 0.0003855,
+        "other": 0.000158709,
+        "partition_fit": 0.084143042,
+        "profiles": 0.015252667,
+        "sampling_context": 1.1042e-05,
+        "sampling_draw": 0.002296166,
+        "sampling_plan": 0.002984209,
+        "total": 0.115478041,
+        "validation": 0.000389958
+      },
+      "compaction": {
+        "same_format_before_bytes": 1774066,
+        "after_bytes": 1648534,
+        "compaction_seconds": 0.003279708
+      },
+      "build_seconds": 0.11875774900000001,
+      "state": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block_matched/synopsis.bin",
+      "state_bytes": 1648534,
+      "state_sha256": "6800754ec75205af2ae8582ffb1134d84a458a8dead7578fea1213e330934e2f",
+      "counts_sha256": "e85b4fab2790491b88612a8ba0d8272d25db142ca8fed8e66c663e71b450c302"
+    },
+    "conditional": {
+      "method": "conditional_budget",
+      "rows_per_table": 8192,
+      "byte_cap": 1729961,
+      "seed": 23,
+      "command": [
+        "/artifact/cpp/build-historical/cardest_preprocess_benchmark",
+        "/artifact/full_scale_benchmark/results/historical_partitions_optimized_20261124/imdb_1pct/source.bin",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/conditional/raw.bin",
+        "0",
+        "23",
+        "degree_preserved",
+        "conditional_budget",
+        "8192",
+        "--byte-budget=1729961"
+      ],
+      "compact_command": [
+        "/artifact/cpp/build-historical/cardest_compact",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/conditional/raw.bin",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/roles.txt",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/conditional/synopsis.bin"
+      ],
+      "native_stages": {
+        "repeat": -1,
+        "base_synopsis_logical_bytes": 1825560,
+        "block_encoding": 0.004858916,
+        "conditional_counts": 0.015930959,
+        "domain_statistics": 0.00493225,
+        "materialization": 0.000376335,
+        "other": 0.000160831,
+        "partition_fit": 0.083855708,
+        "profiles": 0.015396584,
+        "sampling_context": 1.1708e-05,
+        "sampling_draw": 0.002084166,
+        "sampling_plan": 0.00318075,
+        "total": 0.131228583,
+        "validation": 0.000440376
+      },
+      "compaction": {
+        "same_format_before_bytes": 1648856,
+        "after_bytes": 1648856,
+        "compaction_seconds": 0.002997167
+      },
+      "build_seconds": 0.13422575,
+      "state": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/conditional/synopsis.bin",
+      "state_bytes": 1648856,
+      "state_sha256": "b2be0ef5074dfff72a24b27c4140c6082d8e5fbc1cd5454f1527d305af52cbb7",
+      "counts_sha256": "e6d2ee55e09eed632d3a4372a7c2647aba3a296ee7b3fdd5b2a56c88de54e943"
+    },
+    "block": {
+      "method": "block",
+      "rows_per_table": 8192,
+      "byte_cap": 1729961,
+      "seed": 23,
+      "command": [
+        "/artifact/cpp/build-historical/cardest_preprocess_benchmark",
+        "/artifact/full_scale_benchmark/results/historical_partitions_optimized_20261124/imdb_1pct/source.bin",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block/raw.bin",
+        "0",
+        "23",
+        "degree_preserved",
+        "block",
+        "8192",
+        "--packed-output"
+      ],
+      "compact_command": [
+        "/artifact/cpp/build-historical/cardest_compact",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block/raw.bin.packed",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/roles.txt",
+        "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block/synopsis.bin"
+      ],
+      "native_stages": {
+        "repeat": -1,
+        "bytes": 1825560,
+        "block_encoding": 0.004690834,
+        "domain_statistics": 0.004897125,
+        "materialization": 0.000342542,
+        "other": 0.000163792,
+        "partition_fit": 0.083063666,
+        "profiles": 0.015093542,
+        "sampling_context": 7.1125e-05,
+        "sampling_draw": 0.001949873,
+        "sampling_plan": 0.003267917,
+        "total": 0.113944167,
+        "validation": 0.000403751
+      },
+      "compaction": {
+        "same_format_before_bytes": 1629778,
+        "after_bytes": 1494946,
+        "compaction_seconds": 0.002802625
+      },
+      "build_seconds": 0.116746792,
+      "state": "/artifact/full_scale_benchmark/results/count_providers_ten_seeds_20261125/imdb_1pct/23/final/block/synopsis.bin",
+      "state_bytes": 1494946,
+      "state_sha256": "b2be0ef5074dfff72a24b27c4140c6082d8e5fbc1cd5454f1527d305af52cbb7",
+      "counts_sha256": "e85b4fab2790491b88612a8ba0d8272d25db142ca8fed8e66c663e71b450c302"
+    }
+  },
+  "implementation_hashes": {
+    "full_scale_benchmark/count_providers_ten_seeds.py": "3b14c0be60caa93781cc708533f0cd1d7c4c8c481b650d3c4cc518cccadeaf0f",
+    "full_scale_benchmark/common.py": "5e53807a64d424975462886939d26b91a201575ec0c8a7fcd8d2e8b154044f11",
+    "full_scale_benchmark/reproduction/compact_sampling_states.py": "763d5c4a6dde9bd89d92b7e16be2fcb53082393ba18fa3d74ec8d93e88b0919c",
+    "full_scale_benchmark/reproduction/conditional_reference.py": "5879181d1b69176e9231ec9885e6de70093c3d16341e55a8d9dc113b3bcdfe6a",
+    "full_scale_benchmark/reproduction/validate_conditional_counts.py": "bdd5eb37b361fe1df61d3b6d255b66d0f70fcfbdb5c4794f6d43d357eba41f80",
+    "cpp/build-historical/cardest_preprocess_benchmark": "98de36f4ddd47f9fbd8f18af2fc2e195d2a466d7b56b62ab7c5cee6b6a5c60e9",
+    "cpp/build-historical/cardest_compact": "4df6af554dab93cf98e106b515083152f1d69b2840d740786c0688400f2e54c1",
+    "cpp/build-historical/libcardest_native.dylib": "10ab626e361c5a745ac274cdde94f92e67d6d513af14402db25dadd76f76f45a"
+  },
+  "source_fixture": "/artifact/full_scale_benchmark/results/historical_partitions_optimized_20261124/imdb_1pct/source.bin",
+  "rows": {
+    "conditional": [
+      {
+        "index": 0,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+        "truth": 4.0,
+        "estimate": 4.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          8.25e-06,
+          9.083000000000001e-06,
+          8.917000000000001e-06,
+          8.000000000000001e-06,
+          1.9875000000000002e-05,
+          9.084e-06,
+          8.125000000000001e-06
+        ],
+        "estimation_seconds": 8.917000000000001e-06,
+        "reference_estimate": 4.0,
+        "reference_verified": true
+      },
+      {
+        "index": 1,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          1.0209e-05,
+          9.958e-06,
+          9.667e-06,
+          9.792e-06,
+          1e-05,
+          1.0041000000000001e-05,
+          1.0916e-05
+        ],
+        "estimation_seconds": 1e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 2,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          8.917000000000001e-06,
+          9.959e-06,
+          1e-05,
+          9.958e-06,
+          8.875e-06,
+          9.875000000000001e-06,
+          9.834000000000001e-06
+        ],
+        "estimation_seconds": 9.875000000000001e-06,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 3,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          1.0209e-05,
+          9e-06,
+          9.042e-06,
+          9e-06,
+          1.0541000000000001e-05,
+          9.167e-06,
+          9.667e-06
+        ],
+        "estimation_seconds": 9.167e-06,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 4,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0",
+        "truth": 1530.0,
+        "estimate": 1336.6989037587855,
+        "qerror": 1.1446107988101535,
+        "estimation_timings": [
+          1.5250000000000001e-05,
+          1.5125000000000002e-05,
+          1.6708e-05,
+          1.5166e-05,
+          1.5666000000000002e-05,
+          1.4958000000000001e-05,
+          1.8292e-05
+        ],
+        "estimation_seconds": 1.5250000000000001e-05,
+        "reference_estimate": 1336.6989037587855,
+        "reference_verified": true
+      },
+      {
+        "index": 5,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 540938.0,
+        "estimate": 560511.6706155573,
+        "qerror": 1.036184684040606,
+        "estimation_timings": [
+          7.917e-06,
+          7.625000000000001e-06,
+          7.542000000000001e-06,
+          7.583e-06,
+          7.5e-06,
+          8.125000000000001e-06,
+          7.417e-06
+        ],
+        "estimation_seconds": 7.583e-06,
+        "reference_estimate": 560511.6706155576,
+        "reference_verified": true
+      },
+      {
+        "index": 6,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 126452.0,
+        "estimate": 130928.36309301938,
+        "qerror": 1.0353997018079537,
+        "estimation_timings": [
+          7.625000000000001e-06,
+          7.292000000000001e-06,
+          7.3750000000000005e-06,
+          7.459e-06,
+          8.292000000000001e-06,
+          8.208e-06,
+          7.208e-06
+        ],
+        "estimation_seconds": 7.459e-06,
+        "reference_estimate": 130928.36309301938,
+        "reference_verified": true
+      },
+      {
+        "index": 7,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1385376.0,
+        "estimate": 1409957.8301273915,
+        "qerror": 1.0177437967218945,
+        "estimation_timings": [
+          7.917e-06,
+          8.709e-06,
+          8.667e-06,
+          7.875e-06,
+          7.625000000000001e-06,
+          7.833000000000001e-06,
+          8.792e-06
+        ],
+        "estimation_seconds": 7.917e-06,
+        "reference_estimate": 1409957.830127392,
+        "reference_verified": true
+      },
+      {
+        "index": 8,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 8190.0,
+        "estimate": 8321.063295520882,
+        "qerror": 1.0160028443859441,
+        "estimation_timings": [
+          8.417000000000001e-06,
+          9.292e-06,
+          9.125e-06,
+          9.416000000000001e-06,
+          1.6250000000000002e-05,
+          9.708000000000001e-06,
+          9.292e-06
+        ],
+        "estimation_seconds": 9.292e-06,
+        "reference_estimate": 8321.063295520882,
+        "reference_verified": true
+      },
+      {
+        "index": 9,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1669.0,
+        "estimate": 1780.4999951285563,
+        "qerror": 1.0668064680219032,
+        "estimation_timings": [
+          8.958000000000001e-06,
+          8.167e-06,
+          8.042e-06,
+          8.083e-06,
+          8.666e-06,
+          8.125000000000001e-06,
+          8.167e-06
+        ],
+        "estimation_seconds": 8.167e-06,
+        "reference_estimate": 1780.499995128556,
+        "reference_verified": true
+      },
+      {
+        "index": 10,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 19733.0,
+        "estimate": 19833.972128912814,
+        "qerror": 1.005116917291482,
+        "estimation_timings": [
+          1.5541000000000002e-05,
+          1.3875e-05,
+          8.5e-06,
+          8.625000000000001e-06,
+          8.833e-06,
+          8.708e-06,
+          8.417000000000001e-06
+        ],
+        "estimation_seconds": 8.708e-06,
+        "reference_estimate": 19833.97212891281,
+        "reference_verified": true
+      },
+      {
+        "index": 11,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 58157.0,
+        "estimate": 58209.4892552837,
+        "qerror": 1.000902544066642,
+        "estimation_timings": [
+          8.459e-06,
+          8.25e-06,
+          9.166e-06,
+          8.208e-06,
+          8.25e-06,
+          9.292e-06,
+          8.375e-06
+        ],
+        "estimation_seconds": 8.375e-06,
+        "reference_estimate": 58209.48925528369,
+        "reference_verified": true
+      },
+      {
+        "index": 12,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 20245.0,
+        "estimate": 19924.065028134522,
+        "qerror": 1.0161079062637213,
+        "estimation_timings": [
+          8.125000000000001e-06,
+          9.292e-06,
+          9.083000000000001e-06,
+          1.1541e-05,
+          1.3000000000000001e-05,
+          1.2959e-05,
+          9.917e-06
+        ],
+        "estimation_seconds": 9.917e-06,
+        "reference_estimate": 19924.065028134522,
+        "reference_verified": true
+      },
+      {
+        "index": 13,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 126333.0,
+        "estimate": 125144.92766354875,
+        "qerror": 1.0094935716423552,
+        "estimation_timings": [
+          8.916e-06,
+          8.667e-06,
+          8.666e-06,
+          8.542e-06,
+          8.875e-06,
+          1.0417e-05,
+          8.541e-06
+        ],
+        "estimation_seconds": 8.667e-06,
+        "reference_estimate": 125144.92766354879,
+        "reference_verified": true
+      },
+      {
+        "index": 14,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          1.5291e-05,
+          1.5167e-05,
+          1.5167e-05,
+          1.5208e-05,
+          1.5042000000000001e-05,
+          1.5125000000000002e-05,
+          1.6875e-05
+        ],
+        "estimation_seconds": 1.5167e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 15,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 90.0,
+        "estimate": 44.74874263183909,
+        "qerror": 2.0112296951102326,
+        "estimation_timings": [
+          7.208e-06,
+          7.125e-06,
+          7.1660000000000005e-06,
+          7.167e-06,
+          7.208e-06,
+          7.083000000000001e-06,
+          7.083000000000001e-06
+        ],
+        "estimation_seconds": 7.1660000000000005e-06,
+        "reference_estimate": 44.74874263183909,
+        "reference_verified": true
+      },
+      {
+        "index": 16,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          1.4916e-05,
+          1.5e-05,
+          1.4958000000000001e-05,
+          2.0041e-05,
+          1.7458e-05,
+          1.6917e-05,
+          1.4833e-05
+        ],
+        "estimation_seconds": 1.5e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 17,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          1.8291e-05,
+          1.5917e-05,
+          1.5917e-05,
+          1.5833000000000002e-05,
+          1.55e-05,
+          1.775e-05,
+          1.5875e-05
+        ],
+        "estimation_seconds": 1.5917e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 18,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 1050004.0,
+        "estimate": 1012756.4265516981,
+        "qerror": 1.0367784123326917,
+        "estimation_timings": [
+          7.667000000000001e-06,
+          7.666e-06,
+          7.5e-06,
+          7.625000000000001e-06,
+          7.917e-06,
+          7.791e-06,
+          7.667000000000001e-06
+        ],
+        "estimation_seconds": 7.667000000000001e-06,
+        "reference_estimate": 1012756.426551698,
+        "reference_verified": true
+      },
+      {
+        "index": 19,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0",
+        "truth": 46893.0,
+        "estimate": 46065.23042896733,
+        "qerror": 1.0179695089620597,
+        "estimation_timings": [
+          7.000000000000001e-06,
+          7.041000000000001e-06,
+          6.916e-06,
+          7.0420000000000005e-06,
+          7.083000000000001e-06,
+          7.041000000000001e-06,
+          6.917e-06
+        ],
+        "estimation_seconds": 7.041000000000001e-06,
+        "reference_estimate": 46065.23042896733,
+        "reference_verified": true
+      },
+      {
+        "index": 20,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0",
+        "truth": 6474.0,
+        "estimate": 6606.825911597161,
+        "qerror": 1.0205168229220205,
+        "estimation_timings": [
+          7.5e-06,
+          7.625000000000001e-06,
+          6.708000000000001e-06,
+          6.792e-06,
+          6.750000000000001e-06,
+          6.791000000000001e-06,
+          6.583e-06
+        ],
+        "estimation_seconds": 6.791000000000001e-06,
+        "reference_estimate": 6606.825911597161,
+        "reference_verified": true
+      },
+      {
+        "index": 21,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0",
+        "truth": 212305.0,
+        "estimate": 208099.6155444038,
+        "qerror": 1.0202085162175558,
+        "estimation_timings": [
+          7.333000000000001e-06,
+          7.167e-06,
+          7.167e-06,
+          7.084e-06,
+          7.875e-06,
+          8.000000000000001e-06,
+          8.084000000000001e-06
+        ],
+        "estimation_seconds": 7.333000000000001e-06,
+        "reference_estimate": 208099.6155444038,
+        "reference_verified": true
+      },
+      {
+        "index": 22,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 126630.0,
+        "estimate": 127777.70774243023,
+        "qerror": 1.009063474235412,
+        "estimation_timings": [
+          1.1375e-05,
+          7.417e-06,
+          7.041000000000001e-06,
+          7.3750000000000005e-06,
+          7.000000000000001e-06,
+          7.167e-06,
+          7.000000000000001e-06
+        ],
+        "estimation_seconds": 7.167e-06,
+        "reference_estimate": 127777.70774243024,
+        "reference_verified": true
+      },
+      {
+        "index": 23,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 4.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 43185.0,
+        "estimate": 43110.13493611384,
+        "qerror": 1.0017366000824888,
+        "estimation_timings": [
+          7.167e-06,
+          6.916e-06,
+          7.0420000000000005e-06,
+          6.875e-06,
+          7.000000000000001e-06,
+          6.875e-06,
+          6.959000000000001e-06
+        ],
+        "estimation_seconds": 6.959000000000001e-06,
+        "reference_estimate": 43110.13493611384,
+        "reference_verified": true
+      },
+      {
+        "index": 24,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 7611.0,
+        "estimate": 7488.442634345997,
+        "qerror": 1.0163662021114896,
+        "estimation_timings": [
+          6.917e-06,
+          6.875e-06,
+          6.792e-06,
+          6.834e-06,
+          6.834e-06,
+          6.834e-06,
+          6.8330000000000005e-06
+        ],
+        "estimation_seconds": 6.834e-06,
+        "reference_estimate": 7488.442634345997,
+        "reference_verified": true
+      },
+      {
+        "index": 25,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 44398.0,
+        "estimate": 43528.839663848,
+        "qerror": 1.0199674593410737,
+        "estimation_timings": [
+          9.250000000000001e-06,
+          1.0083e-05,
+          1.2750000000000002e-05,
+          8.916e-06,
+          9.958e-06,
+          1.0041000000000001e-05,
+          1.3875e-05
+        ],
+        "estimation_seconds": 1.0041000000000001e-05,
+        "reference_estimate": 43528.83966384799,
+        "reference_verified": true
+      },
+      {
+        "index": 26,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 10797.0,
+        "estimate": 10421.24502853463,
+        "qerror": 1.036056629552084,
+        "estimation_timings": [
+          9.250000000000001e-06,
+          8.916e-06,
+          8.917000000000001e-06,
+          8.917000000000001e-06,
+          8.791000000000001e-06,
+          9e-06,
+          9.333e-06
+        ],
+        "estimation_seconds": 8.917000000000001e-06,
+        "reference_estimate": 10421.245028534631,
+        "reference_verified": true
+      },
+      {
+        "index": 27,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 82297.0,
+        "estimate": 87726.44343480708,
+        "qerror": 1.0659737710342672,
+        "estimation_timings": [
+          8.833e-06,
+          1.5916e-05,
+          8.542e-06,
+          8.334e-06,
+          8.25e-06,
+          8.542e-06,
+          8.333000000000001e-06
+        ],
+        "estimation_seconds": 8.542e-06,
+        "reference_estimate": 87726.44343480711,
+        "reference_verified": true
+      },
+      {
+        "index": 28,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 30727.0,
+        "estimate": 31723.884829101713,
+        "qerror": 1.0324432853549554,
+        "estimation_timings": [
+          8.084000000000001e-06,
+          8.083e-06,
+          8.084000000000001e-06,
+          8.375e-06,
+          9.125e-06,
+          9.209000000000001e-06,
+          8.125000000000001e-06
+        ],
+        "estimation_seconds": 8.125000000000001e-06,
+        "reference_estimate": 31723.88482910171,
+        "reference_verified": true
+      },
+      {
+        "index": 29,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 553690.0,
+        "estimate": 534169.3902774685,
+        "qerror": 1.036543856832365,
+        "estimation_timings": [
+          7.709e-06,
+          7.875e-06,
+          7.791e-06,
+          7.791e-06,
+          7.834e-06,
+          7.583e-06,
+          7.667000000000001e-06
+        ],
+        "estimation_seconds": 7.791e-06,
+        "reference_estimate": 534169.3902774685,
+        "reference_verified": true
+      },
+      {
+        "index": 30,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 89.0,
+        "estimate": 80.28276776008954,
+        "qerror": 1.1085816107631008,
+        "estimation_timings": [
+          2.5750000000000002e-05,
+          2.0375e-05,
+          2.0125e-05,
+          2e-05,
+          2.0959e-05,
+          2.0208e-05,
+          2.0083e-05
+        ],
+        "estimation_seconds": 2.0208e-05,
+        "reference_estimate": 80.28276776008953,
+        "reference_verified": true
+      },
+      {
+        "index": 31,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 147.0,
+        "estimate": 188.7222887155537,
+        "qerror": 1.2838250933030864,
+        "estimation_timings": [
+          1.6292000000000003e-05,
+          1.7208000000000002e-05,
+          1.6875e-05,
+          1.5458e-05,
+          1.5375e-05,
+          1.7375000000000002e-05,
+          1.5209000000000001e-05
+        ],
+        "estimation_seconds": 1.6292000000000003e-05,
+        "reference_estimate": 188.7222887155537,
+        "reference_verified": true
+      },
+      {
+        "index": 32,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 295315.0,
+        "estimate": 296766.30708514084,
+        "qerror": 1.0049144374147634,
+        "estimation_timings": [
+          9e-06,
+          8.542e-06,
+          8.667e-06,
+          8.25e-06,
+          8.5e-06,
+          8.458000000000001e-06,
+          8.667e-06
+        ],
+        "estimation_seconds": 8.542e-06,
+        "reference_estimate": 296766.30708514084,
+        "reference_verified": true
+      },
+      {
+        "index": 33,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+        "truth": 726.0,
+        "estimate": 712.5876702501755,
+        "qerror": 1.01882200648394,
+        "estimation_timings": [
+          1.3625e-05,
+          1.3416000000000002e-05,
+          1.3209e-05,
+          1.3209e-05,
+          2.9083000000000003e-05,
+          1.7416e-05,
+          1.4208e-05
+        ],
+        "estimation_seconds": 1.3625e-05,
+        "reference_estimate": 712.5876702501755,
+        "reference_verified": true
+      },
+      {
+        "index": 34,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 113.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          9.167e-06,
+          9.375000000000001e-06,
+          9.166e-06,
+          9.125e-06,
+          9.250000000000001e-06,
+          9.167e-06,
+          9.167e-06
+        ],
+        "estimation_seconds": 9.167e-06,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 35,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+        "truth": 3106.0,
+        "estimate": 2754.4996154604073,
+        "qerror": 1.1276095239101496,
+        "estimation_timings": [
+          1.2167e-05,
+          1.3000000000000001e-05,
+          1.3541000000000001e-05,
+          1.1916e-05,
+          1.1875e-05,
+          1.2333e-05,
+          1.3584e-05
+        ],
+        "estimation_seconds": 1.2333e-05,
+        "reference_estimate": 2754.499615460407,
+        "reference_verified": true
+      },
+      {
+        "index": 36,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 19218.0,
+        "estimate": 17580.53170198434,
+        "qerror": 1.0931409997020078,
+        "estimation_timings": [
+          1.1958000000000001e-05,
+          1.2292e-05,
+          1.3042000000000002e-05,
+          1.3125e-05,
+          1.3292e-05,
+          1.3083000000000002e-05,
+          1.2917e-05
+        ],
+        "estimation_seconds": 1.3042000000000002e-05,
+        "reference_estimate": 17580.53170198434,
+        "reference_verified": true
+      },
+      {
+        "index": 37,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1329.0,
+        "estimate": 1304.8719808204362,
+        "qerror": 1.0184907175065505,
+        "estimation_timings": [
+          1.1292000000000001e-05,
+          1.1417000000000001e-05,
+          1.2334e-05,
+          1.1041000000000002e-05,
+          1.2625e-05,
+          1.2625e-05,
+          1.2333e-05
+        ],
+        "estimation_seconds": 1.2333e-05,
+        "reference_estimate": 1304.8719808204362,
+        "reference_verified": true
+      },
+      {
+        "index": 38,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 28823.0,
+        "estimate": 27987.605853777317,
+        "qerror": 1.0298487176998006,
+        "estimation_timings": [
+          1.2292e-05,
+          1.2208e-05,
+          1.2084000000000002e-05,
+          1.2e-05,
+          1.2125e-05,
+          1.1958000000000001e-05,
+          1.2167e-05
+        ],
+        "estimation_seconds": 1.2125e-05,
+        "reference_estimate": 27987.605853777313,
+        "reference_verified": true
+      },
+      {
+        "index": 39,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 8739.0,
+        "estimate": 9528.822063216521,
+        "qerror": 1.0903789979650442,
+        "estimation_timings": [
+          1.0500000000000001e-05,
+          1.1792e-05,
+          1.0458e-05,
+          1.0542e-05,
+          1.0667000000000001e-05,
+          1.0542e-05,
+          1.2416000000000001e-05
+        ],
+        "estimation_seconds": 1.0542e-05,
+        "reference_estimate": 9528.822063216523,
+        "reference_verified": true
+      },
+      {
+        "index": 40,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 4674393.0,
+        "estimate": 4475979.528875224,
+        "qerror": 1.0443285028103413,
+        "estimation_timings": [
+          1.15e-05,
+          1.075e-05,
+          1.0334000000000001e-05,
+          9.667e-06,
+          1.0167000000000001e-05,
+          9.75e-06,
+          9.542000000000001e-06
+        ],
+        "estimation_seconds": 1.0167000000000001e-05,
+        "reference_estimate": 4475979.528875222,
+        "reference_verified": true
+      },
+      {
+        "index": 41,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1831451.0,
+        "estimate": 1758764.9163644295,
+        "qerror": 1.041327913104965,
+        "estimation_timings": [
+          1.0458e-05,
+          1.0291e-05,
+          1.0292e-05,
+          1.0125e-05,
+          1.0291e-05,
+          1.0125e-05,
+          1.0042000000000001e-05
+        ],
+        "estimation_seconds": 1.0291e-05,
+        "reference_estimate": 1758764.9163644286,
+        "reference_verified": true
+      },
+      {
+        "index": 42,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 5527551.0,
+        "estimate": 5385354.927515158,
+        "qerror": 1.0264042155807271,
+        "estimation_timings": [
+          1.0041000000000001e-05,
+          9.791e-06,
+          9.708000000000001e-06,
+          9.791e-06,
+          1e-05,
+          9.75e-06,
+          1.025e-05
+        ],
+        "estimation_seconds": 9.791e-06,
+        "reference_estimate": 5385354.927515158,
+        "reference_verified": true
+      },
+      {
+        "index": 43,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0 AND a3.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 89480.0,
+        "estimate": 102629.50931973707,
+        "qerror": 1.146954730886646,
+        "estimation_timings": [
+          1.6125000000000002e-05,
+          1.6166e-05,
+          1.6250000000000002e-05,
+          2.3125000000000003e-05,
+          1.8666e-05,
+          1.95e-05,
+          1.65e-05
+        ],
+        "estimation_seconds": 1.65e-05,
+        "reference_estimate": 102629.50931973707,
+        "reference_verified": true
+      },
+      {
+        "index": 44,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 18299.0,
+        "estimate": 18401.26545952517,
+        "qerror": 1.0055885818637724,
+        "estimation_timings": [
+          9.125e-06,
+          9.167e-06,
+          9.084e-06,
+          9.084e-06,
+          9.083000000000001e-06,
+          9e-06,
+          9.042e-06
+        ],
+        "estimation_seconds": 9.084e-06,
+        "reference_estimate": 18401.265459525166,
+        "reference_verified": true
+      },
+      {
+        "index": 45,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 29171.0,
+        "estimate": 32086.46198256075,
+        "qerror": 1.0999438477447037,
+        "estimation_timings": [
+          1.2208e-05,
+          1.0958e-05,
+          1.2125e-05,
+          1.2083000000000001e-05,
+          1.2375000000000001e-05,
+          1.2375000000000001e-05,
+          1.1000000000000001e-05
+        ],
+        "estimation_seconds": 1.2125e-05,
+        "reference_estimate": 32086.461982560748,
+        "reference_verified": true
+      },
+      {
+        "index": 46,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 161262.0,
+        "estimate": 174875.29134773734,
+        "qerror": 1.0844172300215633,
+        "estimation_timings": [
+          9.166e-06,
+          9.208e-06,
+          9.209000000000001e-06,
+          9.458e-06,
+          9.791e-06,
+          9.250000000000001e-06,
+          9.125e-06
+        ],
+        "estimation_seconds": 9.209000000000001e-06,
+        "reference_estimate": 174875.2913477373,
+        "reference_verified": true
+      },
+      {
+        "index": 47,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 196015.0,
+        "estimate": 155116.88927751497,
+        "qerror": 1.2636599464634406,
+        "estimation_timings": [
+          1.125e-05,
+          1.1083e-05,
+          1.0958e-05,
+          1.0917e-05,
+          1.0916e-05,
+          1.075e-05,
+          1.075e-05
+        ],
+        "estimation_seconds": 1.0917e-05,
+        "reference_estimate": 155116.88927751494,
+        "reference_verified": true
+      },
+      {
+        "index": 48,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 1104794.0,
+        "estimate": 1081578.0380226022,
+        "qerror": 1.0214648977339096,
+        "estimation_timings": [
+          9.209000000000001e-06,
+          9e-06,
+          8.958000000000001e-06,
+          9.125e-06,
+          9.333e-06,
+          9.125e-06,
+          9.083000000000001e-06
+        ],
+        "estimation_seconds": 9.125e-06,
+        "reference_estimate": 1081578.0380226024,
+        "reference_verified": true
+      },
+      {
+        "index": 49,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 766612.0,
+        "estimate": 696819.3711144673,
+        "qerror": 1.1001588528945585,
+        "estimation_timings": [
+          1.125e-05,
+          1.0625e-05,
+          1.0625e-05,
+          1.1750000000000001e-05,
+          1.2125e-05,
+          1.0792000000000001e-05,
+          1.0416e-05
+        ],
+        "estimation_seconds": 1.0792000000000001e-05,
+        "reference_estimate": 696819.3711144675,
+        "reference_verified": true
+      },
+      {
+        "index": 50,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1323485.0,
+        "estimate": 1316784.8663996356,
+        "qerror": 1.0050882522812432,
+        "estimation_timings": [
+          1.0458e-05,
+          1.025e-05,
+          8.750000000000001e-06,
+          1.2250000000000001e-05,
+          8.958000000000001e-06,
+          8.292000000000001e-06,
+          8.542e-06
+        ],
+        "estimation_seconds": 8.958000000000001e-06,
+        "reference_estimate": 1316784.866399636,
+        "reference_verified": true
+      },
+      {
+        "index": 51,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 751725.0,
+        "estimate": 742815.9439610353,
+        "qerror": 1.0119936252195363,
+        "estimation_timings": [
+          8.958000000000001e-06,
+          8.25e-06,
+          8.208e-06,
+          8.000000000000001e-06,
+          8.458000000000001e-06,
+          8.375e-06,
+          8.25e-06
+        ],
+        "estimation_seconds": 8.25e-06,
+        "reference_estimate": 742815.9439610352,
+        "reference_verified": true
+      },
+      {
+        "index": 52,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 2996.0,
+        "estimate": 3535.4785380610765,
+        "qerror": 1.1800662677106397,
+        "estimation_timings": [
+          2.175e-05,
+          2.1292000000000002e-05,
+          1.9042e-05,
+          1.925e-05,
+          1.9458000000000002e-05,
+          2.15e-05,
+          2.175e-05
+        ],
+        "estimation_seconds": 2.1292000000000002e-05,
+        "reference_estimate": 3535.4785380610765,
+        "reference_verified": true
+      },
+      {
+        "index": 53,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1741.0,
+        "estimate": 2876.5554981129526,
+        "qerror": 1.6522432499212825,
+        "estimation_timings": [
+          1.8542e-05,
+          2.0792e-05,
+          1.8667000000000003e-05,
+          1.8375000000000003e-05,
+          2.2708e-05,
+          2.1708000000000003e-05,
+          1.9166000000000003e-05
+        ],
+        "estimation_seconds": 1.9166000000000003e-05,
+        "reference_estimate": 2876.555498112953,
+        "reference_verified": true
+      },
+      {
+        "index": 54,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 4789.0,
+        "estimate": 6451.17294821086,
+        "qerror": 1.3470814258114137,
+        "estimation_timings": [
+          1.9333000000000003e-05,
+          1.9458000000000002e-05,
+          1.9417e-05,
+          1.9417e-05,
+          1.9375e-05,
+          1.9417e-05,
+          1.9542e-05
+        ],
+        "estimation_seconds": 1.9417e-05,
+        "reference_estimate": 6451.17294821086,
+        "reference_verified": true
+      },
+      {
+        "index": 55,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 59353.0,
+        "estimate": 62798.022834681986,
+        "qerror": 1.0580429436537662,
+        "estimation_timings": [
+          1.2083000000000001e-05,
+          1.1958000000000001e-05,
+          1.1750000000000001e-05,
+          1.1792e-05,
+          1.1917000000000001e-05,
+          1.1917000000000001e-05,
+          1.2e-05
+        ],
+        "estimation_seconds": 1.1917000000000001e-05,
+        "reference_estimate": 62798.022834682,
+        "reference_verified": true
+      },
+      {
+        "index": 56,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 36967.0,
+        "estimate": 39894.55566614349,
+        "qerror": 1.0791937583829765,
+        "estimation_timings": [
+          1.2083000000000001e-05,
+          1.3416000000000002e-05,
+          1.3875e-05,
+          1.2208e-05,
+          1.4708e-05,
+          1.425e-05,
+          1.1916e-05
+        ],
+        "estimation_seconds": 1.3416000000000002e-05,
+        "reference_estimate": 39894.5556661435,
+        "reference_verified": true
+      },
+      {
+        "index": 57,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 12827780.0,
+        "estimate": 11425671.682342134,
+        "qerror": 1.1227156141572632,
+        "estimation_timings": [
+          1.2208e-05,
+          1.1750000000000001e-05,
+          1.1750000000000001e-05,
+          1.3167000000000001e-05,
+          1.2e-05,
+          1.1792e-05,
+          1.1875e-05
+        ],
+        "estimation_seconds": 1.1875e-05,
+        "reference_estimate": 11425671.682342133,
+        "reference_verified": true
+      },
+      {
+        "index": 58,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_id\" = 22956.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          2.1834e-05,
+          2.1667e-05,
+          1.9333000000000003e-05,
+          2.0625e-05,
+          1.9542e-05,
+          2.2250000000000002e-05,
+          1.95e-05
+        ],
+        "estimation_seconds": 2.0625e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 59,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 67370574.0,
+        "estimate": 64785633.58170238,
+        "qerror": 1.0398999018052004,
+        "estimation_timings": [
+          2.5958e-05,
+          1.2042000000000001e-05,
+          1.8167e-05,
+          1.3333000000000001e-05,
+          1.1875e-05,
+          1.1958000000000001e-05,
+          1.3709e-05
+        ],
+        "estimation_seconds": 1.3333000000000001e-05,
+        "reference_estimate": 64785633.581702396,
+        "reference_verified": true
+      },
+      {
+        "index": 60,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 4401435.0,
+        "estimate": 4569867.030567935,
+        "qerror": 1.0382675265153147,
+        "estimation_timings": [
+          1.0833000000000001e-05,
+          1.0584e-05,
+          1.1792e-05,
+          1.0625e-05,
+          1.0500000000000001e-05,
+          1.0708000000000001e-05,
+          1.1209e-05
+        ],
+        "estimation_seconds": 1.0708000000000001e-05,
+        "reference_estimate": 4569867.030567934,
+        "reference_verified": true
+      },
+      {
+        "index": 61,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 264392.0,
+        "estimate": 303508.70191879204,
+        "qerror": 1.1479496426472513,
+        "estimation_timings": [
+          1.1833e-05,
+          1.1792e-05,
+          1.3125e-05,
+          1.1708e-05,
+          1.1875e-05,
+          1.1875e-05,
+          1.2958e-05
+        ],
+        "estimation_seconds": 1.1875e-05,
+        "reference_estimate": 303508.70191879204,
+        "reference_verified": true
+      },
+      {
+        "index": 62,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 724212.0,
+        "estimate": 718275.0076553709,
+        "qerror": 1.0082656256745017,
+        "estimation_timings": [
+          1.0542e-05,
+          1.0333000000000001e-05,
+          1.0458e-05,
+          1.0375000000000001e-05,
+          1.0459000000000001e-05,
+          1.0375000000000001e-05,
+          1.0209e-05
+        ],
+        "estimation_seconds": 1.0375000000000001e-05,
+        "reference_estimate": 718275.0076553707,
+        "reference_verified": true
+      },
+      {
+        "index": 63,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 442049.0,
+        "estimate": 428704.918350619,
+        "qerror": 1.0311264953542416,
+        "estimation_timings": [
+          1.0958e-05,
+          1.0417e-05,
+          1.0291e-05,
+          1.0375000000000001e-05,
+          1.0500000000000001e-05,
+          1.0375000000000001e-05,
+          1.0375000000000001e-05
+        ],
+        "estimation_seconds": 1.0375000000000001e-05,
+        "reference_estimate": 428704.91835061903,
+        "reference_verified": true
+      },
+      {
+        "index": 64,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" = 1998.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 43.0,
+        "estimate": 538.3003555974557,
+        "qerror": 12.518612920871062,
+        "estimation_timings": [
+          1.7500000000000002e-05,
+          1.9666e-05,
+          1.9541e-05,
+          1.7375000000000002e-05,
+          1.775e-05,
+          1.7542000000000002e-05,
+          1.7417e-05
+        ],
+        "estimation_seconds": 1.7542000000000002e-05,
+        "reference_estimate": 538.3003555974558,
+        "reference_verified": true
+      },
+      {
+        "index": 65,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 224470.0,
+        "estimate": 230392.88430844757,
+        "qerror": 1.0263860841468684,
+        "estimation_timings": [
+          1.375e-05,
+          1.2e-05,
+          1.2250000000000001e-05,
+          1.1875e-05,
+          1.2041e-05,
+          1.3500000000000001e-05,
+          1.2791e-05
+        ],
+        "estimation_seconds": 1.2250000000000001e-05,
+        "reference_estimate": 230392.88430844754,
+        "reference_verified": true
+      },
+      {
+        "index": 66,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 106992.0,
+        "estimate": 115264.8844332179,
+        "qerror": 1.0773224580643217,
+        "estimation_timings": [
+          1.1917000000000001e-05,
+          1.3208000000000001e-05,
+          1.1833e-05,
+          1.1917000000000001e-05,
+          1.2041e-05,
+          1.3375000000000002e-05,
+          1.3208000000000001e-05
+        ],
+        "estimation_seconds": 1.2041e-05,
+        "reference_estimate": 115264.88443321791,
+        "reference_verified": true
+      },
+      {
+        "index": 67,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+        "truth": 12.0,
+        "estimate": 0.0,
+        "qerror": 12.0,
+        "estimation_timings": [
+          2.0834e-05,
+          2.2833e-05,
+          2.275e-05,
+          2.3e-05,
+          2.0541000000000002e-05,
+          2.0541000000000002e-05,
+          2.05e-05
+        ],
+        "estimation_seconds": 2.0834e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 68,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+        "truth": 12.0,
+        "estimate": 0.0,
+        "qerror": 12.0,
+        "estimation_timings": [
+          2.975e-05,
+          2.0709e-05,
+          2.05e-05,
+          2.0333e-05,
+          2.0209000000000003e-05,
+          2.0416000000000002e-05,
+          2.1083e-05
+        ],
+        "estimation_seconds": 2.05e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 69,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 2262348.0,
+        "estimate": 2421177.8630573954,
+        "qerror": 1.0702057610311921,
+        "estimation_timings": [
+          1.2167e-05,
+          1.2125e-05,
+          1.2e-05,
+          1.2e-05,
+          1.2042000000000001e-05,
+          1.3541000000000001e-05,
+          1.1833e-05
+        ],
+        "estimation_seconds": 1.2042000000000001e-05,
+        "reference_estimate": 2421177.8630573964,
+        "reference_verified": true
+      }
+    ],
+    "block": [
+      {
+        "index": 0,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+        "truth": 4.0,
+        "estimate": 4.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          6.1042e-05,
+          6.8167e-05,
+          6.2292e-05,
+          5.8458e-05,
+          7.2416e-05,
+          7.320900000000001e-05,
+          6.35e-05
+        ],
+        "estimation_seconds": 6.35e-05,
+        "reference_estimate": 4.0,
+        "reference_verified": true
+      },
+      {
+        "index": 1,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          6.612500000000001e-05,
+          6.179200000000001e-05,
+          6.0750000000000006e-05,
+          5.8875e-05,
+          6.1083e-05,
+          5.8167e-05,
+          5.8334e-05
+        ],
+        "estimation_seconds": 6.0750000000000006e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 2,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          5.5834e-05,
+          5.4916e-05,
+          5.8208e-05,
+          5.0125000000000005e-05,
+          4.85e-05,
+          5.6500000000000005e-05,
+          5.4459e-05
+        ],
+        "estimation_seconds": 5.4916e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 3,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          7.55e-05,
+          7.0333e-05,
+          6.125e-05,
+          6.741700000000001e-05,
+          6.787500000000001e-05,
+          6.0958e-05,
+          6.7292e-05
+        ],
+        "estimation_seconds": 6.741700000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 4,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0",
+        "truth": 1530.0,
+        "estimate": 1336.6989037587862,
+        "qerror": 1.144610798810153,
+        "estimation_timings": [
+          6.15e-05,
+          6.825e-05,
+          6.8417e-05,
+          6.15e-05,
+          6.141600000000001e-05,
+          6.141600000000001e-05,
+          6.8e-05
+        ],
+        "estimation_seconds": 6.15e-05,
+        "reference_estimate": 1336.6989037587862,
+        "reference_verified": true
+      },
+      {
+        "index": 5,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 540938.0,
+        "estimate": 560128.3287844796,
+        "qerror": 1.0354760227317727,
+        "estimation_timings": [
+          9.041600000000001e-05,
+          8.3916e-05,
+          9.375e-05,
+          8.2958e-05,
+          8.720800000000001e-05,
+          9.175000000000001e-05,
+          7.4416e-05
+        ],
+        "estimation_seconds": 8.720800000000001e-05,
+        "reference_estimate": 560128.3287844796,
+        "reference_verified": true
+      },
+      {
+        "index": 6,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 126452.0,
+        "estimate": 131151.38214535004,
+        "qerror": 1.037163367486082,
+        "estimation_timings": [
+          6.8583e-05,
+          6.820800000000001e-05,
+          6.7333e-05,
+          6.725000000000001e-05,
+          6.7167e-05,
+          7.2917e-05,
+          7.045900000000001e-05
+        ],
+        "estimation_seconds": 6.820800000000001e-05,
+        "reference_estimate": 131151.38214535004,
+        "reference_verified": true
+      },
+      {
+        "index": 7,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1385376.0,
+        "estimate": 1408998.3868895634,
+        "qerror": 1.017051245935806,
+        "estimation_timings": [
+          8.0042e-05,
+          8.7167e-05,
+          8.6125e-05,
+          7.7333e-05,
+          7.7416e-05,
+          7.6833e-05,
+          7.5875e-05
+        ],
+        "estimation_seconds": 7.7416e-05,
+        "reference_estimate": 1408998.386889564,
+        "reference_verified": true
+      },
+      {
+        "index": 8,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 8190.0,
+        "estimate": 8289.728879036938,
+        "qerror": 1.0121769083073184,
+        "estimation_timings": [
+          7.7834e-05,
+          7.975e-05,
+          7.0917e-05,
+          9.362500000000001e-05,
+          0.00013820800000000002,
+          9.429100000000001e-05,
+          7.9916e-05
+        ],
+        "estimation_seconds": 7.9916e-05,
+        "reference_estimate": 8289.728879036938,
+        "reference_verified": true
+      },
+      {
+        "index": 9,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1669.0,
+        "estimate": 1786.530915363199,
+        "qerror": 1.0704199612721383,
+        "estimation_timings": [
+          6.208300000000001e-05,
+          6.1334e-05,
+          6.0125000000000005e-05,
+          8e-05,
+          6.175000000000001e-05,
+          5.9917e-05,
+          5.9625000000000006e-05
+        ],
+        "estimation_seconds": 6.1334e-05,
+        "reference_estimate": 1786.5309153631983,
+        "reference_verified": true
+      },
+      {
+        "index": 10,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 19733.0,
+        "estimate": 19726.244228871776,
+        "qerror": 1.0003424762995856,
+        "estimation_timings": [
+          9.1833e-05,
+          7.675000000000001e-05,
+          7.1375e-05,
+          7.15e-05,
+          7.1625e-05,
+          7.112500000000001e-05,
+          7.125000000000001e-05
+        ],
+        "estimation_seconds": 7.15e-05,
+        "reference_estimate": 19726.24422887178,
+        "reference_verified": true
+      },
+      {
+        "index": 11,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 58157.0,
+        "estimate": 59022.41513632254,
+        "qerror": 1.0148806701914221,
+        "estimation_timings": [
+          8.412500000000001e-05,
+          8.0542e-05,
+          7.741700000000001e-05,
+          7.6041e-05,
+          7.5166e-05,
+          8.095900000000001e-05,
+          7.4875e-05
+        ],
+        "estimation_seconds": 7.741700000000001e-05,
+        "reference_estimate": 59022.41513632254,
+        "reference_verified": true
+      },
+      {
+        "index": 12,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 20245.0,
+        "estimate": 20522.258753587295,
+        "qerror": 1.0136951718245144,
+        "estimation_timings": [
+          6.629200000000001e-05,
+          8.012500000000001e-05,
+          7.7459e-05,
+          8.5042e-05,
+          7.837500000000001e-05,
+          9.6333e-05,
+          7.1042e-05
+        ],
+        "estimation_seconds": 7.837500000000001e-05,
+        "reference_estimate": 20522.258753587295,
+        "reference_verified": true
+      },
+      {
+        "index": 13,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 126333.0,
+        "estimate": 125872.48804253658,
+        "qerror": 1.0036585592660072,
+        "estimation_timings": [
+          7.8792e-05,
+          9.1e-05,
+          7.916700000000001e-05,
+          7.6625e-05,
+          7.8334e-05,
+          7.6959e-05,
+          7.641600000000001e-05
+        ],
+        "estimation_seconds": 7.8334e-05,
+        "reference_estimate": 125872.48804253658,
+        "reference_verified": true
+      },
+      {
+        "index": 14,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          5.212500000000001e-05,
+          5.1291e-05,
+          5.1458e-05,
+          5.0416e-05,
+          5.0875e-05,
+          5.0667e-05,
+          5.6625e-05
+        ],
+        "estimation_seconds": 5.1291e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 15,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 90.0,
+        "estimate": 3.9076772259208354,
+        "qerror": 23.031584953588816,
+        "estimation_timings": [
+          6.1542e-05,
+          6.179200000000001e-05,
+          6.1375e-05,
+          6.1334e-05,
+          6.162500000000001e-05,
+          6.125e-05,
+          6.129200000000001e-05
+        ],
+        "estimation_seconds": 6.1375e-05,
+        "reference_estimate": 3.9076772259208354,
+        "reference_verified": true
+      },
+      {
+        "index": 16,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          4.5459e-05,
+          4.5083e-05,
+          4.4875e-05,
+          4.9334000000000006e-05,
+          5.05e-05,
+          5.0333e-05,
+          5.0417e-05
+        ],
+        "estimation_seconds": 4.9334000000000006e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 17,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          8.6375e-05,
+          6.6875e-05,
+          6.4084e-05,
+          6.2042e-05,
+          6.145900000000001e-05,
+          7.8958e-05,
+          7.095800000000001e-05
+        ],
+        "estimation_seconds": 6.6875e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 18,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 1050004.0,
+        "estimate": 1011958.3599071825,
+        "qerror": 1.0375960529604271,
+        "estimation_timings": [
+          7.6333e-05,
+          7.6833e-05,
+          7.645900000000001e-05,
+          7.6375e-05,
+          7.7166e-05,
+          9.7625e-05,
+          9e-05
+        ],
+        "estimation_seconds": 7.6833e-05,
+        "reference_estimate": 1011958.3599071824,
+        "reference_verified": true
+      },
+      {
+        "index": 19,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0",
+        "truth": 46893.0,
+        "estimate": 45962.91364826074,
+        "qerror": 1.0202355829496996,
+        "estimation_timings": [
+          5.2875000000000005e-05,
+          5.025e-05,
+          4.7583e-05,
+          4.8583000000000006e-05,
+          4.9083000000000004e-05,
+          4.8291e-05,
+          4.9000000000000005e-05
+        ],
+        "estimation_seconds": 4.9000000000000005e-05,
+        "reference_estimate": 45962.91364826073,
+        "reference_verified": true
+      },
+      {
+        "index": 20,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0",
+        "truth": 6474.0,
+        "estimate": 5782.865921398052,
+        "qerror": 1.119514110822556,
+        "estimation_timings": [
+          4.9375e-05,
+          4.9584000000000005e-05,
+          4.4416e-05,
+          4.4417000000000005e-05,
+          4.4167000000000006e-05,
+          4.4416e-05,
+          4.4208e-05
+        ],
+        "estimation_seconds": 4.4416e-05,
+        "reference_estimate": 5782.865921398054,
+        "reference_verified": true
+      },
+      {
+        "index": 21,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0",
+        "truth": 212305.0,
+        "estimate": 205940.64019157217,
+        "qerror": 1.0309038556086234,
+        "estimation_timings": [
+          5.8958e-05,
+          5.8208e-05,
+          5.7209e-05,
+          5.6667000000000005e-05,
+          6.3917e-05,
+          6.3416e-05,
+          5.75e-05
+        ],
+        "estimation_seconds": 5.8208e-05,
+        "reference_estimate": 205940.6401915722,
+        "reference_verified": true
+      },
+      {
+        "index": 22,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 126630.0,
+        "estimate": 128442.77078105735,
+        "qerror": 1.0143154922297823,
+        "estimation_timings": [
+          9.1459e-05,
+          7.9417e-05,
+          6.9709e-05,
+          6.925e-05,
+          7.333300000000001e-05,
+          6.7833e-05,
+          7.625000000000001e-05
+        ],
+        "estimation_seconds": 7.333300000000001e-05,
+        "reference_estimate": 128442.77078105735,
+        "reference_verified": true
+      },
+      {
+        "index": 23,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 4.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 43185.0,
+        "estimate": 47011.28446716579,
+        "qerror": 1.0886021643433088,
+        "estimation_timings": [
+          6.5833e-05,
+          6.529100000000001e-05,
+          6.5292e-05,
+          6.4583e-05,
+          6.466700000000001e-05,
+          6.475e-05,
+          6.4583e-05
+        ],
+        "estimation_seconds": 6.475e-05,
+        "reference_estimate": 47011.28446716579,
+        "reference_verified": true
+      },
+      {
+        "index": 24,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 7611.0,
+        "estimate": 9401.485640919973,
+        "qerror": 1.2352497228905497,
+        "estimation_timings": [
+          6.1875e-05,
+          6.2167e-05,
+          6.162500000000001e-05,
+          6.162500000000001e-05,
+          6.0458e-05,
+          6.1709e-05,
+          6.1791e-05
+        ],
+        "estimation_seconds": 6.1709e-05,
+        "reference_estimate": 9401.485640919975,
+        "reference_verified": true
+      },
+      {
+        "index": 25,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 44398.0,
+        "estimate": 44152.33781624415,
+        "qerror": 1.00556396775134,
+        "estimation_timings": [
+          7.55e-05,
+          8.950000000000001e-05,
+          9.2583e-05,
+          7.4375e-05,
+          8.25e-05,
+          7.4542e-05,
+          8.0667e-05
+        ],
+        "estimation_seconds": 8.0667e-05,
+        "reference_estimate": 44152.33781624415,
+        "reference_verified": true
+      },
+      {
+        "index": 26,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 10797.0,
+        "estimate": 9945.347172767308,
+        "qerror": 1.0856332928793795,
+        "estimation_timings": [
+          6.9458e-05,
+          7.595800000000001e-05,
+          6.562500000000001e-05,
+          6.55e-05,
+          6.533400000000001e-05,
+          6.5125e-05,
+          6.5584e-05
+        ],
+        "estimation_seconds": 6.5584e-05,
+        "reference_estimate": 9945.347172767308,
+        "reference_verified": true
+      },
+      {
+        "index": 27,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 82297.0,
+        "estimate": 86324.86865898104,
+        "qerror": 1.0489430800512902,
+        "estimation_timings": [
+          8.108300000000001e-05,
+          7.9833e-05,
+          7.6875e-05,
+          8.591700000000001e-05,
+          7.462500000000001e-05,
+          7.4041e-05,
+          7.3334e-05
+        ],
+        "estimation_seconds": 7.6875e-05,
+        "reference_estimate": 86324.86865898101,
+        "reference_verified": true
+      },
+      {
+        "index": 28,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 30727.0,
+        "estimate": 30673.391860701486,
+        "qerror": 1.0017477082267905,
+        "estimation_timings": [
+          6.6333e-05,
+          6.4792e-05,
+          6.495800000000001e-05,
+          6.4458e-05,
+          7.112500000000001e-05,
+          7.025e-05,
+          6.7583e-05
+        ],
+        "estimation_seconds": 6.6333e-05,
+        "reference_estimate": 30673.391860701482,
+        "reference_verified": true
+      },
+      {
+        "index": 29,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 553690.0,
+        "estimate": 532144.51794667,
+        "qerror": 1.040488027832111,
+        "estimation_timings": [
+          8.05e-05,
+          7.7834e-05,
+          7.770800000000001e-05,
+          7.925e-05,
+          7.6625e-05,
+          7.6833e-05,
+          7.6291e-05
+        ],
+        "estimation_seconds": 7.770800000000001e-05,
+        "reference_estimate": 532144.5179466701,
+        "reference_verified": true
+      },
+      {
+        "index": 30,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 89.0,
+        "estimate": 81.89223122945559,
+        "qerror": 1.0867941764906734,
+        "estimation_timings": [
+          9.8417e-05,
+          7.8291e-05,
+          9.187500000000001e-05,
+          8.125000000000001e-05,
+          6.866600000000001e-05,
+          7.3334e-05,
+          6.5417e-05
+        ],
+        "estimation_seconds": 7.8291e-05,
+        "reference_estimate": 81.89223122945559,
+        "reference_verified": true
+      },
+      {
+        "index": 31,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 147.0,
+        "estimate": 191.79113687852626,
+        "qerror": 1.304701611418546,
+        "estimation_timings": [
+          5.9291000000000005e-05,
+          6.8625e-05,
+          6.4792e-05,
+          5.8541e-05,
+          6.387500000000001e-05,
+          6.4708e-05,
+          6.1875e-05
+        ],
+        "estimation_seconds": 6.387500000000001e-05,
+        "reference_estimate": 191.79113687852626,
+        "reference_verified": true
+      },
+      {
+        "index": 32,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 295315.0,
+        "estimate": 296740.88868611923,
+        "qerror": 1.0048283652578407,
+        "estimation_timings": [
+          8.220800000000001e-05,
+          8.2333e-05,
+          8.2458e-05,
+          8.2458e-05,
+          9.508300000000001e-05,
+          8.129200000000001e-05,
+          8.2e-05
+        ],
+        "estimation_seconds": 8.2333e-05,
+        "reference_estimate": 296740.88868611923,
+        "reference_verified": true
+      },
+      {
+        "index": 33,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+        "truth": 726.0,
+        "estimate": 644.4336439656064,
+        "qerror": 1.1265706047444457,
+        "estimation_timings": [
+          0.000103416,
+          8.975e-05,
+          9.879200000000001e-05,
+          8.7e-05,
+          9.529200000000001e-05,
+          0.00012583400000000002,
+          0.00011125000000000001
+        ],
+        "estimation_seconds": 9.879200000000001e-05,
+        "reference_estimate": 644.4336439656063,
+        "reference_verified": true
+      },
+      {
+        "index": 34,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 113.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          9.029200000000001e-05,
+          7.320800000000001e-05,
+          7.000000000000001e-05,
+          7.079200000000001e-05,
+          7.091600000000001e-05,
+          7.0541e-05,
+          6.995800000000001e-05
+        ],
+        "estimation_seconds": 7.079200000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 35,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+        "truth": 3106.0,
+        "estimate": 2386.09850487881,
+        "qerror": 1.3017065278944775,
+        "estimation_timings": [
+          0.00011587500000000001,
+          9.5666e-05,
+          0.000102625,
+          9.2791e-05,
+          9.7334e-05,
+          9.912500000000001e-05,
+          9.866600000000001e-05
+        ],
+        "estimation_seconds": 9.866600000000001e-05,
+        "reference_estimate": 2386.0985048788098,
+        "reference_verified": true
+      },
+      {
+        "index": 36,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 19218.0,
+        "estimate": 18102.064832632823,
+        "qerror": 1.0616468440304925,
+        "estimation_timings": [
+          0.00010345800000000001,
+          0.00010675,
+          0.00010604200000000001,
+          0.00010462500000000001,
+          9.0209e-05,
+          0.00010170800000000001,
+          9.4917e-05
+        ],
+        "estimation_seconds": 0.00010345800000000001,
+        "reference_estimate": 18102.06483263282,
+        "reference_verified": true
+      },
+      {
+        "index": 37,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1329.0,
+        "estimate": 1420.4990412431732,
+        "qerror": 1.0688480370528015,
+        "estimation_timings": [
+          9.475e-05,
+          9.012500000000001e-05,
+          8.6375e-05,
+          8.3708e-05,
+          8.479200000000001e-05,
+          8.433300000000001e-05,
+          7.7291e-05
+        ],
+        "estimation_seconds": 8.479200000000001e-05,
+        "reference_estimate": 1420.499041243173,
+        "reference_verified": true
+      },
+      {
+        "index": 38,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 28823.0,
+        "estimate": 31907.37862926016,
+        "qerror": 1.1070110199930667,
+        "estimation_timings": [
+          8.7625e-05,
+          8.6667e-05,
+          8.4042e-05,
+          8.7e-05,
+          8.0875e-05,
+          8.2458e-05,
+          8.7125e-05
+        ],
+        "estimation_seconds": 8.6667e-05,
+        "reference_estimate": 31907.378629260165,
+        "reference_verified": true
+      },
+      {
+        "index": 39,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 8739.0,
+        "estimate": 10646.668088101846,
+        "qerror": 1.2182936363544852,
+        "estimation_timings": [
+          8.325e-05,
+          9.216600000000001e-05,
+          8.158300000000001e-05,
+          8.962500000000001e-05,
+          9.362500000000001e-05,
+          8.9041e-05,
+          9.012500000000001e-05
+        ],
+        "estimation_seconds": 8.962500000000001e-05,
+        "reference_estimate": 10646.668088101844,
+        "reference_verified": true
+      },
+      {
+        "index": 40,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 4674393.0,
+        "estimate": 4307068.799206213,
+        "qerror": 1.085284033740414,
+        "estimation_timings": [
+          0.000127083,
+          0.00012104100000000001,
+          0.00010200000000000001,
+          9.7958e-05,
+          0.00010008300000000001,
+          9.4375e-05,
+          9.7917e-05
+        ],
+        "estimation_seconds": 0.00010008300000000001,
+        "reference_estimate": 4307068.799206215,
+        "reference_verified": true
+      },
+      {
+        "index": 41,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1831451.0,
+        "estimate": 1778443.1032296845,
+        "qerror": 1.0298057872495623,
+        "estimation_timings": [
+          9.845800000000001e-05,
+          9.329100000000001e-05,
+          9.2958e-05,
+          9.3459e-05,
+          9.233300000000001e-05,
+          9.2625e-05,
+          9.329100000000001e-05
+        ],
+        "estimation_seconds": 9.329100000000001e-05,
+        "reference_estimate": 1778443.1032296855,
+        "reference_verified": true
+      },
+      {
+        "index": 42,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 5527551.0,
+        "estimate": 5312340.697759714,
+        "qerror": 1.040511389326186,
+        "estimation_timings": [
+          0.000101167,
+          9.433400000000001e-05,
+          9.895800000000001e-05,
+          9.275e-05,
+          9.316700000000001e-05,
+          9.275e-05,
+          9.2959e-05
+        ],
+        "estimation_seconds": 9.316700000000001e-05,
+        "reference_estimate": 5312340.697759715,
+        "reference_verified": true
+      },
+      {
+        "index": 43,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0 AND a3.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 89480.0,
+        "estimate": 102629.50931973709,
+        "qerror": 1.1469547308866461,
+        "estimation_timings": [
+          8.6333e-05,
+          8.541600000000001e-05,
+          0.000102416,
+          9.7459e-05,
+          0.00011200000000000001,
+          9.4375e-05,
+          0.000105833
+        ],
+        "estimation_seconds": 9.7459e-05,
+        "reference_estimate": 102629.50931973709,
+        "reference_verified": true
+      },
+      {
+        "index": 44,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 18299.0,
+        "estimate": 14703.624809788445,
+        "qerror": 1.2445230503853753,
+        "estimation_timings": [
+          8.1334e-05,
+          7.962500000000001e-05,
+          8.3625e-05,
+          7.866700000000001e-05,
+          7.837500000000001e-05,
+          7.850000000000001e-05,
+          8.1042e-05
+        ],
+        "estimation_seconds": 7.962500000000001e-05,
+        "reference_estimate": 14703.624809788442,
+        "reference_verified": true
+      },
+      {
+        "index": 45,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 29171.0,
+        "estimate": 27057.779432830004,
+        "qerror": 1.0781002954220982,
+        "estimation_timings": [
+          9.8875e-05,
+          8.7917e-05,
+          9.541700000000001e-05,
+          9.362500000000001e-05,
+          8.9084e-05,
+          9.304200000000001e-05,
+          8.3917e-05
+        ],
+        "estimation_seconds": 9.304200000000001e-05,
+        "reference_estimate": 27057.779432830008,
+        "reference_verified": true
+      },
+      {
+        "index": 46,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 161262.0,
+        "estimate": 151560.9527646018,
+        "qerror": 1.0640075630196484,
+        "estimation_timings": [
+          8.3792e-05,
+          8.237500000000001e-05,
+          8.7334e-05,
+          8.979200000000001e-05,
+          8.445800000000001e-05,
+          8.15e-05,
+          8.129200000000001e-05
+        ],
+        "estimation_seconds": 8.3792e-05,
+        "reference_estimate": 151560.95276460183,
+        "reference_verified": true
+      },
+      {
+        "index": 47,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 196015.0,
+        "estimate": 158174.69960018972,
+        "qerror": 1.2392310558860382,
+        "estimation_timings": [
+          0.00010850000000000001,
+          9.416700000000001e-05,
+          8.925e-05,
+          8.7167e-05,
+          8.4875e-05,
+          8.5667e-05,
+          8.5875e-05
+        ],
+        "estimation_seconds": 8.7167e-05,
+        "reference_estimate": 158174.69960018975,
+        "reference_verified": true
+      },
+      {
+        "index": 48,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 1104794.0,
+        "estimate": 1093669.8327518955,
+        "qerror": 1.0101714127197912,
+        "estimation_timings": [
+          8.8625e-05,
+          8.545900000000001e-05,
+          8.591700000000001e-05,
+          8.4292e-05,
+          8.562500000000001e-05,
+          8.575000000000001e-05,
+          8.287500000000001e-05
+        ],
+        "estimation_seconds": 8.562500000000001e-05,
+        "reference_estimate": 1093669.8327518953,
+        "reference_verified": true
+      },
+      {
+        "index": 49,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 766612.0,
+        "estimate": 687678.2267797964,
+        "qerror": 1.114783004821642,
+        "estimation_timings": [
+          9.2834e-05,
+          9.075000000000001e-05,
+          8.9041e-05,
+          8.7625e-05,
+          9e-05,
+          8.8875e-05,
+          8.7e-05
+        ],
+        "estimation_seconds": 8.9041e-05,
+        "reference_estimate": 687678.2267797963,
+        "reference_verified": true
+      },
+      {
+        "index": 50,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1323485.0,
+        "estimate": 1319194.4935852182,
+        "qerror": 1.0032523683472339,
+        "estimation_timings": [
+          9.3917e-05,
+          8.883400000000001e-05,
+          8.7459e-05,
+          0.000103375,
+          7.8875e-05,
+          7.562500000000001e-05,
+          9.5334e-05
+        ],
+        "estimation_seconds": 8.883400000000001e-05,
+        "reference_estimate": 1319194.4935852187,
+        "reference_verified": true
+      },
+      {
+        "index": 51,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 751725.0,
+        "estimate": 744692.4851540823,
+        "qerror": 1.0094435152577947,
+        "estimation_timings": [
+          8.300000000000001e-05,
+          7.7e-05,
+          7.4792e-05,
+          7.3583e-05,
+          7.3625e-05,
+          7.3417e-05,
+          7.4125e-05
+        ],
+        "estimation_seconds": 7.4125e-05,
+        "reference_estimate": 744692.4851540823,
+        "reference_verified": true
+      },
+      {
+        "index": 52,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 2996.0,
+        "estimate": 3626.65805119735,
+        "qerror": 1.210500017088568,
+        "estimation_timings": [
+          0.00011462500000000001,
+          9.770900000000001e-05,
+          9.429200000000001e-05,
+          0.00010120900000000001,
+          9.675000000000001e-05,
+          9.9333e-05,
+          8.895800000000001e-05
+        ],
+        "estimation_seconds": 9.770900000000001e-05,
+        "reference_estimate": 3626.65805119735,
+        "reference_verified": true
+      },
+      {
+        "index": 53,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1741.0,
+        "estimate": 2990.212393376131,
+        "qerror": 1.717525785971356,
+        "estimation_timings": [
+          9.558300000000001e-05,
+          0.00010070800000000001,
+          9.9708e-05,
+          9.879100000000001e-05,
+          0.000138959,
+          0.000128625,
+          0.00010666600000000001
+        ],
+        "estimation_seconds": 0.00010070800000000001,
+        "reference_estimate": 2990.2123933761304,
+        "reference_verified": true
+      },
+      {
+        "index": 54,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 4789.0,
+        "estimate": 6654.836351361845,
+        "qerror": 1.389608759941918,
+        "estimation_timings": [
+          0.00011091700000000001,
+          0.00010325,
+          9.45e-05,
+          9.079200000000001e-05,
+          9.0958e-05,
+          9.0708e-05,
+          9.3542e-05
+        ],
+        "estimation_seconds": 9.3542e-05,
+        "reference_estimate": 6654.836351361844,
+        "reference_verified": true
+      },
+      {
+        "index": 55,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 59353.0,
+        "estimate": 63144.277610021054,
+        "qerror": 1.0638767646120846,
+        "estimation_timings": [
+          0.00010608400000000001,
+          0.00010508300000000001,
+          0.00010237500000000001,
+          0.00010204200000000001,
+          0.000101167,
+          0.000108416,
+          0.00010283400000000001
+        ],
+        "estimation_seconds": 0.00010283400000000001,
+        "reference_estimate": 63144.27761002105,
+        "reference_verified": true
+      },
+      {
+        "index": 56,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 36967.0,
+        "estimate": 57824.169644088644,
+        "qerror": 1.5642105024505273,
+        "estimation_timings": [
+          0.000111917,
+          0.000112125,
+          0.000100833,
+          0.00011341600000000001,
+          0.000128875,
+          0.000109541,
+          0.00010187500000000001
+        ],
+        "estimation_seconds": 0.000111917,
+        "reference_estimate": 57824.16964408864,
+        "reference_verified": true
+      },
+      {
+        "index": 57,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 12827780.0,
+        "estimate": 11242081.90454574,
+        "qerror": 1.1410502172923223,
+        "estimation_timings": [
+          0.00010875,
+          0.00010570800000000001,
+          0.000116416,
+          0.00011329200000000001,
+          0.00011462500000000001,
+          0.00010333300000000001,
+          0.00010266700000000001
+        ],
+        "estimation_seconds": 0.00010875,
+        "reference_estimate": 11242081.904545737,
+        "reference_verified": true
+      },
+      {
+        "index": 58,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_id\" = 22956.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          9.7916e-05,
+          8.8959e-05,
+          8.5833e-05,
+          9.725e-05,
+          9.329100000000001e-05,
+          9.6125e-05,
+          9.2125e-05
+        ],
+        "estimation_seconds": 9.329100000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 59,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 67370574.0,
+        "estimate": 65197089.39010576,
+        "qerror": 1.0333371417378654,
+        "estimation_timings": [
+          0.000142208,
+          0.00012375,
+          0.000117875,
+          0.00011875000000000001,
+          0.000112416,
+          0.00012075000000000001,
+          0.00013416600000000002
+        ],
+        "estimation_seconds": 0.00012075000000000001,
+        "reference_estimate": 65197089.39010575,
+        "reference_verified": true
+      },
+      {
+        "index": 60,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 4401435.0,
+        "estimate": 3900954.9535059175,
+        "qerror": 1.1282968023110045,
+        "estimation_timings": [
+          0.0001145,
+          0.00011750000000000001,
+          0.00011925000000000001,
+          0.00010675,
+          0.000107083,
+          0.000105667,
+          0.000116458
+        ],
+        "estimation_seconds": 0.0001145,
+        "reference_estimate": 3900954.953505917,
+        "reference_verified": true
+      },
+      {
+        "index": 61,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 264392.0,
+        "estimate": 116178.8553748535,
+        "qerror": 2.275732525913891,
+        "estimation_timings": [
+          0.00010250000000000001,
+          0.000104708,
+          0.000110209,
+          0.00010929200000000001,
+          9.9084e-05,
+          0.00010508300000000001,
+          0.000109
+        ],
+        "estimation_seconds": 0.00010508300000000001,
+        "reference_estimate": 116178.8553748535,
+        "reference_verified": true
+      },
+      {
+        "index": 62,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 724212.0,
+        "estimate": 718555.0941789413,
+        "qerror": 1.0078726125065227,
+        "estimation_timings": [
+          0.00010025000000000001,
+          9.541700000000001e-05,
+          9.591700000000001e-05,
+          9.175000000000001e-05,
+          9.254200000000001e-05,
+          9.829100000000001e-05,
+          9.187500000000001e-05
+        ],
+        "estimation_seconds": 9.541700000000001e-05,
+        "reference_estimate": 718555.0941789412,
+        "reference_verified": true
+      },
+      {
+        "index": 63,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 442049.0,
+        "estimate": 428929.6394353826,
+        "qerror": 1.0305862765321765,
+        "estimation_timings": [
+          9.366700000000001e-05,
+          0.000104542,
+          9.350000000000001e-05,
+          9.1291e-05,
+          9.0875e-05,
+          9.283300000000001e-05,
+          9.1125e-05
+        ],
+        "estimation_seconds": 9.283300000000001e-05,
+        "reference_estimate": 428929.6394353826,
+        "reference_verified": true
+      },
+      {
+        "index": 64,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" = 1998.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 43.0,
+        "estimate": 567.3434071122118,
+        "qerror": 13.19403272353981,
+        "estimation_timings": [
+          7.254200000000001e-05,
+          7.9125e-05,
+          7.758400000000001e-05,
+          6.9375e-05,
+          6.900000000000001e-05,
+          6.870800000000001e-05,
+          7.1666e-05
+        ],
+        "estimation_seconds": 7.1666e-05,
+        "reference_estimate": 567.3434071122118,
+        "reference_verified": true
+      },
+      {
+        "index": 65,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 224470.0,
+        "estimate": 356959.00236197986,
+        "qerror": 1.5902303308325383,
+        "estimation_timings": [
+          0.00011733300000000001,
+          0.000126375,
+          0.000110625,
+          0.00010962500000000001,
+          0.00010941600000000001,
+          0.00011333300000000001,
+          0.000109
+        ],
+        "estimation_seconds": 0.000110625,
+        "reference_estimate": 356959.0023619798,
+        "reference_verified": true
+      },
+      {
+        "index": 66,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 106992.0,
+        "estimate": 152180.01654289596,
+        "qerror": 1.422349489147749,
+        "estimation_timings": [
+          0.00010800000000000001,
+          0.00011891700000000001,
+          0.000112708,
+          0.000106334,
+          0.000106416,
+          0.00011829200000000001,
+          0.00011725
+        ],
+        "estimation_seconds": 0.000112708,
+        "reference_estimate": 152180.016542896,
+        "reference_verified": true
+      },
+      {
+        "index": 67,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+        "truth": 12.0,
+        "estimate": 0.0,
+        "qerror": 12.0,
+        "estimation_timings": [
+          0.000115166,
+          0.00011762500000000001,
+          0.00010170800000000001,
+          0.00011104200000000001,
+          0.00010416700000000001,
+          0.000109541,
+          0.00010383300000000001
+        ],
+        "estimation_seconds": 0.000109541,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 68,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+        "truth": 12.0,
+        "estimate": 0.0,
+        "qerror": 12.0,
+        "estimation_timings": [
+          0.00012254100000000002,
+          0.00010554100000000001,
+          9.783400000000001e-05,
+          9.687500000000001e-05,
+          9.929200000000001e-05,
+          9.9667e-05,
+          9.4542e-05
+        ],
+        "estimation_seconds": 9.929200000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 69,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 2262348.0,
+        "estimate": 1825002.3004909756,
+        "qerror": 1.2396411771050186,
+        "estimation_timings": [
+          0.000113542,
+          0.00011233400000000001,
+          0.000110667,
+          0.00010916700000000001,
+          0.000109709,
+          0.00011345800000000001,
+          0.000108917
+        ],
+        "estimation_seconds": 0.000110667,
+        "reference_estimate": 1825002.3004909758,
+        "reference_verified": true
+      }
+    ],
+    "block_matched": [
+      {
+        "index": 0,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+        "truth": 4.0,
+        "estimate": 4.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          7.4125e-05,
+          7.3792e-05,
+          7.1166e-05,
+          6.612500000000001e-05,
+          9.9083e-05,
+          0.0001005,
+          7.5208e-05
+        ],
+        "estimation_seconds": 7.4125e-05,
+        "reference_estimate": 4.0,
+        "reference_verified": true
+      },
+      {
+        "index": 1,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          8.1291e-05,
+          6.691700000000001e-05,
+          7.2792e-05,
+          6.4708e-05,
+          7.7e-05,
+          6.4083e-05,
+          7.112500000000001e-05
+        ],
+        "estimation_seconds": 7.112500000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 2,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 112.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          5.4250000000000004e-05,
+          6.025e-05,
+          6.0167e-05,
+          5.9083e-05,
+          5.3583000000000005e-05,
+          6.2166e-05,
+          5.9583e-05
+        ],
+        "estimation_seconds": 5.9583e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 3,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_info_idx\" AS a2 WHERE a0.\"company_type_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"info_type_id\" = 113.0",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          7.8167e-05,
+          7.675000000000001e-05,
+          6.5375e-05,
+          7.3167e-05,
+          7.2917e-05,
+          6.820900000000001e-05,
+          7.304200000000001e-05
+        ],
+        "estimation_seconds": 7.304200000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 4,
+        "sql": "SELECT COUNT(*) FROM \"movie_companies\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0",
+        "truth": 1530.0,
+        "estimate": 1326.62082175078,
+        "qerror": 1.1533061858480518,
+        "estimation_timings": [
+          6.8459e-05,
+          6.8e-05,
+          7.5333e-05,
+          7.475e-05,
+          6.7792e-05,
+          6.7791e-05,
+          9.275e-05
+        ],
+        "estimation_seconds": 6.8459e-05,
+        "reference_estimate": 1326.6208217507801,
+        "reference_verified": true
+      },
+      {
+        "index": 5,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 540938.0,
+        "estimate": 558996.4492430296,
+        "qerror": 1.033383584150179,
+        "estimation_timings": [
+          0.000106292,
+          9.6e-05,
+          9.041700000000001e-05,
+          9.416700000000001e-05,
+          9.0166e-05,
+          0.00011037500000000001,
+          8.558300000000001e-05
+        ],
+        "estimation_seconds": 9.416700000000001e-05,
+        "reference_estimate": 558996.4492430297,
+        "reference_verified": true
+      },
+      {
+        "index": 6,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 126452.0,
+        "estimate": 130099.90222695305,
+        "qerror": 1.028848118076053,
+        "estimation_timings": [
+          7.495800000000001e-05,
+          7.450000000000001e-05,
+          7.350000000000001e-05,
+          7.429100000000001e-05,
+          7.6792e-05,
+          8.2125e-05,
+          7.450000000000001e-05
+        ],
+        "estimation_seconds": 7.450000000000001e-05,
+        "reference_estimate": 130099.90222695305,
+        "reference_verified": true
+      },
+      {
+        "index": 7,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1385376.0,
+        "estimate": 1409869.08503087,
+        "qerror": 1.0176797382305383,
+        "estimation_timings": [
+          8.8875e-05,
+          9.141700000000001e-05,
+          8.7834e-05,
+          8.545800000000001e-05,
+          8.525e-05,
+          8.541600000000001e-05,
+          9.3125e-05
+        ],
+        "estimation_seconds": 8.7834e-05,
+        "reference_estimate": 1409869.0850308703,
+        "reference_verified": true
+      },
+      {
+        "index": 8,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 8190.0,
+        "estimate": 8246.902595658627,
+        "qerror": 1.0069478138777321,
+        "estimation_timings": [
+          8.029200000000001e-05,
+          8.3458e-05,
+          8.091600000000001e-05,
+          8.6042e-05,
+          0.000120958,
+          9.1916e-05,
+          8.591700000000001e-05
+        ],
+        "estimation_seconds": 8.591700000000001e-05,
+        "reference_estimate": 8246.902595658625,
+        "reference_verified": true
+      },
+      {
+        "index": 9,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1669.0,
+        "estimate": 1734.4934045627942,
+        "qerror": 1.03924110519041,
+        "estimation_timings": [
+          8.079200000000001e-05,
+          6.7167e-05,
+          6.5583e-05,
+          7.825e-05,
+          6.9875e-05,
+          6.5375e-05,
+          6.5333e-05
+        ],
+        "estimation_seconds": 6.7167e-05,
+        "reference_estimate": 1734.4934045627942,
+        "reference_verified": true
+      },
+      {
+        "index": 10,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info_idx\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 101.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 19733.0,
+        "estimate": 19815.810259017388,
+        "qerror": 1.0041965367160284,
+        "estimation_timings": [
+          8.8292e-05,
+          8.4875e-05,
+          7.825e-05,
+          7.787500000000001e-05,
+          7.720800000000001e-05,
+          7.725000000000001e-05,
+          7.754200000000001e-05
+        ],
+        "estimation_seconds": 7.787500000000001e-05,
+        "reference_estimate": 19815.810259017384,
+        "reference_verified": true
+      },
+      {
+        "index": 11,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 58157.0,
+        "estimate": 57606.13342641668,
+        "qerror": 1.0095626375321123,
+        "estimation_timings": [
+          9.512500000000001e-05,
+          8.658300000000001e-05,
+          9.1333e-05,
+          8.508300000000001e-05,
+          8.3083e-05,
+          9.2125e-05,
+          8.2125e-05
+        ],
+        "estimation_seconds": 8.658300000000001e-05,
+        "reference_estimate": 57606.13342641667,
+        "reference_verified": true
+      },
+      {
+        "index": 12,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 20245.0,
+        "estimate": 19831.442695832804,
+        "qerror": 1.0208536166788358,
+        "estimation_timings": [
+          9.0041e-05,
+          8.375e-05,
+          8.1209e-05,
+          8.2792e-05,
+          9.041700000000001e-05,
+          0.00010700000000000001,
+          7.5875e-05
+        ],
+        "estimation_seconds": 8.375e-05,
+        "reference_estimate": 19831.4426958328,
+        "reference_verified": true
+      },
+      {
+        "index": 13,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 126333.0,
+        "estimate": 124675.18140849589,
+        "qerror": 1.013297101899313,
+        "estimation_timings": [
+          9.141700000000001e-05,
+          8.325e-05,
+          8.316600000000001e-05,
+          8.283300000000001e-05,
+          8.220800000000001e-05,
+          8.2625e-05,
+          8.275e-05
+        ],
+        "estimation_seconds": 8.283300000000001e-05,
+        "reference_estimate": 124675.18140849592,
+        "reference_verified": true
+      },
+      {
+        "index": 14,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          5.6625e-05,
+          5.6416e-05,
+          5.6000000000000006e-05,
+          5.5375000000000004e-05,
+          5.6333000000000004e-05,
+          5.5834e-05,
+          5.8875e-05
+        ],
+        "estimation_seconds": 5.6333000000000004e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 15,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 90.0,
+        "estimate": 91.42504595865175,
+        "qerror": 1.0158338439850194,
+        "estimation_timings": [
+          6.7416e-05,
+          6.7167e-05,
+          6.6834e-05,
+          6.7167e-05,
+          6.725000000000001e-05,
+          6.6791e-05,
+          6.900000000000001e-05
+        ],
+        "estimation_seconds": 6.7167e-05,
+        "reference_estimate": 91.42504595865175,
+        "reference_verified": true
+      },
+      {
+        "index": 16,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2014.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          4.9125e-05,
+          4.9000000000000005e-05,
+          4.9084000000000006e-05,
+          6.0833000000000005e-05,
+          6e-05,
+          5.479200000000001e-05,
+          5.1250000000000006e-05
+        ],
+        "estimation_seconds": 5.1250000000000006e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 17,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a0.\"keyword_id\" = 8200.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          8.1625e-05,
+          7.225000000000001e-05,
+          7.5333e-05,
+          7.429100000000001e-05,
+          7.3875e-05,
+          0.00010825,
+          6.708300000000001e-05
+        ],
+        "estimation_seconds": 7.429100000000001e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 18,
+        "sql": "SELECT COUNT(*) FROM \"movie_keyword\" AS a0, \"title\" AS a1, \"cast_info\" AS a2 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2000.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 1050004.0,
+        "estimate": 1009321.6009827874,
+        "qerror": 1.040306676264136,
+        "estimation_timings": [
+          8.450000000000001e-05,
+          8.429100000000001e-05,
+          8.375e-05,
+          8.7e-05,
+          8.445800000000001e-05,
+          8.3875e-05,
+          9.1e-05
+        ],
+        "estimation_seconds": 8.445800000000001e-05,
+        "reference_estimate": 1009321.6009827874,
+        "reference_verified": true
+      },
+      {
+        "index": 19,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1995.0",
+        "truth": 46893.0,
+        "estimate": 46820.81735322914,
+        "qerror": 1.0015416784851554,
+        "estimation_timings": [
+          5.8166000000000005e-05,
+          5.4709e-05,
+          5.4375e-05,
+          5.3458e-05,
+          5.3167e-05,
+          5.7e-05,
+          5.3416000000000005e-05
+        ],
+        "estimation_seconds": 5.4375e-05,
+        "reference_estimate": 46820.81735322912,
+        "reference_verified": true
+      },
+      {
+        "index": 20,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 1984.0",
+        "truth": 6474.0,
+        "estimate": 6699.242676149727,
+        "qerror": 1.0347918869554722,
+        "estimation_timings": [
+          5.45e-05,
+          5.0792000000000004e-05,
+          4.8625e-05,
+          4.8375000000000004e-05,
+          4.8458e-05,
+          4.8416000000000005e-05,
+          4.7917e-05
+        ],
+        "estimation_seconds": 4.8458e-05,
+        "reference_estimate": 6699.242676149729,
+        "reference_verified": true
+      },
+      {
+        "index": 21,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1 WHERE a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 1980.0 AND a1.\"production_year\" < 2010.0",
+        "truth": 212305.0,
+        "estimate": 208447.46469106484,
+        "qerror": 1.0185060313141843,
+        "estimation_timings": [
+          6.483300000000001e-05,
+          6.3917e-05,
+          6.275000000000001e-05,
+          6.7459e-05,
+          6.9917e-05,
+          6.9083e-05,
+          6.2667e-05
+        ],
+        "estimation_seconds": 6.483300000000001e-05,
+        "reference_estimate": 208447.4646910649,
+        "reference_verified": true
+      },
+      {
+        "index": 22,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 126630.0,
+        "estimate": 130400.73515770929,
+        "qerror": 1.029777581597641,
+        "estimation_timings": [
+          0.000105,
+          0.000107708,
+          8.2292e-05,
+          8.4416e-05,
+          7.820800000000001e-05,
+          7.4583e-05,
+          7.5208e-05
+        ],
+        "estimation_seconds": 8.2292e-05,
+        "reference_estimate": 130400.7351577093,
+        "reference_verified": true
+      },
+      {
+        "index": 23,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 4.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 43185.0,
+        "estimate": 44538.29586769837,
+        "qerror": 1.0313371741970214,
+        "estimation_timings": [
+          7.1792e-05,
+          7.1541e-05,
+          7.1458e-05,
+          7.1208e-05,
+          8.3959e-05,
+          7.141700000000001e-05,
+          7.095800000000001e-05
+        ],
+        "estimation_seconds": 7.1458e-05,
+        "reference_estimate": 44538.29586769838,
+        "reference_verified": true
+      },
+      {
+        "index": 24,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 7.0 AND a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 7611.0,
+        "estimate": 7046.5466670001515,
+        "qerror": 1.0801035400280896,
+        "estimation_timings": [
+          6.804100000000001e-05,
+          6.8125e-05,
+          6.787500000000001e-05,
+          6.804200000000001e-05,
+          6.825e-05,
+          6.8e-05,
+          6.804100000000001e-05
+        ],
+        "estimation_seconds": 6.804100000000001e-05,
+        "reference_estimate": 7046.546667000151,
+        "reference_verified": true
+      },
+      {
+        "index": 25,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2005.0 AND a1.\"production_year\" < 2015.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 44398.0,
+        "estimate": 44381.54207157198,
+        "qerror": 1.0003708282240729,
+        "estimation_timings": [
+          8.337500000000001e-05,
+          8.525e-05,
+          8.4417e-05,
+          7.995900000000001e-05,
+          8.529200000000001e-05,
+          8.0791e-05,
+          9.0666e-05
+        ],
+        "estimation_seconds": 8.4417e-05,
+        "reference_estimate": 44381.542071571974,
+        "reference_verified": true
+      },
+      {
+        "index": 26,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"role_id\" = 2.0 AND a1.\"id\"=a0.\"movie_id\" AND a1.\"production_year\" > 2007.0 AND a1.\"production_year\" < 2010.0 AND a2.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 10797.0,
+        "estimate": 10573.814637539486,
+        "qerror": 1.0211073647601268,
+        "estimation_timings": [
+          7.495800000000001e-05,
+          7.9417e-05,
+          7.287500000000001e-05,
+          7.5917e-05,
+          7.237500000000001e-05,
+          7.1958e-05,
+          7.754200000000001e-05
+        ],
+        "estimation_seconds": 7.495800000000001e-05,
+        "reference_estimate": 10573.814637539484,
+        "reference_verified": true
+      },
+      {
+        "index": 27,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 82297.0,
+        "estimate": 88923.37761561558,
+        "qerror": 1.0805178513872387,
+        "estimation_timings": [
+          9.170800000000001e-05,
+          0.000100291,
+          9.8875e-05,
+          8.525e-05,
+          8.158300000000001e-05,
+          8.8292e-05,
+          8.1166e-05
+        ],
+        "estimation_seconds": 8.8292e-05,
+        "reference_estimate": 88923.37761561558,
+        "reference_verified": true
+      },
+      {
+        "index": 28,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"role_id\" = 1.0 AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 30727.0,
+        "estimate": 32629.412685826763,
+        "qerror": 1.0619133884149694,
+        "estimation_timings": [
+          7.591600000000001e-05,
+          7.0875e-05,
+          7.3125e-05,
+          7.1334e-05,
+          7.4292e-05,
+          7.866700000000001e-05,
+          7.012500000000001e-05
+        ],
+        "estimation_seconds": 7.3125e-05,
+        "reference_estimate": 32629.412685826763,
+        "reference_verified": true
+      },
+      {
+        "index": 29,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 553690.0,
+        "estimate": 534210.1110145743,
+        "qerror": 1.0364648451681857,
+        "estimation_timings": [
+          8.608400000000001e-05,
+          8.529100000000001e-05,
+          8.491600000000001e-05,
+          8.3458e-05,
+          8.4375e-05,
+          8.4375e-05,
+          8.383300000000001e-05
+        ],
+        "estimation_seconds": 8.4375e-05,
+        "reference_estimate": 534210.1110145743,
+        "reference_verified": true
+      },
+      {
+        "index": 30,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 89.0,
+        "estimate": 63.21783512211944,
+        "qerror": 1.4078305564889484,
+        "estimation_timings": [
+          9.8583e-05,
+          8.0042e-05,
+          8.241700000000001e-05,
+          7.4583e-05,
+          8.825e-05,
+          7.9875e-05,
+          7.4125e-05
+        ],
+        "estimation_seconds": 8.0042e-05,
+        "reference_estimate": 63.21783512211943,
+        "reference_verified": true
+      },
+      {
+        "index": 31,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0",
+        "truth": 147.0,
+        "estimate": 144.8861731828689,
+        "qerror": 1.014589568974695,
+        "estimation_timings": [
+          6.525e-05,
+          7.141700000000001e-05,
+          8.175000000000001e-05,
+          6.400000000000001e-05,
+          6.2042e-05,
+          7.1166e-05,
+          6.420900000000001e-05
+        ],
+        "estimation_seconds": 6.525e-05,
+        "reference_estimate": 144.8861731828689,
+        "reference_verified": true
+      },
+      {
+        "index": 32,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 295315.0,
+        "estimate": 296721.4433679733,
+        "qerror": 1.0047625192353025,
+        "estimation_timings": [
+          9.4833e-05,
+          9.0041e-05,
+          9.012500000000001e-05,
+          8.962500000000001e-05,
+          0.000103708,
+          9.008300000000001e-05,
+          8.9875e-05
+        ],
+        "estimation_seconds": 9.008300000000001e-05,
+        "reference_estimate": 296721.4433679733,
+        "reference_verified": true
+      },
+      {
+        "index": 33,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+        "truth": 726.0,
+        "estimate": 679.6830013736655,
+        "qerror": 1.0681450007322915,
+        "estimation_timings": [
+          0.00011575000000000001,
+          0.000110042,
+          0.00010429100000000001,
+          0.00010025000000000001,
+          0.00010908300000000001,
+          0.00016700000000000002,
+          0.000155042
+        ],
+        "estimation_seconds": 0.000110042,
+        "reference_estimate": 679.6830013736655,
+        "reference_verified": true
+      },
+      {
+        "index": 34,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 113.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 0.0,
+        "estimate": 0.0,
+        "qerror": 1.0,
+        "estimation_timings": [
+          7.7292e-05,
+          8.4417e-05,
+          7.562500000000001e-05,
+          7.7792e-05,
+          7.995900000000001e-05,
+          7.6958e-05,
+          7.595800000000001e-05
+        ],
+        "estimation_seconds": 7.7292e-05,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 35,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_companies\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"company_type_id\" = 2.0",
+        "truth": 3106.0,
+        "estimate": 2882.2952158009425,
+        "qerror": 1.0776134182830033,
+        "estimation_timings": [
+          0.00010850000000000001,
+          0.000116334,
+          0.000113917,
+          0.000104542,
+          0.000109,
+          9.900000000000001e-05,
+          0.00010208400000000001
+        ],
+        "estimation_seconds": 0.00010850000000000001,
+        "reference_estimate": 2882.2952158009425,
+        "reference_verified": true
+      },
+      {
+        "index": 36,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 19218.0,
+        "estimate": 16472.32906408891,
+        "qerror": 1.166683832336551,
+        "estimation_timings": [
+          0.000125167,
+          0.00011641700000000001,
+          0.00010254200000000001,
+          0.000113833,
+          0.000106583,
+          0.000109042,
+          0.000100333
+        ],
+        "estimation_seconds": 0.000109042,
+        "reference_estimate": 16472.32906408891,
+        "reference_verified": true
+      },
+      {
+        "index": 37,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2010.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1329.0,
+        "estimate": 1620.2175067136518,
+        "qerror": 1.2191252872186997,
+        "estimation_timings": [
+          9.895800000000001e-05,
+          8.6209e-05,
+          0.00010029200000000001,
+          8.3959e-05,
+          8.800000000000001e-05,
+          9.270800000000001e-05,
+          9.091600000000001e-05
+        ],
+        "estimation_seconds": 9.091600000000001e-05,
+        "reference_estimate": 1620.2175067136513,
+        "reference_verified": true
+      },
+      {
+        "index": 38,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 28823.0,
+        "estimate": 28739.652140001403,
+        "qerror": 1.002900099820018,
+        "estimation_timings": [
+          9.45e-05,
+          9.0166e-05,
+          9.720900000000001e-05,
+          9.5458e-05,
+          8.5542e-05,
+          9.55e-05,
+          9.45e-05
+        ],
+        "estimation_seconds": 9.45e-05,
+        "reference_estimate": 28739.652140001403,
+        "reference_verified": true
+      },
+      {
+        "index": 39,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 8739.0,
+        "estimate": 9145.751701861558,
+        "qerror": 1.046544421771548,
+        "estimation_timings": [
+          0.00010395800000000001,
+          0.000102625,
+          9.670900000000001e-05,
+          0.000101334,
+          9.570800000000001e-05,
+          9.0042e-05,
+          0.000102625
+        ],
+        "estimation_seconds": 0.000101334,
+        "reference_estimate": 9145.751701861556,
+        "reference_verified": true
+      },
+      {
+        "index": 40,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 4674393.0,
+        "estimate": 4419662.356174099,
+        "qerror": 1.057635770178247,
+        "estimation_timings": [
+          0.00014275,
+          0.000124666,
+          0.000111791,
+          0.00010570800000000001,
+          0.00010425000000000001,
+          0.000113209,
+          0.00010445800000000001
+        ],
+        "estimation_seconds": 0.000111791,
+        "reference_estimate": 4419662.356174098,
+        "reference_verified": true
+      },
+      {
+        "index": 41,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1831451.0,
+        "estimate": 1628461.901958141,
+        "qerror": 1.1246508117861247,
+        "estimation_timings": [
+          0.00010366700000000001,
+          0.000104084,
+          0.00010375,
+          0.000100625,
+          0.00010283300000000001,
+          0.00010054100000000001,
+          0.000101
+        ],
+        "estimation_seconds": 0.00010283300000000001,
+        "reference_estimate": 1628461.9019581412,
+        "reference_verified": true
+      },
+      {
+        "index": 42,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"movie_keyword\" AS a3 WHERE a0.\"production_year\" > 1990.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 5527551.0,
+        "estimate": 5170326.187709015,
+        "qerror": 1.069091349234442,
+        "estimation_timings": [
+          0.00010570800000000001,
+          0.00010391600000000001,
+          0.000102625,
+          0.00010266700000000001,
+          0.00010300000000000001,
+          0.00010520800000000001,
+          0.000102917
+        ],
+        "estimation_seconds": 0.00010300000000000001,
+        "reference_estimate": 5170326.1877090195,
+        "reference_verified": true
+      },
+      {
+        "index": 43,
+        "sql": "SELECT COUNT(*) FROM \"cast_info\" AS a0, \"title\" AS a1, \"movie_keyword\" AS a2, \"movie_companies\" AS a3 WHERE a1.\"id\"=a0.\"movie_id\" AND a2.\"movie_id\"=a0.\"movie_id\" AND a2.\"keyword_id\" = 117.0 AND a3.\"movie_id\"=a0.\"movie_id\"",
+        "truth": 89480.0,
+        "estimate": 75589.71844512867,
+        "qerror": 1.1837588740981277,
+        "estimation_timings": [
+          9.529200000000001e-05,
+          9.5042e-05,
+          0.00011041700000000001,
+          0.00010554100000000001,
+          0.00011650000000000001,
+          0.00012054100000000001,
+          0.00010125000000000001
+        ],
+        "estimation_seconds": 0.00010554100000000001,
+        "reference_estimate": 75589.71844512864,
+        "reference_verified": true
+      },
+      {
+        "index": 44,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 105.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 18299.0,
+        "estimate": 13381.457617983497,
+        "qerror": 1.3674892917052446,
+        "estimation_timings": [
+          8.8625e-05,
+          0.00010070800000000001,
+          8.7583e-05,
+          8.6333e-05,
+          8.658400000000001e-05,
+          8.65e-05,
+          8.6042e-05
+        ],
+        "estimation_seconds": 8.658400000000001e-05,
+        "reference_estimate": 13381.457617983498,
+        "reference_verified": true
+      },
+      {
+        "index": 45,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2008.0 AND a0.\"production_year\" < 2014.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 29171.0,
+        "estimate": 32897.92571352934,
+        "qerror": 1.127761328495058,
+        "estimation_timings": [
+          0.000110625,
+          9.554100000000001e-05,
+          9.8292e-05,
+          9.4875e-05,
+          0.000103583,
+          0.00010375,
+          9.345800000000001e-05
+        ],
+        "estimation_seconds": 9.8292e-05,
+        "reference_estimate": 32897.925713529345,
+        "reference_verified": true
+      },
+      {
+        "index": 46,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 161262.0,
+        "estimate": 176063.15932555482,
+        "qerror": 1.091783304966792,
+        "estimation_timings": [
+          9.375e-05,
+          9.187500000000001e-05,
+          0.00010220800000000001,
+          9.704200000000001e-05,
+          9.250000000000001e-05,
+          9.1125e-05,
+          8.966700000000001e-05
+        ],
+        "estimation_seconds": 9.250000000000001e-05,
+        "reference_estimate": 176063.1593255548,
+        "reference_verified": true
+      },
+      {
+        "index": 47,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"production_year\" < 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 196015.0,
+        "estimate": 141227.4067473139,
+        "qerror": 1.3879388180702976,
+        "estimation_timings": [
+          9.9667e-05,
+          9.8708e-05,
+          9.687500000000001e-05,
+          9.3083e-05,
+          9.4875e-05,
+          9.425e-05,
+          9.120800000000001e-05
+        ],
+        "estimation_seconds": 9.4875e-05,
+        "reference_estimate": 141227.40674731386,
+        "reference_verified": true
+      },
+      {
+        "index": 48,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 1104794.0,
+        "estimate": 1067476.850107345,
+        "qerror": 1.03495827557188,
+        "estimation_timings": [
+          9.687500000000001e-05,
+          9.458300000000001e-05,
+          9.458300000000001e-05,
+          9.429200000000001e-05,
+          9.4084e-05,
+          9.275e-05,
+          9.4875e-05
+        ],
+        "estimation_seconds": 9.458300000000001e-05,
+        "reference_estimate": 1067476.8501073448,
+        "reference_verified": true
+      },
+      {
+        "index": 49,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0",
+        "truth": 766612.0,
+        "estimate": 704160.2183429842,
+        "qerror": 1.0886897328621832,
+        "estimation_timings": [
+          0.00010283300000000001,
+          9.766700000000001e-05,
+          9.875e-05,
+          0.00010654200000000001,
+          0.000106667,
+          9.787500000000001e-05,
+          9.8542e-05
+        ],
+        "estimation_seconds": 9.875e-05,
+        "reference_estimate": 704160.2183429841,
+        "reference_verified": true
+      },
+      {
+        "index": 50,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 1950.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 1323485.0,
+        "estimate": 1317739.8449186964,
+        "qerror": 1.0043598553261157,
+        "estimation_timings": [
+          0.00014266700000000002,
+          0.000111,
+          0.00010187500000000001,
+          0.000101583,
+          8.383400000000001e-05,
+          8.350000000000001e-05,
+          9.916700000000001e-05
+        ],
+        "estimation_seconds": 0.000101583,
+        "reference_estimate": 1317739.8449186967,
+        "reference_verified": true
+      },
+      {
+        "index": 51,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\"",
+        "truth": 751725.0,
+        "estimate": 742469.3822334905,
+        "qerror": 1.0124659925216941,
+        "estimation_timings": [
+          0.00010266700000000001,
+          8.1709e-05,
+          8.075000000000001e-05,
+          8.2e-05,
+          8.1209e-05,
+          8.0667e-05,
+          9.4166e-05
+        ],
+        "estimation_seconds": 8.1709e-05,
+        "reference_estimate": 742469.3822334905,
+        "reference_verified": true
+      },
+      {
+        "index": 52,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 2996.0,
+        "estimate": 1981.304077069403,
+        "qerror": 1.5121353832933404,
+        "estimation_timings": [
+          0.000127167,
+          0.00011762500000000001,
+          0.000115,
+          0.00010766700000000001,
+          9.929200000000001e-05,
+          0.00011012500000000001,
+          0.00010433400000000001
+        ],
+        "estimation_seconds": 0.00011012500000000001,
+        "reference_estimate": 1981.3040770694029,
+        "reference_verified": true
+      },
+      {
+        "index": 53,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 1741.0,
+        "estimate": 1701.7870949137364,
+        "qerror": 1.0230421920600188,
+        "estimation_timings": [
+          0.00010770900000000001,
+          0.00011070800000000001,
+          9.9417e-05,
+          9.704200000000001e-05,
+          0.00014683300000000002,
+          0.000136083,
+          0.000116083
+        ],
+        "estimation_seconds": 0.00011070800000000001,
+        "reference_estimate": 1701.7870949137364,
+        "reference_verified": true
+      },
+      {
+        "index": 54,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" > 1950.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 4789.0,
+        "estimate": 3756.009147858458,
+        "qerror": 1.2750235187074868,
+        "estimation_timings": [
+          0.000102583,
+          0.00010104200000000001,
+          9.975000000000001e-05,
+          9.9375e-05,
+          9.95e-05,
+          0.00010412500000000001,
+          0.00014225000000000002
+        ],
+        "estimation_seconds": 0.00010104200000000001,
+        "reference_estimate": 3756.009147858458,
+        "reference_verified": true
+      },
+      {
+        "index": 55,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2008.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 59353.0,
+        "estimate": 66170.89024635704,
+        "qerror": 1.114870187629219,
+        "estimation_timings": [
+          0.00012241700000000002,
+          0.000116458,
+          0.000115167,
+          0.000113584,
+          0.00011237500000000001,
+          0.000126333,
+          0.000113375
+        ],
+        "estimation_seconds": 0.000115167,
+        "reference_estimate": 66170.89024635704,
+        "reference_verified": true
+      },
+      {
+        "index": 56,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2009.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 36967.0,
+        "estimate": 56924.297638627766,
+        "qerror": 1.539867926491946,
+        "estimation_timings": [
+          0.00011220800000000001,
+          0.000123625,
+          0.00012954200000000001,
+          0.00011908300000000001,
+          0.00012137500000000001,
+          0.000151334,
+          0.00011841600000000001
+        ],
+        "estimation_seconds": 0.00012137500000000001,
+        "reference_estimate": 56924.297638627766,
+        "reference_verified": true
+      },
+      {
+        "index": 57,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 12827780.0,
+        "estimate": 12771220.913113028,
+        "qerror": 1.0044286358580563,
+        "estimation_timings": [
+          0.00012,
+          0.00011637500000000001,
+          0.00011295800000000001,
+          0.00012195800000000001,
+          0.00011654100000000001,
+          0.00011137500000000001,
+          0.00012287500000000002
+        ],
+        "estimation_seconds": 0.00011654100000000001,
+        "reference_estimate": 12771220.91311303,
+        "reference_verified": true
+      },
+      {
+        "index": 58,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_id\" = 22956.0 AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 0.0,
+        "estimate": 48.6728550480257,
+        "qerror": 48.6728550480257,
+        "estimation_timings": [
+          0.00010820900000000001,
+          0.000104708,
+          0.00010108300000000001,
+          0.000106458,
+          9.287500000000001e-05,
+          0.000104708,
+          9.400000000000001e-05
+        ],
+        "estimation_seconds": 0.000104708,
+        "reference_estimate": 48.6728550480257,
+        "reference_verified": true
+      },
+      {
+        "index": 59,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 67370574.0,
+        "estimate": 61701079.61582325,
+        "qerror": 1.0918864697259334,
+        "estimation_timings": [
+          0.00015875,
+          0.00012979200000000002,
+          0.000145,
+          0.000143917,
+          0.000130875,
+          0.00012370800000000002,
+          0.000133291
+        ],
+        "estimation_seconds": 0.000133291,
+        "reference_estimate": 61701079.61582325,
+        "reference_verified": true
+      },
+      {
+        "index": 60,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 4401435.0,
+        "estimate": 4379750.111202674,
+        "qerror": 1.004951170328613,
+        "estimation_timings": [
+          0.000131459,
+          0.000135541,
+          0.000125083,
+          0.000118666,
+          0.000118542,
+          0.00011812500000000001,
+          0.000132583
+        ],
+        "estimation_seconds": 0.000125083,
+        "reference_estimate": 4379750.111202675,
+        "reference_verified": true
+      },
+      {
+        "index": 61,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 264392.0,
+        "estimate": 304584.6057539422,
+        "qerror": 1.1520189935926284,
+        "estimation_timings": [
+          0.00011045900000000001,
+          0.000113541,
+          0.000122667,
+          0.000110167,
+          0.00010825,
+          0.000114209,
+          0.000120625
+        ],
+        "estimation_seconds": 0.000113541,
+        "reference_estimate": 304584.60575394233,
+        "reference_verified": true
+      },
+      {
+        "index": 62,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2000.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 724212.0,
+        "estimate": 718084.2366274113,
+        "qerror": 1.0085334882177175,
+        "estimation_timings": [
+          0.00010875,
+          0.00010558400000000001,
+          0.000103875,
+          0.00010120900000000001,
+          0.00010216600000000001,
+          0.000101292,
+          0.000100208
+        ],
+        "estimation_seconds": 0.00010216600000000001,
+        "reference_estimate": 718084.2366274114,
+        "reference_verified": true
+      },
+      {
+        "index": 63,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"cast_info\" AS a1, \"movie_keyword\" AS a2, \"movie_info_idx\" AS a3 WHERE a0.\"production_year\" > 2005.0 AND a0.\"kind_id\" = 1.0 AND a1.\"movie_id\"=a0.\"id\" AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"info_type_id\" = 101.0",
+        "truth": 442049.0,
+        "estimate": 428232.643622196,
+        "qerror": 1.0322636692544938,
+        "estimation_timings": [
+          0.00010275,
+          0.0001055,
+          0.00010175,
+          0.000100209,
+          0.000101166,
+          0.000100792,
+          9.9708e-05
+        ],
+        "estimation_seconds": 0.000101166,
+        "reference_estimate": 428232.6436221959,
+        "reference_verified": true
+      },
+      {
+        "index": 64,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_keyword\" AS a1, \"movie_companies\" AS a2, \"movie_info\" AS a3 WHERE a0.\"production_year\" = 1998.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"keyword_id\" = 398.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"company_type_id\" = 2.0 AND a3.\"movie_id\"=a0.\"id\"",
+        "truth": 43.0,
+        "estimate": 284.9868487386598,
+        "qerror": 6.627601133457204,
+        "estimation_timings": [
+          8.045900000000001e-05,
+          8.0875e-05,
+          8.541600000000001e-05,
+          7.6542e-05,
+          7.5542e-05,
+          7.658300000000001e-05,
+          7.6166e-05
+        ],
+        "estimation_seconds": 7.658300000000001e-05,
+        "reference_estimate": 284.9868487386598,
+        "reference_verified": true
+      },
+      {
+        "index": 65,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 224470.0,
+        "estimate": 257959.03049785277,
+        "qerror": 1.1491915645647648,
+        "estimation_timings": [
+          0.000138125,
+          0.000148583,
+          0.00012154100000000001,
+          0.000120291,
+          0.00012070800000000001,
+          0.00013475,
+          0.00013404200000000002
+        ],
+        "estimation_seconds": 0.00013404200000000002,
+        "reference_estimate": 257959.03049785283,
+        "reference_verified": true
+      },
+      {
+        "index": 66,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"movie_keyword\" AS a3, \"movie_companies\" AS a4 WHERE a0.\"production_year\" > 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 8.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 101.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 106992.0,
+        "estimate": 111245.07961708766,
+        "qerror": 1.0397513797021054,
+        "estimation_timings": [
+          0.00012170900000000001,
+          0.00013208300000000002,
+          0.00013175,
+          0.00011733300000000001,
+          0.00011720900000000001,
+          0.00012358400000000001,
+          0.000116916
+        ],
+        "estimation_seconds": 0.00012170900000000001,
+        "reference_estimate": 111245.07961708767,
+        "reference_verified": true
+      },
+      {
+        "index": 67,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2010.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+        "truth": 12.0,
+        "estimate": 0.0,
+        "qerror": 12.0,
+        "estimation_timings": [
+          0.000120916,
+          0.00012450000000000002,
+          0.000113083,
+          0.00012254100000000002,
+          0.00011300000000000001,
+          0.000122833,
+          0.00011020800000000001
+        ],
+        "estimation_seconds": 0.000120916,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 68,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_companies\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a0.\"production_year\" < 2005.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 16.0 AND a2.\"movie_id\"=a0.\"id\" AND a3.\"movie_id\"=a0.\"id\" AND a3.\"role_id\" = 2.0 AND a4.\"movie_id\"=a0.\"id\" AND a4.\"keyword_id\" = 7084.0",
+        "truth": 12.0,
+        "estimate": 0.0,
+        "qerror": 12.0,
+        "estimation_timings": [
+          0.00012837500000000002,
+          0.00011025000000000001,
+          0.000114667,
+          0.00010137500000000001,
+          0.000105375,
+          0.00010433400000000001,
+          0.000102459
+        ],
+        "estimation_seconds": 0.000105375,
+        "reference_estimate": 0.0,
+        "reference_verified": true
+      },
+      {
+        "index": 69,
+        "sql": "SELECT COUNT(*) FROM \"title\" AS a0, \"movie_info\" AS a1, \"movie_info_idx\" AS a2, \"cast_info\" AS a3, \"movie_keyword\" AS a4 WHERE a0.\"production_year\" > 2000.0 AND a1.\"movie_id\"=a0.\"id\" AND a1.\"info_type_id\" = 3.0 AND a2.\"movie_id\"=a0.\"id\" AND a2.\"info_type_id\" = 100.0 AND a3.\"movie_id\"=a0.\"id\" AND a4.\"movie_id\"=a0.\"id\"",
+        "truth": 2262348.0,
+        "estimate": 2583357.0591335413,
+        "qerror": 1.1418919897087192,
+        "estimation_timings": [
+          0.0001275,
+          0.000124416,
+          0.000122208,
+          0.00012200000000000001,
+          0.000121792,
+          0.0001295,
+          0.00012100000000000001
+        ],
+        "estimation_seconds": 0.000122208,
+        "reference_estimate": 2583357.0591335422,
+        "reference_verified": true
+      }
+    ]
+  },
+  "metrics": {
+    "conditional": {
+      "build_seconds": 0.13422575,
+      "state_bytes": 1648856,
+      "state_mib": 1.5724716186523438,
+      "mean_ce_ms": 0.011410757142857143,
+      "q_mean": 1.5528220834891786,
+      "q_median": 1.0339214935814547,
+      "q_p95": 1.8496857947752041,
+      "q_p99": 12.160770005470031,
+      "rows_per_table": 8192,
+      "actual_sample_rows": {
+        "cast_info": 8192,
+        "movie_companies": 8192,
+        "movie_info": 8192,
+        "movie_info_idx": 8192,
+        "movie_keyword": 8192,
+        "title": 8192
+      }
+    },
+    "block": {
+      "build_seconds": 0.116746792,
+      "state_bytes": 1494946,
+      "state_mib": 1.4256916046142578,
+      "mean_ce_ms": 0.08266367142857144,
+      "q_mean": 1.9209310478791726,
+      "q_median": 1.0627618043212885,
+      "q_p95": 7.624079636661223,
+      "q_p99": 16.243673914855023,
+      "rows_per_table": 8192,
+      "actual_sample_rows": {
+        "cast_info": 8192,
+        "movie_companies": 8192,
+        "movie_info": 8192,
+        "movie_info_idx": 8192,
+        "movie_keyword": 8192,
+        "title": 8192
+      }
+    },
+    "block_matched": {
+      "build_seconds": 0.11875774900000001,
+      "state_bytes": 1648534,
+      "state_mib": 1.572164535522461,
+      "mean_ce_ms": 0.09071244285714286,
+      "q_mean": 2.1532711427039395,
+      "q_median": 1.0357115603700329,
+      "q_p95": 4.338121190322823,
+      "q_p99": 23.36858506488805,
+      "rows_per_table": 9084,
+      "actual_sample_rows": {
+        "cast_info": 9084,
+        "movie_companies": 9084,
+        "movie_info": 9084,
+        "movie_info_idx": 9084,
+        "movie_keyword": 9084,
+        "title": 9084
+      }
+    }
+  },
+  "same_partitions_verified": true
+}

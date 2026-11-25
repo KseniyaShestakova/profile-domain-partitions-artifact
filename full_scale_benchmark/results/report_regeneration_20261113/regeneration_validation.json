@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "stages": [
+    {
+      "name": "contracts",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/full_scale_benchmark/reproduction/test_reproduction.py"
+      ]
+    },
+    {
+      "name": "rerun_plan",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/full_scale_benchmark/reproduction/reproduce.py",
+        "--config",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/config.json",
+        "plan",
+        "--output",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/unused_measurements",
+        "--save",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/rerun_plan.json"
+      ]
+    },
+    {
+      "name": "price_parity",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/full_scale_benchmark/reproduction/audit_price_shared_parity.py",
+        "--config",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/config.json"
+      ]
+    },
+    {
+      "name": "price_report",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/full_scale_benchmark/reproduction/report_price_shared_duckdb.py",
+        "--config",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/config.json"
+      ]
+    },
+    {
+      "name": "tables",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/full_scale_benchmark/reproduction/write_conditional_paper.py",
+        "--config",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/config.json"
+      ]
+    },
+    {
+      "name": "partition_report",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/full_scale_benchmark/report_partition_ablation.py",
+        "--input",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/partition_reference",
+        "--tex",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/paper/block_point_partition_ablation.tex"
+      ]
+    },
+    {
+      "name": "certificate_verify",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/certification_study/verify.py",
+        "--input",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/certificates"
+      ]
+    },
+    {
+      "name": "certificate_report",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/certification_study/report.py",
+        "--input",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/certificates",
+        "--tex-output",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/paper/block_point_error_experiments.tex"
+      ]
+    },
+    {
+      "name": "eigen_report",
+      "exit_code": 0,
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "/artifact/cpp/tools/summarize_eigen_full.py",
+        "--input",
+        "/artifact/cpp/benchmarks/eigen_full",
+        "--output",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/eigen_report.md"
+      ]
+    },
+    {
+      "name": "compile",
+      "exit_code": 0,
+      "command": [
+        "/artifact/tmp/pdfs/tectonic",
+        "--keep-logs",
+        "-o",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/paper",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/paper/block_point_estimation.tex"
+      ]
+    },
+    {
+      "name": "validate",
+      "exit_code": 0,
+      "command": [
+        "/artifact-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/artifact/full_scale_benchmark/reproduction/verify_cc_writeup.py",
+        "--config",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/config.json"
+      ]
+    },
+    {
+      "name": "pdf_equivalence",
+      "exit_code": 0,
+      "command": [
+        "/artifact-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "from pypdf import PdfReader\nimport json,re,sys\na,b=[PdfReader(p) for p in sys.argv[1:]]\ndef text(r):return re.sub(r'\\s+','', ''.join(p.extract_text() or '' for p in r.pages))\nassert len(a.pages)==len(b.pages),'Changed page count'\nassert text(a)==text(b),'Regenerated PDF text differs from published PDF'\nprint(json.dumps(dict(pages=len(a.pages),published_and_regenerated_pdf_text_identical=True)))\n",
+        "/artifact/output/pdf/block_point_estimation.pdf",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/paper/block_point_estimation.pdf"
+      ]
+    },
+    {
+      "name": "render_all_pages",
+      "exit_code": 0,
+      "command": [
+        "/artifact-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/pdftoppm",
+        "-scale-to",
+        "1100",
+        "-png",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/paper/block_point_estimation.pdf",
+        "/artifact/full_scale_benchmark/results/report_regeneration_20261113/report/qa/full-report"
+      ]
+    }
+  ],
+  "source_records": 75,
+  "original_selection_sha256": "ad973be4da9f766fd7cd0ef913f54ebc4caa853671086177a8f2ca5dc112c2c3",
+  "timeout_seconds": 300,
+  "timeout_retries": false,
+  "selected_rerun_commands_verified": 75,
+  "all_metrics_and_ratios_preserved": true,
+  "all_variant_speedup_summaries": 225,
+  "latex_table_rows_unchanged": 516,
+  "pages": 64,
+  "published_and_regenerated_pdf_text_identical": true,
+  "visual_qa": "passed",
+  "pdf": "full_scale_benchmark/results/report_regeneration_20261113/report/paper/block_point_estimation.pdf",
+  "isolated_config": "full_scale_benchmark/results/report_regeneration_20261113/config.json",
+  "published_pdf_sha256": "ac4a350fc123f789fcee914dfba0c709d9751951025b99d7497d6b8498be6dc0",
+  "regenerated_pdf_sha256": "4ee749f2debeb11bb5691fdbbe5982cdc198fbd851695decfab54caf5cfd2cdb",
+  "protected_inputs_checked": 192,
+  "published_inputs_unchanged": true,
+  "changed_inputs": [],
+  "rendered_pages": 64,
+  "unit_contracts_passed": 8,
+  "visual_review": "visual_review.json",
+  "detailed_visual_pages": [
+    33,
+    34,
+    37,
+    38,
+    42,
+    44,
+    46,
+    50
+  ],
+  "reviewed_render_hashes_match": true,
+  "reported_measurements_changed": false,
+  "censoring_policy_changed": false
+}

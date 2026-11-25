@@ -1,0 +1,704 @@
+{
+  "dataset": "imdb_1pct",
+  "relationships": [
+    [
+      "movie_keyword",
+      "movie_id",
+      "title",
+      "id"
+    ],
+    [
+      "cast_info",
+      "movie_id",
+      "title",
+      "id"
+    ],
+    [
+      "movie_companies",
+      "movie_id",
+      "title",
+      "id"
+    ],
+    [
+      "movie_info_idx",
+      "movie_id",
+      "title",
+      "id"
+    ],
+    [
+      "movie_info",
+      "movie_id",
+      "title",
+      "id"
+    ]
+  ],
+  "columns": {
+    "movie_keyword": [
+      "movie_id",
+      "keyword_id"
+    ],
+    "cast_info": [
+      "movie_id",
+      "role_id"
+    ],
+    "title": [
+      "id",
+      "kind_id",
+      "production_year"
+    ],
+    "movie_companies": [
+      "movie_id",
+      "company_id",
+      "company_type_id"
+    ],
+    "movie_info_idx": [
+      "movie_id",
+      "info_type_id"
+    ],
+    "movie_info": [
+      "movie_id",
+      "info_type_id"
+    ]
+  },
+  "table_rows": {
+    "movie_keyword": 43946,
+    "cast_info": 357578,
+    "title": 25282,
+    "movie_companies": 25948,
+    "movie_info_idx": 13745,
+    "movie_info": 146968
+  },
+  "category_encoding": {},
+  "queries": [
+    {
+      "query": 0,
+      "template": "job_light_0",
+      "sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2;",
+      "truth": 4.0,
+      "exact_seconds": 0.00441108200175222,
+      "native_estimate": 1175.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 1,
+      "template": "job_light_1",
+      "sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=113 AND mc.company_type_id=2 AND t.production_year>2005 AND t.production_year<2010;",
+      "truth": 0.0,
+      "exact_seconds": 0.002496616005373653,
+      "native_estimate": 235.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=113 AND mc.company_type_id=2 AND t.production_year>2005 AND t.production_year<2010;"
+    },
+    {
+      "query": 2,
+      "template": "job_light_2",
+      "sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2 AND t.production_year>2010;",
+      "truth": 0.0,
+      "exact_seconds": 0.002182320997235365,
+      "native_estimate": 235.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=112 AND mc.company_type_id=2 AND t.production_year>2010;"
+    },
+    {
+      "query": 3,
+      "template": "job_light_3",
+      "sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=113 AND mc.company_type_id=2 AND t.production_year>2000;",
+      "truth": 0.0,
+      "exact_seconds": 0.0023555220031994395,
+      "native_estimate": 235.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_info_idx mi_idx WHERE t.id=mc.movie_id AND t.id=mi_idx.movie_id AND mi_idx.info_type_id=113 AND mc.company_type_id=2 AND t.production_year>2000;"
+    },
+    {
+      "query": 4,
+      "template": "job_light_4",
+      "sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_keyword mk WHERE t.id=mc.movie_id AND t.id=mk.movie_id AND mk.keyword_id=117;",
+      "truth": 1530.0,
+      "exact_seconds": 0.003120254994428251,
+      "native_estimate": 3.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_companies mc,title t,movie_keyword mk WHERE t.id=mc.movie_id AND t.id=mk.movie_id AND mk.keyword_id=117;"
+    },
+    {
+      "query": 5,
+      "template": "job_light_5",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>2005;",
+      "truth": 540938.0,
+      "exact_seconds": 0.004565483999613207,
+      "native_estimate": 25544.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>2005;"
+    },
+    {
+      "query": 6,
+      "template": "job_light_6",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>2010;",
+      "truth": 126452.0,
+      "exact_seconds": 0.004243859999405686,
+      "native_estimate": 25544.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>2010;"
+    },
+    {
+      "query": 7,
+      "template": "job_light_7",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>1990;",
+      "truth": 1385376.0,
+      "exact_seconds": 0.005108514000312425,
+      "native_estimate": 25544.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.production_year>1990;"
+    },
+    {
+      "query": 8,
+      "template": "job_light_8",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>2005 AND mi_idx.info_type_id=101;",
+      "truth": 8190.0,
+      "exact_seconds": 0.0029041689995210618,
+      "native_estimate": 796.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>2005 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 9,
+      "template": "job_light_9",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>2010 AND mi_idx.info_type_id=101;",
+      "truth": 1669.0,
+      "exact_seconds": 0.003331073996378109,
+      "native_estimate": 796.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>2010 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 10,
+      "template": "job_light_10",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>1990 AND mi_idx.info_type_id=101;",
+      "truth": 19733.0,
+      "exact_seconds": 0.0030442409988609143,
+      "native_estimate": 796.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi_idx.movie_id AND t.id=mk.movie_id AND t.production_year>1990 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 11,
+      "template": "job_light_11",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND mc.company_type_id=2;",
+      "truth": 58157.0,
+      "exact_seconds": 0.005167053001059685,
+      "native_estimate": 7541.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 12,
+      "template": "job_light_12",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>2010 AND mc.company_type_id=2;",
+      "truth": 20245.0,
+      "exact_seconds": 0.0043067949955002405,
+      "native_estimate": 7541.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>2010 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 13,
+      "template": "job_light_13",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>1990 AND mc.company_type_id=2;",
+      "truth": 126333.0,
+      "exact_seconds": 0.005698293003661092,
+      "native_estimate": 7541.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.production_year>1990 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 14,
+      "template": "job_light_14",
+      "sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2010 AND mk.keyword_id=8200;",
+      "truth": 0.0,
+      "exact_seconds": 0.0067367590017965995,
+      "native_estimate": 8.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2010 AND mk.keyword_id=8200;"
+    },
+    {
+      "query": 15,
+      "template": "job_light_15",
+      "sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2014;",
+      "truth": 90.0,
+      "exact_seconds": 0.006285799994657282,
+      "native_estimate": 62150.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2014;"
+    },
+    {
+      "query": 16,
+      "template": "job_light_16",
+      "sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2014 AND mk.keyword_id=8200;",
+      "truth": 0.0,
+      "exact_seconds": 0.006061460000637453,
+      "native_estimate": 8.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2014 AND mk.keyword_id=8200;"
+    },
+    {
+      "query": 17,
+      "template": "job_light_17",
+      "sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000 AND mk.keyword_id=8200;",
+      "truth": 0.0,
+      "exact_seconds": 0.00594056900445139,
+      "native_estimate": 8.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000 AND mk.keyword_id=8200;"
+    },
+    {
+      "query": 18,
+      "template": "job_light_18",
+      "sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000;",
+      "truth": 1050004.0,
+      "exact_seconds": 0.007243422995088622,
+      "native_estimate": 62150.0,
+      "encoded_sql": "SELECT COUNT(*) FROM movie_keyword mk,title t,cast_info ci WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000;"
+    },
+    {
+      "query": 19,
+      "template": "job_light_19",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<1995;",
+      "truth": 46893.0,
+      "exact_seconds": 0.005304238999087829,
+      "native_estimate": 71509.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<1995;"
+    },
+    {
+      "query": 20,
+      "template": "job_light_20",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<1984;",
+      "truth": 6474.0,
+      "exact_seconds": 0.004679356999986339,
+      "native_estimate": 71509.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<1984;"
+    },
+    {
+      "query": 21,
+      "template": "job_light_21",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<2010;",
+      "truth": 212305.0,
+      "exact_seconds": 0.00588492499809945,
+      "native_estimate": 71509.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t WHERE t.id=ci.movie_id AND t.production_year>1980 AND t.production_year<2010;"
+    },
+    {
+      "query": 22,
+      "template": "job_light_22",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=2;",
+      "truth": 126630.0,
+      "exact_seconds": 0.004749914005515166,
+      "native_estimate": 15291.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=2;"
+    },
+    {
+      "query": 23,
+      "template": "job_light_23",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=4;",
+      "truth": 43185.0,
+      "exact_seconds": 0.004299754000385292,
+      "native_estimate": 15291.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=4;"
+    },
+    {
+      "query": 24,
+      "template": "job_light_24",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=7;",
+      "truth": 7611.0,
+      "exact_seconds": 0.0032987149970722385,
+      "native_estimate": 15291.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND ci.role_id=7;"
+    },
+    {
+      "query": 25,
+      "template": "job_light_25",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND t.production_year<2015 AND ci.role_id=2;",
+      "truth": 44398.0,
+      "exact_seconds": 0.0042875660001300275,
+      "native_estimate": 3058.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND t.production_year<2015 AND ci.role_id=2;"
+    },
+    {
+      "query": 26,
+      "template": "job_light_26",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND t.production_year>2007 AND t.production_year<2010 AND ci.role_id=2;",
+      "truth": 10797.0,
+      "exact_seconds": 0.0034262070039403625,
+      "native_estimate": 3058.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mc.movie_id AND t.production_year>2007 AND t.production_year<2010 AND ci.role_id=2;"
+    },
+    {
+      "query": 27,
+      "template": "job_light_27",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_companies mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>2005 AND ci.role_id=1;",
+      "truth": 82297.0,
+      "exact_seconds": 0.004723703001218382,
+      "native_estimate": 3058.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_companies mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>2005 AND ci.role_id=1;"
+    },
+    {
+      "query": 28,
+      "template": "job_light_28",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_companies mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>2010 AND ci.role_id=1;",
+      "truth": 30727.0,
+      "exact_seconds": 0.003936697001336142,
+      "native_estimate": 3058.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_companies mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>2010 AND ci.role_id=1;"
+    },
+    {
+      "query": 29,
+      "template": "job_light_29",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_companies mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>1990;",
+      "truth": 553690.0,
+      "exact_seconds": 0.007170583005063236,
+      "native_estimate": 36696.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_companies mc WHERE t.id=mc.movie_id AND t.id=ci.movie_id AND t.production_year>1990;"
+    },
+    {
+      "query": 30,
+      "template": "job_light_30",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2000;",
+      "truth": 89.0,
+      "exact_seconds": 0.0026976590015692636,
+      "native_estimate": 0.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2000;"
+    },
+    {
+      "query": 31,
+      "template": "job_light_31",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2;",
+      "truth": 147.0,
+      "exact_seconds": 0.0024013209986151196,
+      "native_estimate": 1.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 32,
+      "template": "job_light_32",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.production_year>1950;",
+      "truth": 295315.0,
+      "exact_seconds": 0.0035126069997204468,
+      "native_estimate": 4510.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.production_year>1950;"
+    },
+    {
+      "query": 33,
+      "template": "job_light_33",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2005 AND t.production_year<2008 AND mc.company_type_id=2;",
+      "truth": 726.0,
+      "exact_seconds": 0.003863895995891653,
+      "native_estimate": 20.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2005 AND t.production_year<2008 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 34,
+      "template": "job_light_34",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=113 AND mi.info_type_id=105;",
+      "truth": 0.0,
+      "exact_seconds": 0.0028551159994094633,
+      "native_estimate": 204.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=113 AND mi.info_type_id=105;"
+    },
+    {
+      "query": 35,
+      "template": "job_light_35",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2000 AND t.production_year<2010 AND mc.company_type_id=2;",
+      "truth": 3106.0,
+      "exact_seconds": 0.004720478005765472,
+      "native_estimate": 20.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND mi_idx.info_type_id=101 AND mi.info_type_id=3 AND t.production_year>2000 AND t.production_year<2010 AND mc.company_type_id=2;"
+    },
+    {
+      "query": 36,
+      "template": "job_light_36",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_info_idx mi_idx WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=mi_idx.movie_id AND t.kind_id=1 AND mc.company_type_id=2 AND mi_idx.info_type_id=101 AND mi.info_type_id=16;",
+      "truth": 19218.0,
+      "exact_seconds": 0.007615203998284414,
+      "native_estimate": 17.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_info_idx mi_idx WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=mi_idx.movie_id AND t.kind_id=1 AND mc.company_type_id=2 AND mi_idx.info_type_id=101 AND mi.info_type_id=16;"
+    },
+    {
+      "query": 37,
+      "template": "job_light_37",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2010 AND t.kind_id=1 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 1329.0,
+      "exact_seconds": 0.003924056996766012,
+      "native_estimate": 57.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2010 AND t.kind_id=1 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 38,
+      "template": "job_light_38",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.kind_id=1 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 28823.0,
+      "exact_seconds": 0.003919661001418717,
+      "native_estimate": 57.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.kind_id=1 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 39,
+      "template": "job_light_39",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2005 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 8739.0,
+      "exact_seconds": 0.004109137000341434,
+      "native_estimate": 69.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2005 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 40,
+      "template": "job_light_40",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>2000;",
+      "truth": 4674393.0,
+      "exact_seconds": 0.005325490994437132,
+      "native_estimate": 391.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>2000;"
+    },
+    {
+      "query": 41,
+      "template": "job_light_41",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2010;",
+      "truth": 1831451.0,
+      "exact_seconds": 0.004585114998917561,
+      "native_estimate": 391.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2010;"
+    },
+    {
+      "query": 42,
+      "template": "job_light_42",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>1990;",
+      "truth": 5527551.0,
+      "exact_seconds": 0.004933540003548842,
+      "native_estimate": 391.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mi.info_type_id=16 AND t.production_year>1990;"
+    },
+    {
+      "query": 43,
+      "template": "job_light_43",
+      "sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_keyword mk,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=117;",
+      "truth": 89480.0,
+      "exact_seconds": 0.007839432000764646,
+      "native_estimate": 43.0,
+      "encoded_sql": "SELECT COUNT(*) FROM cast_info ci,title t,movie_keyword mk,movie_companies mc WHERE t.id=ci.movie_id AND t.id=mk.movie_id AND t.id=mc.movie_id AND mk.keyword_id=117;"
+    },
+    {
+      "query": 44,
+      "template": "job_light_44",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=105 AND mi_idx.info_type_id=100;",
+      "truth": 18299.0,
+      "exact_seconds": 0.007357176000368781,
+      "native_estimate": 2811.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=105 AND mi_idx.info_type_id=100;"
+    },
+    {
+      "query": 45,
+      "template": "job_light_45",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=101 AND t.production_year>2008 AND t.production_year<2014;",
+      "truth": 29171.0,
+      "exact_seconds": 0.007162611000239849,
+      "native_estimate": 562.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=101 AND t.production_year>2008 AND t.production_year<2014;"
+    },
+    {
+      "query": 46,
+      "template": "job_light_46",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100;",
+      "truth": 161262.0,
+      "exact_seconds": 0.008424264000495896,
+      "native_estimate": 2811.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100;"
+    },
+    {
+      "query": 47,
+      "template": "job_light_47",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2009;",
+      "truth": 196015.0,
+      "exact_seconds": 0.005903372999455314,
+      "native_estimate": 265.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2005 AND t.production_year<2009;"
+    },
+    {
+      "query": 48,
+      "template": "job_light_48",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16;",
+      "truth": 1104794.0,
+      "exact_seconds": 0.006669117996352725,
+      "native_estimate": 1327.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16;"
+    },
+    {
+      "query": 49,
+      "template": "job_light_49",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000;",
+      "truth": 766612.0,
+      "exact_seconds": 0.006448604995966889,
+      "native_estimate": 265.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000;"
+    },
+    {
+      "query": 50,
+      "template": "job_light_50",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>1950 AND t.kind_id=1;",
+      "truth": 1323485.0,
+      "exact_seconds": 0.008298965003632475,
+      "native_estimate": 51800.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>1950 AND t.kind_id=1;"
+    },
+    {
+      "query": 51,
+      "template": "job_light_51",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000 AND t.kind_id=1;",
+      "truth": 751725.0,
+      "exact_seconds": 0.007820813996659126,
+      "native_estimate": 51800.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.production_year>2000 AND t.kind_id=1;"
+    },
+    {
+      "query": 52,
+      "template": "job_light_52",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2000;",
+      "truth": 2996.0,
+      "exact_seconds": 0.0053092960006324574,
+      "native_estimate": 1.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2000;"
+    },
+    {
+      "query": 53,
+      "template": "job_light_53",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>2000 AND t.production_year<2010;",
+      "truth": 1741.0,
+      "exact_seconds": 0.005332813001587056,
+      "native_estimate": 1.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>2000 AND t.production_year<2010;"
+    },
+    {
+      "query": 54,
+      "template": "job_light_54",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2010;",
+      "truth": 4789.0,
+      "exact_seconds": 0.005536168006074149,
+      "native_estimate": 1.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year>1950 AND t.production_year<2010;"
+    },
+    {
+      "query": 55,
+      "template": "job_light_55",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2008 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 59353.0,
+      "exact_seconds": 0.005438361993583385,
+      "native_estimate": 70.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2008 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 56,
+      "template": "job_light_56",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2009 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 36967.0,
+      "exact_seconds": 0.004962674000125844,
+      "native_estimate": 70.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2009 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 57,
+      "template": "job_light_57",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2010;",
+      "truth": 12827780.0,
+      "exact_seconds": 0.006482866992882919,
+      "native_estimate": 461.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2010;"
+    },
+    {
+      "query": 58,
+      "template": "job_light_58",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2010 AND mc.company_id=22956;",
+      "truth": 0.0,
+      "exact_seconds": 0.005676069005858153,
+      "native_estimate": 0.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2010 AND mc.company_id=22956;"
+    },
+    {
+      "query": 59,
+      "template": "job_light_59",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000;",
+      "truth": 67370574.0,
+      "exact_seconds": 0.006931133000762202,
+      "native_estimate": 461.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000;"
+    },
+    {
+      "query": 60,
+      "template": "job_light_60",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100;",
+      "truth": 4401435.0,
+      "exact_seconds": 0.009481308006797917,
+      "native_estimate": 4887.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100;"
+    },
+    {
+      "query": 61,
+      "template": "job_light_61",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 AND t.production_year>2010;",
+      "truth": 264392.0,
+      "exact_seconds": 0.009112172003369778,
+      "native_estimate": 977.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 AND t.production_year>2010;"
+    },
+    {
+      "query": 62,
+      "template": "job_light_62",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk,movie_info_idx mi_idx WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2000 AND t.kind_id=1 AND mi_idx.info_type_id=101;",
+      "truth": 724212.0,
+      "exact_seconds": 0.007967675999680068,
+      "native_estimate": 9388.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk,movie_info_idx mi_idx WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2000 AND t.kind_id=1 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 63,
+      "template": "job_light_63",
+      "sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk,movie_info_idx mi_idx WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2005 AND t.kind_id=1 AND mi_idx.info_type_id=101;",
+      "truth": 442049.0,
+      "exact_seconds": 0.008024520997423679,
+      "native_estimate": 9388.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,cast_info ci,movie_keyword mk,movie_info_idx mi_idx WHERE t.id=mk.movie_id AND t.id=ci.movie_id AND t.id=mi_idx.movie_id AND t.production_year>2005 AND t.kind_id=1 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 64,
+      "template": "job_light_64",
+      "sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year=1998;",
+      "truth": 43.0,
+      "exact_seconds": 0.005032739994931035,
+      "native_estimate": 0.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_keyword mk,movie_companies mc,movie_info mi WHERE t.id=mk.movie_id AND t.id=mc.movie_id AND t.id=mi.movie_id AND mk.keyword_id=398 AND mc.company_type_id=2 AND t.production_year=1998;"
+    },
+    {
+      "query": 65,
+      "template": "job_light_65",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2000 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 224470.0,
+      "exact_seconds": 0.005404400006227661,
+      "native_estimate": 70.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2000 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 66,
+      "template": "job_light_66",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;",
+      "truth": 106992.0,
+      "exact_seconds": 0.005623971002933104,
+      "native_estimate": 70.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,movie_keyword mk,movie_companies mc WHERE t.id=mi.movie_id AND t.id=mk.movie_id AND t.id=mi_idx.movie_id AND t.id=mc.movie_id AND t.production_year>2005 AND mi.info_type_id=8 AND mi_idx.info_type_id=101;"
+    },
+    {
+      "query": 67,
+      "template": "job_light_67",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2010 AND mk.keyword_id=7084;",
+      "truth": 12.0,
+      "exact_seconds": 0.005694216997653712,
+      "native_estimate": 0.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2010 AND mk.keyword_id=7084;"
+    },
+    {
+      "query": 68,
+      "template": "job_light_68",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2005 AND mk.keyword_id=7084;",
+      "truth": 12.0,
+      "exact_seconds": 0.005825845000799745,
+      "native_estimate": 0.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_companies mc,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mc.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND ci.role_id=2 AND mi.info_type_id=16 AND t.production_year>2000 AND t.production_year<2005 AND mk.keyword_id=7084;"
+    },
+    {
+      "query": 69,
+      "template": "job_light_69",
+      "sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 AND t.production_year>2000;",
+      "truth": 2262348.0,
+      "exact_seconds": 0.009136136999586597,
+      "native_estimate": 977.0,
+      "encoded_sql": "SELECT COUNT(*) FROM title t,movie_info mi,movie_info_idx mi_idx,cast_info ci,movie_keyword mk WHERE t.id=mi.movie_id AND t.id=mi_idx.movie_id AND t.id=ci.movie_id AND t.id=mk.movie_id AND mi.info_type_id=3 AND mi_idx.info_type_id=100 AND t.production_year>2000;"
+    }
+  ]
+}

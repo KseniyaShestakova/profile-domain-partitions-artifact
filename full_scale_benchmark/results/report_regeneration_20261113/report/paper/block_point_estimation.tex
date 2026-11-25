@@ -1,0 +1,1192 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=0.78in,columnsep=0.27in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-2.8ex \@plus -1ex \@minus -.2ex}{1.3ex \@plus .2ex}
+  {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+  {-2.3ex \@plus -1ex \@minus -.2ex}{1ex \@plus .2ex}
+  {\normalfont\normalsize\bfseries\raggedright}}
+\setlength{\@fptop}{0pt}
+\makeatother
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Samp}{\mathcal{S}}
+\newcommand{\qcount}{\operatorname{card}}
+\newcommand{\scope}{\operatorname{scope}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcounter{algorithm}
+\newenvironment{pseudocode}[2]{%
+  \par\addvspace{1.5ex}\noindent\begin{minipage}{\linewidth}
+  \refstepcounter{algorithm}\hrule\vspace{.6ex}
+  \textbf{Algorithm \thealgorithm. #1}\label{#2}\par\vspace{.5ex}
+  \hrule\vspace{.7ex}\small\raggedright
+}{\par\vspace{.7ex}\hrule\end{minipage}\par\addvspace{1ex}}
+\title{Block-Based Point Estimation for Filtered Equijoins:\\Partitions, Conditional Counts, and Weighted Samples}
+\author{Implementation-grounded technical manuscript}
+\date{10 November 2026}
+\begin{document}\raggedbottom
+\maketitle
+\begin{abstract}
+We describe a cardinality estimator for filtered conjunctive queries under SQL
+bag semantics. The synopsis consists of shared partitions of join-key domains,
+distinct-key block sizes, weighted row samples, and optional conditional-count
+summaries. At query time, supported predicates use exact preaggregated local
+counts; other predicates use weighted samples, producing factors over join blocks. Multiplying these factors, applying a domain-size normalization,
+and summing over block assignments yields the estimate. We derive this expression
+from a piecewise-constant approximation of filtered key frequencies and separate
+its approximation error from sampling error. We give deterministic many-to-many
+error certificates, conditional comparisons of partition methods, and a separate
+sampling guarantee. We specify frequency-based and
+profile-based spectral partitions, degree-preserving and heavy-key variants,
+and fixed-budget stratified sampling with either data-derived or workload-derived
+strata. We also describe dense and sparse factor evaluation, exact-key operation, and
+the modular C++ implementation, including optimizations that preserve the
+chosen partitions, samples, and estimator. The account is
+restricted to the mathematics and algorithms used for point estimation; it makes
+no claim of a new general histogram or factorization principle.
+\end{abstract}
+
+\section{Scope and Design}
+The task is to estimate the number of rows produced by an inner equijoin with
+local selection predicates. We focus on \code{COUNT(*)} over the join result,
+including multiplicities. The method has three independent choices: how to
+partition key domains, how to represent filtered local counts, and how to
+evaluate the resulting factor expression. A partitioner produces only a map from keys to blocks; a
+sampler produces rows and inverse-inclusion weights; the inference engine
+consumes these together with optional conditional summaries through a common
+factor interface. This separation allows different partition and local-count
+strategies to share one estimator.
+
+This manuscript describes the working C++20 pipeline: frequency and adjusted
+spectral partitioning, context-profile construction, weighted sampling, and
+specialized dense or general sparse inference. Eigen supplies portable numerical
+kernels. Inputs are encoded in-memory tables and prepared queries; ingestion,
+string dictionaries, and SQL compilation belong to the calling application.
+Section~\ref{sec:error-bounds} states and proves error bounds, including the
+assumptions needed for a spectral-versus-frequency comparison.
+Section~\ref{sec:optimizations} describes execution optimizations;
+Sections~\ref{sec:baseline-experiments} and~\ref{sec:results-discussion}
+report and discuss the multi-baseline experiments;
+Appendix~\ref{sec:implementation} lists the source locations.
+
+\section{Queries, Domains, and Bag Semantics}
+\label{sec:model}
+Let a query contain atoms $A_1,\ldots,A_m$. Atom $A_i$ references a table
+$R_i$, has a local predicate $\phi_i$, and binds a set $V_i$ of equality
+variables to columns. Equality predicates identify variables across atoms;
+attributes used only by local predicates need not become factor dimensions.
+Let $V=\bigcup_i V_i$. We write $d_v=|\{i:v\in V_i\}|$ for the number of
+atoms containing variable $v$.
+
+A base table is a finite collection of \emph{row occurrences}. Two equal rows
+are distinct occurrences for sampling and counting. For an assignment $x_{V_i}$,
+define the filtered key-frequency function
+\begin{equation}
+ f_i(x_{V_i})=
+ \sum_{r\in R_i}\ind[\phi_i(r)]\ind[r[V_i]=x_{V_i}].
+ \label{eq:frequency}
+\end{equation}
+Rows with NULL in a participating equijoin key do not contribute. Local
+predicates contribute only when their SQL truth value is TRUE; FALSE and
+UNKNOWN do not pass a filter. Thus the exact answer is
+\begin{equation}
+ C(Q)=\sum_{x\in\prod_{v\in V}\D_v}\prod_{i=1}^m f_i(x_{V_i}).
+ \label{eq:exact}
+\end{equation}
+The product counts combinations of matching row occurrences, not distinct
+output tuples. A zero-dimensional factor, for an atom with no equality
+variables, is simply its filtered row count. Disconnected components multiply.
+
+Domains are schema-level objects. All columns assigned to one join domain share
+a common encoding and partition. Shared encoding means that equal original
+values receive the same key in every participating column, while distinct values
+remain distinct; independent per-column dictionaries would break joins. Encoding
+preserves identity, whereas the partition groups encoded keys into blocks.
+The domain is the union of their non-NULL
+observed keys; a key need not occur in every column. Distinct query variables
+may use the same domain and map while remaining distinct summation variables.
+Arbitrary unrelated columns are not merged merely because they contain equal
+integers.
+
+We assume one key binding per variable within an atom. Equality between two
+columns of the same atom would first require an appropriate local constraint;
+the current native interface rejects repeated bindings rather than silently
+treating them as independent dimensions. Cross-table inequalities, outer joins,
+and distinct projection are outside this query model. Summing away a variable
+here computes bag cardinality, not duplicate-eliminating projection.
+
+\section{Synopsis and the Block Estimator}
+\label{sec:estimator}
+For each domain $\D$, let
+$\pi:\D\rightarrow\{0,\ldots,K-1\}$ be a fixed partition, with blocks
+$B_b=\pi^{-1}(b)$ and sizes $n_b=|B_b|$. These sizes count \emph{distinct keys},
+not row occurrences, sampled keys, or non-NULL rows. Empty padded blocks, when
+present in a representation, are excluded from mathematical sums.
+
+For a query variable $v$, use its domain's map $\pi_v$ and sizes $n_v(b)$;
+let $\B_v$ be the set of its nonempty block labels.
+Let the exact filtered block count of atom $i$ be
+\begin{equation}
+ F_i(b_{V_i})=
+ \sum_{x_{V_i}:\,\pi(x_{V_i})=b_{V_i}}f_i(x_{V_i}).
+ \label{eq:blockcount}
+\end{equation}
+This is a \emph{joint} count over all bound variables of the atom. We do not
+replace it by a product of one-dimensional marginals or by an unconditional
+count times a global filter selectivity.
+
+The approximation distributes this mass uniformly over the Cartesian key cell:
+\begin{equation}
+ \bar f_i(x_{V_i})=
+ \frac{F_i(\pi(x_{V_i}))}
+ {\prod_{v\in V_i}n_v(\pi_v(x_v))}.
+ \label{eq:smoothing}
+\end{equation}
+This is an average multiplicity and may exceed one. It is not a Bernoulli
+edge probability. It can assign positive mass to key combinations absent from
+the original relation; that is the approximation being made.
+
+Substituting~\eqref{eq:smoothing} into~\eqref{eq:exact} and grouping complete
+assignments by their block labels gives
+\begin{equation}
+ C_\pi(Q)=\sum_{b\in\prod_v\B_v}
+ \left(\prod_i F_i(b_{V_i})\right)
+ \left(\prod_v n_v(b_v)^{1-d_v}\right).
+ \label{eq:point}
+\end{equation}
+There are $\prod_v n_v(b_v)$ concrete assignments in a block cell, whereas
+the product of atom densities divides by
+$\prod_v n_v(b_v)^{d_v}$. Their ratio yields the exponent $1-d_v$.
+Consequently, normalization depends on the \emph{query variable's incidence},
+not the number of textual equality predicates or the degree of a data key.
+
+\paragraph{Examples.}
+For $R(x)\Join S(x)$, a block contributes $F_R(b)F_S(b)/n_b$.
+For an $m$-atom star on one variable it contributes
+$\prod_iF_i(b)/n_b^{m-1}$. A path $R(x)\Join S(x,y)\Join T(y)$ uses
+\begin{equation*}
+ \sum_{a,b}\frac{F_R(a)F_S(a,b)F_T(b)}{n_x(a)n_y(b)}.
+\end{equation*}
+A triangle uses three binary factors and one inverse block-size factor for
+each variable. Nothing in~\eqref{eq:point} assumes a tree or a triangle; the
+same expression applies to arbitrary scopes and cycles.
+
+\paragraph{Exactness and approximation.}
+Singleton partitions recover~\eqref{eq:exact} with exact counts.
+More generally, if every filtered frequency function is constant within every
+participating Cartesian cell, then $C_\pi(Q)=C(Q)$. The converse is unnecessary:
+errors can cancel. Uniformity of unfiltered frequencies alone is insufficient
+when a predicate selects an uneven subset of keys.
+
+A useful two-relation identity explains the partition objectives. In a block
+of $n$ keys, let $r_x$ and $s_x$ be the filtered frequencies. Then
+\begin{equation}
+ \sum_{x\in B}r_xs_x-
+ \frac{(\sum_x r_x)(\sum_x s_x)}{n}
+ =n\operatorname{Cov}_{x\sim\mathrm{Unif}(B)}(r_x,s_x).
+ \label{eq:covariance}
+\end{equation}
+Grouping keys solely by their combined frequency need not preserve this
+covariation. Per-relation degrees and filter-related profiles provide more
+information, but no clustering objective below guarantees optimal query error.
+
+\section{Constructing Domain Partitions}
+\label{sec:partitions}
+Partition construction uses full source statistics and precedes row sampling.
+The preprocessing coordinator caps the requested block budget at the number of
+distinct domain keys. Both strategies use this effective budget $K$ and produce
+nonempty blocks. The lower-level frequency-map interface also permits empty
+padding slots when explicitly requested.
+
+\subsection{Frequency Ordering with Heavy Singletons}
+For the columns $\mathcal{C}_{\D}$ assigned to a domain, define
+\begin{equation}
+ g(x)=\sum_{(R,c)\in\mathcal{C}_{\D}}
+       |\{r\in R:r[c]=x\}|.
+\end{equation}
+Each column contributes its occurrence count; two columns of the same table
+are counted separately if both belong to the domain. This is the meaning of
+the native \code{DomainStatistics::frequencies} map.
+
+Sort keys by decreasing $g$, breaking ties deterministically by key order.
+Reserve $H$ singleton blocks for the first $H$ keys, then split the remaining
+rank sequence into $K-H$ contiguous groups of nearly equal \emph{key count}.
+This is not equidepth grouping by total row mass. The coordinator uses
+$H=\lfloor K/4\rfloor$; the lower-level frequency interface accepts a configurable
+singleton budget. Tail key position $j$, starting at zero, receives label
+$H+\lfloor j(K-H)/(|\D|-H)\rfloor$. A nonempty tail requires a tail block.
+
+\subsection{Per-Key Context and Degree Profiles}
+For each table/column role $j=(R,c)$ in $\mathcal C_{\D}$, collect
+$D_{x,j}=|\{r\in R:r[c]=x\}|$. Each degree coordinate identifies one role,
+including separate roles for different columns of the same table.
+
+For each role $(R,c)$ and each other retained attribute $a$ of $R$, compute
+quantiles at $1/8,\ldots,7/8$ over finite $a$ values in rows with non-NULL $c$,
+\emph{across all keys}. Remove repeated boundary values (coincident quantiles).
+The remaining $q$ boundaries define $q+1$ coarse value ranges and one NULL bin.
+For every key $x$, count rows satisfying $r[c]=x$ into these same bins; equality
+with a boundary belongs to the lower bin. Empty bins remain zero coordinates.
+Thus the boundaries and vector length do not vary with $x$.
+
+Concatenate counts over roles, attributes, and bins into $P_x$. Coordinate
+$\ell$ identifies one such triple, not a quantile level or a key. If role $j$
+has $a_j$ context attributes, then
+\begin{equation*}
+ \sum_\ell P_{x,\ell}=\sum_j a_jD_{x,j}.
+\end{equation*}
+A row contributes once per context attribute, including its NULL bin. Another
+join-key column can be a context attribute. These are marginal histograms, not
+a joint distribution over attributes. If there are no context attributes in the
+entire domain, the coordinator uses $P=D$ as a fallback.
+
+Retained columns are supplied by the caller. Dictionary-coded attributes may
+use the same numerical binning, but dictionary order does not imply SQL lexical
+order. The profiles use double-precision counts and are temporary fitting data.
+
+\subsection{Profile-Based Spectral Clustering}\label{sec:spectral}
+The scalable spectral method forms
+\begin{align}
+ H_{x,j}&=\sqrt{P_{x,j}/\max(1,\sum_\ell P_{x,\ell})},\nonumber\\
+ L_{x,j}&=\log(1+D_{x,j})/s_j,\nonumber\\
+ s_j&=\max\!\left(1,\sqrt{|\D|^{-1}\sum_x\log^2(1+D_{x,j})}\right).
+\end{align}
+Let $n=|\D|$, $d=|\mathcal C_{\D}|$, and let $p$ be the common length of $P_x$.
+Then $H\in\R^{n\times p}$, $L\in\R^{n\times d}$, and
+$X=[H\;L]\in\R^{n\times(p+d)}$, with one row per key. The maximum with 1 avoids
+division by zero for an all-zero context row; otherwise it leaves the integer
+count sum unchanged. Columns are not centered.
+
+\paragraph{Embedding.}
+Write $q=p+d$ and set $r=\min(r_{\mathrm{requested}},q,n)$, with requested rank 16
+by default. Form the Gram matrix $X^\top X\in\R^{q\times q}$ and use Eigen's
+\code{SelfAdjointEigenSolver}. Its leading eigenvectors are the right singular
+vectors of $X$: $X^\top Xv_j=\sigma_j^2v_j$. Retain the $r$ largest-eigenvalue
+vectors in $V_r\in\R^{q\times r}$, choosing each sign so its first
+largest-magnitude coordinate is positive. Form
+\begin{equation}
+ Z=XV_r\in\R^{n\times r},\qquad X\approx U_r\Sigma_rV_r^\top.
+ \label{eq:embedding}
+\end{equation}
+Here $U_r$ is $n\times r$ and $\Sigma_r$ is diagonal $r\times r$; their product
+is $Z$ for exact singular vectors. Each $Z_x$ contains $r$ dot products, one per
+retained direction. $U_r,V_r$ have orthonormal columns; $\Sigma_r$ has rank $r$
+only if all retained singular values are positive. The code caps dimensions,
+not numerical rank, and need not explicitly construct $U_r$ or $\Sigma_r$.
+This classical uncentered truncated-SVD embedding compresses correlated features
+before clustering; it preserves dominant feature structure, not necessarily
+query-relevant distinctions. The projection is fitted on all keys.
+
+\paragraph{Clustering.}
+Optionally append the raw-degree features defined below. Reserve heavy-key
+singletons when enabled; call the remaining keys the tail and the remaining
+cluster count $c$. Select $t=\min(\text{tail size},\max(32768,c))$ evenly spaced
+tail positions for fitting, using frequency order with heavy protection and
+sorted-key order otherwise. Initialize the first center from the first training
+row, then repeatedly select the row farthest from its nearest selected center.
+Near ties use the first row, with relative/absolute tolerance $10^{-10}$.
+
+Run at most 25 Lloyd iterations on this fixed subset: assign each row to its
+nearest center, repair empty clusters, and recompute arithmetic means. Stop if
+the repaired labels stop changing. Keys have equal clustering weight; occurrence
+counts affect features only. Finally assign every tail key to a fitted center,
+repair empty tail clusters, and combine with the protected singleton labels.
+Centers are not refitted on the full tail. Repair moves the last key of a largest
+cluster to each empty label; it enforces nonempty blocks, not a reduction in
+clustering loss. Algorithm~\ref{alg:native-spectral} gives the exact steps.
+Here ``spectral'' means this eigensystem-based embedding followed by clustering.
+
+\subsection{Degree Preservation and Heavy-Key Protection}
+\paragraph{Degree preservation.}
+Define normalized raw degrees
+\begin{equation}
+ A_{x,j}=D_{x,j}/\max\!\left(1,\sqrt{|\D|^{-1}\sum_yD_{y,j}^2}\right).
+\end{equation}
+Cluster $[Z\;A]$ rather than $Z$. Appending $A$ \emph{after} dimensionality
+reduction prevents the low-rank projection from discarding those coordinates.
+It also avoids representing absolute degree differences only through logarithms.
+This is a fixed feature augmentation, not a learned guarantee on join error.
+
+\paragraph{Heavy-key protection.}
+Reserve $H=\lfloor K/4\rfloor$ singleton blocks for the highest combined-frequency
+keys, and cluster only the remaining keys into $K-H$ blocks. The embedding is
+still fitted on all keys. Singletons eliminate within-block averaging for the
+protected keys, but consume blocks otherwise available to the tail. They do
+not guarantee those keys are represented in a uniform row sample. The combined
+variant applies both singleton protection and degree augmentation. For the same
+$K$, protected singleton keys match frequency partitioning, including key-order
+ties; additional singleton tail clusters can differ. Degree preservation defaults
+to enabled and heavy protection to disabled. If every
+key fits in a block, all blocks are singletons.
+
+\paragraph{Memory precision.}
+Profiles, embeddings, and numerical kernels use double precision. Eigenvector
+bases in repeated eigenspaces and roundoff can vary across platforms; sign
+normalization alone does not guarantee bitwise-identical fits. Feature matrices
+and centers need not be retained after producing the key-to-block map.
+
+\section{Sampling Rows with Known Inclusion Probabilities}
+\label{sec:sampling}
+Let $N_i=|R_i|$ be the table row count, including duplicate occurrences, and $M_i\leq N_i$ its retained-row budget. A sampled occurrence $r$ has inclusion probability
+$p_i(r)>0$ and weight $w_i(r)=1/p_i(r)$. The query-time count estimator is
+\begin{equation}
+ \widehat F_i(b)=\sum_{r\in\Samp_i}
+ w_i(r)\ind[\phi_i(r)]\ind[\pi(r[V_i])=b].
+ \label{eq:ht}
+\end{equation}
+This is an inverse-inclusion, or Horvitz--Thompson, total~\cite{ht}.
+NULL key rows are retained if sampled, but are excluded when building a factor
+that joins on that key. The population field is metadata; multiplying by $N_i$
+again after applying the weights would double-scale the estimate.
+
+\subsection{Uniform and Stratified Designs}
+Uniform sampling chooses exactly $M_i$ occurrences without replacement and
+assigns weight $N_i/M_i$. If $N_i\leq$ the configured budget, it retains the full
+table with weight one. Empty tables produce empty samples and zero count factors.
+
+For stratification, partition row occurrences into disjoint strata
+$T_1,\ldots,T_G$, with $N_g=|T_g|$. Choose deterministic allocations $m_g$ with
+\begin{equation}
+ 1\leq m_g\leq N_g,\qquad \sum_gm_g=M_i.
+ \label{eq:allocation}
+\end{equation}
+Within each stratum sample uniformly without replacement. Every retained row
+from $T_g$ has weight $N_g/m_g$. Thus the sum of retained weights equals $N_i$,
+and all source rows have positive inclusion probability. When $G>M_i$, one
+cannot satisfy~\eqref{eq:allocation}; strata must be coarsened or the request
+rejected. Tables are sampled independently in the probabilistic analysis.
+Reusing a seeded generator across sequential table draws is a reproducibility
+mechanism, not coordinated sampling of shared join keys.
+
+\subsection{Two Implemented Allocation Policies}
+C++ supports proportional and capped square-root allocation. The main
+preprocessing coordinator uses square-root allocation by default. The
+proportional option reserves one slot per stratum and allocates
+the remaining slots by available population:
+\begin{equation}
+ a_g=\frac{(M_i-G)(N_g-1)}{N_i-G},\qquad
+ m_g=1+\lfloor a_g\rfloor.
+ \label{eq:nativealloc}
+\end{equation}
+Remaining slots go to the largest fractional remainders, with deterministic
+ties. If $N_i=G$, each stratum has one row: retaining one per stratum is a
+\emph{census}, meaning the entire table is retained with weight one. This policy maintains an exact global budget.
+
+For \emph{capped square-root allocation}, proceed as follows.
+Initialize $m_g=1$. The remaining sample slots are $L=M_i-\sum_gm_g$
+(initially $M_i-G$); capacity $c_g=N_g-m_g$ is the number of additional rows
+available in stratum $g$. The index $h$ below ranges over strata with positive
+capacity. Set
+$a_g=L\sqrt{N_g}/\sum_{h:c_h>0}\sqrt{N_h}$ for active strata. Add
+$\min(c_g,\lfloor a_g\rfloor)$ and repeat after updating capacities. If all
+increments are zero, assign the remaining slots to the largest active $a_g$.
+This policy gives small strata a larger sampling fraction than proportional
+allocation. It is a heuristic, not a claimed variance-optimal allocation for
+all queries.
+
+\subsection{Data-Derived Sampling Strata}
+\paragraph{Block strata.}
+For row $r$, the stratum label is
+$(\pi_{c_1}(r[c_1]),\ldots,\pi_{c_k}(r[c_k]))$, the block IDs of its designated
+join columns in schema order. Rows share a stratum exactly when these tuples
+match, even if their original keys differ. Each observed tuple defines one group. Keeping one row per nonempty stratum protects represented block
+combinations, rather than individual key matches across tables.
+
+\paragraph{Block and attribute strata.}
+Append one non-join attribute category to the block tuple. Choose the attribute
+using source statistics only: the
+largest distinct non-NULL count between 2 and 256, with ties by largest column
+name. This count is the attribute cardinality: the number of distinct values,
+not rows. The lower bound excludes constants; 256 is a heuristic cap on category
+proliferation when crossed with block tuples. Preserve
+its values as categories. If none qualifies, use up to eight quantile bins of the
+highest-cardinality non-join attribute having more than one distinct value.
+If none exists, use block strata alone. NULL is a separate category. Cross
+these categories with the block tuple. This design preserves some rare
+attribute values without consulting query constants; it cannot preserve every
+value of an arbitrarily high-cardinality column at a small row budget.
+
+\paragraph{Budget-driven coarsening.}
+The C++ planner caps nonempty strata at $B=\max(1,\lfloor M_i/2\rfloor)$,
+leaving budget beyond one row per group. At level $s=0,1,\ldots,8$, replace each
+sampling block coordinate $b$ by $\lfloor(b+1)/2^s\rfloor$, keeping the context
+category unchanged, and count the resulting distinct tuples. Use the first
+level with at most $B$ groups. Adjacent numerical block labels merge; this is
+not similarity-based reclustering. NULL is encoded as $-1$, so it is separate
+at $s=0$ but may merge with ordinary labels at later levels.
+
+If level 8 still exceeds the cap, discard block coordinates and replace the
+context code $z$ by $z\bmod B$, guaranteeing at most $B$ strata. Allocate and
+sample within these merged groups, using their populations for weights.
+Every merged group is represented, but original block/category combinations
+need not be. Only sampling labels change; inference maps and block sizes remain
+unchanged. The plan records the selected coarsening level.
+
+\subsection{Workload-Derived Sampling Strata}
+Let $\Psi_i=(\psi_1,\ldots,\psi_L)$ be local predicate conjunctions from a
+training workload for table $i$. Define a truth-value signature
+\begin{equation}
+ \sigma_i(r)=(\ind[\psi_1(r)],\ldots,\ind[\psi_L(r)]).
+\end{equation}
+The C++ caller supplies at most 24 local predicate conjunctions per table from
+a training workload. The backend evaluates them on each source row, encodes the
+truth values as bits, and compresses observed signatures to category IDs. The
+stratum combines this category with the join-block tuple, subject to the same
+coarsening rule. Without supplied conjunctions, this reduces to block strata.
+Training-query selection and deduplication are caller responsibilities; the
+backend rejects more than 24 conjunctions. No join-answer labels are used.
+This is a workload-aware design: predicates and full-source stratum populations
+are preprocessing inputs.
+
+\begin{proposition}[Exact totals for stratum-measurable events]
+If an event $E$ is constant within each sampling stratum and every nonempty
+stratum is sampled, then $\sum_{r\in\Samp_i}w_i(r)\ind[E(r)]$
+equals its full-table count for every sample realization.
+\end{proposition}
+\begin{proof}
+An included stratum contributes $m_g(N_g/m_g)=N_g$; an excluded stratum
+contributes zero. Summing gives the exact total.
+\end{proof}
+For a filtered block count, $E$ is the conjunction of the local predicate and
+the atom's block assignment. Training signatures and uncoarsened block tuples
+make many such events constant. If block coarsening loses a required distinction,
+or a new predicate cuts through a stratum, the proposition does not apply.
+Held-out queries can still reuse training predicates or unions of training
+signatures. Their good performance is not evidence for unrestricted unseen
+predicate values.
+
+\section{Point Estimation from the Synopsis}
+\label{sec:inference}
+The sampled estimate substitutes~\eqref{eq:ht} into~\eqref{eq:point}:
+\begin{equation}
+ \widehat C_\pi(Q)=\sum_b
+ \prod_i\widehat F_i(b_{V_i})\prod_v n_v(b_v)^{1-d_v}.
+ \label{eq:samplepoint}
+\end{equation}
+Filters are applied before grouping sampled rows. A retained row updates one
+joint factor entry by its weight, after validating all of that atom's join
+keys. Missing entries represent zero. The domain normalizers remain the
+precomputed full-domain distinct-key sizes; they are not recomputed from the
+sample or from keys surviving the query filter.
+
+\begin{proposition}[Sampling target]
+Fix the database, partitions, strata, allocation, and query. If each atom uses
+a distinct base table and the table samples are independent, then
+\begin{equation}
+ \E[\widehat F_i(b)]=F_i(b),\qquad
+ \E[\widehat C_\pi(Q)]=C_\pi(Q).
+ \label{eq:unbiased}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a row indicator $I_r$, $\E[I_rw_i(r)]=p_i(r)/p_i(r)=1$.
+Linearity establishes the first equality without requiring independent rows
+within a table. Independence across the distinct base tables factorizes the
+expectation of each product in~\eqref{eq:samplepoint}. The normalizers are fixed;
+linearity over block assignments establishes the second equality.
+\end{proof}
+This statement is conditional on data-derived preprocessing and fixed query
+predicates. It does not justify selecting a query or a partition after inspecting
+its sampled error. In general $C_\pi(Q)\neq C(Q)$, and
+\begin{equation}
+ \widehat C_\pi-C=
+ (\widehat C_\pi-C_\pi)+(C_\pi-C).
+\end{equation}
+The two terms are sampling fluctuation and deterministic block approximation.
+Improving one does not guarantee improving a realized relative error or q-error.
+
+\paragraph{Self-joins.}
+Two atoms referencing the same stored sample are dependent. For example,
+$\E[\widehat f(x)^2]=f(x)^2+\operatorname{Var}(\widehat f(x))$ in a simple
+repeated unary relation. Correcting this requires joint inclusion probabilities
+or another explicitly specified sampling design. The C++ core rejects sampled
+self-joins; it permits census self-joins, for which there is no sampling term
+but smoothing can still be approximate.
+
+\paragraph{False zeros.}
+A positive true answer can receive estimate zero because a local filter has no
+sampled match, or because individually nonempty factors have no compatible
+block assignment. Block stratification addresses some support losses;
+workload-derived strata additionally protect known filter distinctions.
+Neither strategy guarantees every possible future query a nonzero estimate.
+The estimator does not add pseudocounts or silently replace zero by one. Flooring
+at one in experimental q-error calculations is an evaluation convention only.
+
+\input{block_point_conditional_counts.tex}
+
+\subsection{Exact-Key Mode}
+Disabling block smoothing groups retained rows by original key values. Define
+\begin{equation*}
+\widehat f_i(x_{V_i})=\sum_{r\in\Samp_i}w_i(r)\ind[\phi_i(r)]
+\ind[r[V_i]=x_{V_i}],
+\end{equation*}
+the estimated filtered count for an exact key tuple;
+uppercase $\widehat F_i$ instead groups by block tuples. Exact-key mode uses
+\begin{equation}
+ \widehat C_{\mathrm{key}}(Q)=\sum_x\prod_i\widehat f_i(x_{V_i}).
+\end{equation}
+There are no block-size normalizers in this mode. With full tables it is exact.
+With distinct independently sampled tables it is unbiased for the true count,
+but may have very high variance because sampled exact keys fail to intersect.
+Thus ``without smoothing'' does not mean an exact estimate from a small sample.
+
+\subsection{Factorized Evaluation}
+Let $\mathcal F$ contain the atom factors $\widehat F_i$ and unary factors
+$G_v(b)=n_v(b)^{1-d_v}$ for $d_v>1$. Inference computes the sum of their product.
+The general C++ evaluator uses sparse variable elimination~\cite{dechter}:
+\begin{enumerate}
+\item Select a variable $v$. Gather every current factor whose scope (set of
+arguments) contains $v$: table factors, $G_v$ if present, and intermediate factors.
+\item Multiply entries only when their block IDs agree on all shared variables,
+as in an equijoin; multiply the matching numeric values.
+\item Sum over $b_v$, holding the other coordinates fixed. Replace the gathered
+factors by this new factor on their union of scopes minus $\{v\}$.
+\item Continue until only scalar factors remain; multiply those scalars.
+\end{enumerate}
+Distributivity makes this an exact evaluation of the specified factor expression
+in real arithmetic, regardless of elimination order. It does not remove the
+approximation already present in the factor counts or smoothing model.
+
+The implemented heuristic selects the variable whose incident factors have the
+smallest union of scopes, namely
+$\arg\min_v|\bigcup_{F:v\in\scope(F)}\scope(F)|$, with ties by variable ID.
+For original table factors this is $\bigcup_{i:v\in V_i}V_i$; later it also
+includes intermediate scopes. For example, eliminating $v$ from factors on
+$\{u,v\}$ and $\{v,w\}$ produces
+$H(b_u,b_w)=\sum_{b_v}A(b_u,b_v)B(b_v,b_w)$, with remaining scope $\{u,w\}$.
+This avoids enumerating every global block assignment; sparse storage skips zeros. Incident factors are
+multiplied in increasing entry-count order. Each factor stores a sorted list of
+variables and a sparse map from key/block tuples to nonnegative values. A
+multiplication indexes one factor by its shared-variable tuple. If no variables
+are shared, multiplication forms a Cartesian product. Summation merges entries
+that differ only in the eliminated variable. The implementation checks finite
+intermediate values and a configurable entry limit; exceeding that limit raises
+an error rather than changing the estimator.
+
+A specialized evaluator uses contiguous dense factors for block-mode queries
+with at most two equality variables, provided the complete block grid fits the
+configured entry cap. It multiplies and sums the same expression directly,
+including joint binary factors and incidence normalizers. Exact-key mode,
+larger query scopes, and oversized dense grids use the general sparse path.
+When both paths receive the same local factors, dispatch changes execution
+cost, not the estimator. CC summary construction is currently integrated only
+in the dense path; queries sent to the sparse path use sample factors as
+described in Section~\ref{sec:conditional-counts}.
+
+\input{block_point_error_bounds.tex}
+\input{block_point_error_experiments.tex}
+
+\section{Algorithms and Resource Costs}
+\label{sec:cost}
+\paragraph{Preprocessing pipeline.}
+The following steps define the deployed synopsis, without retaining auxiliary
+training matrices or full-query oracle answers:
+\begin{enumerate}
+\item Establish shared domain encodings and collect distinct keys and per-column
+frequencies from the full source.
+\item Fit one partition per domain with the selected strategy. Store assignments
+and distinct-key block sizes.
+\item Define a sampling design per table; coarsen strata if necessary, allocate
+an exact budget, and select rows with their inverse-inclusion weights.
+\item Retain the needed raw columns, NULL validity information, weights and,
+optionally, precomputed block IDs for each join column.
+\item In CC mode, construct and select conditional summaries, compact fallback
+key maps and persist the combined state as in Algorithm~\ref{alg:conditional-build}.
+\end{enumerate}
+At query time, compile local predicates and equality classes, scan retained
+rows or use supported summaries to build factors, add normalizers, and eliminate variables. Partitioning,
+sampling, and inference therefore need no duplicated estimator implementations.
+
+\paragraph{Construction costs.}
+Frequency ordering costs $O(n\log n)$ for $n$ distinct domain keys after
+counting. Profiles require source scans, quantile selection, and $O(np)$ dense
+count storage. With feature width $q=p+d$, Gram construction costs $O(nq^2)$
+work and $O(q^2)$ extra space; the dense eigensolve costs $O(q^3)$ and projection
+$O(nqr)$. This design targets modest feature width. Lloyd iterations use a
+bounded training subset, but final assignment visits all keys.
+
+Stratum planning uses $O(N_i)$ row-index storage, hash counting, sorting of
+unique stratum codes, and stable counting-sort grouping. It can test multiple
+coarsening levels. Workload contexts also evaluate supplied conjunctions over
+full source rows. These costs precede query inference.
+
+\paragraph{Inference costs.}
+With cached block IDs, factor construction scans the sample and tests its local
+predicates, then updates a joint count entry. Dense histograms use
+$\prod_{v\in V_i}K_v$ cells for an atom. Native map lookup and sparse accumulation
+incur logarithmic lookup costs in the general fallback. The optimized native
+path uses cached block IDs and contiguous dense count arrays, avoiding those
+lookups during each query. Factor elimination can dominate: if an intermediate scope is $U$, its
+dense size is $\prod_{v\in U}K_v$, or $K^{|U|}$ for equal domain budgets.
+The maximum scope produced by the elimination order determines this exponential
+dependence. Cycles are permitted, but their intermediates may be expensive.
+
+\paragraph{Persistent memory.}
+For key width $s_k$, block-ID width $s_b$ and block-size width $s_n$, a flat
+representation of the maps requires
+\begin{equation}
+ \sum_{\D}\bigl(|\D|(s_k+s_b)+K_{\D}s_n\bigr).
+\end{equation}
+Samples additionally store retained raw columns, per-row weights, optional
+cached block IDs, and the chosen NULL representation. Recent fixed-width
+comparisons charge 8-byte keys, 4-byte block IDs and 8-byte sizes, plus the actual
+sample-array bytes. The deployed native maps now use these flat arrays directly.
+Container headers, spare capacity, and transient construction storage are
+additional costs; legacy tree maps may still be supplied at API boundaries. Encoding dictionaries and schema metadata must also be charged
+in a complete deployment; experiments sometimes exclude these common constants.
+Temporary profiles, sampling plans and fitted candidate portfolios are not part
+of the retained estimator. Full-query diagnostic counts are evaluation artifacts;
+CC grouped local counts are deployed inference state. For $G$ distinct retained
+attribute tuples, $p$ attributes and $Z$ nonzero tuple/block pairs, its joint
+representation uses $O(Gp+Z+K)$ values, plus optional dense marginal indexes.
+Construction scans the full source and may transiently allocate $K$ counters
+per distinct tuple before sparse serialization. A predicate can scan all $G$
+tuples and qualifying block lists in the worst case; indexed marginals and
+leading-attribute ranges reduce this cost when applicable.
+
+\section{Native Execution and Optimizations}
+\label{sec:optimizations}
+The implementation separates domain statistics and partition strategies,
+sampling plans and row selection, and filtered-factor construction and
+contraction. A preprocessing coordinator composes these components into an
+immutable synopsis. Partition and sample configuration is independent of the
+inference backend; the optimized kernels evaluate the same point estimator.
+All numerical kernels use Eigen 3.4 or newer: matrix products, symmetric
+eigendecomposition, and minimum reductions. The C++20 build targets macOS,
+Linux, and Windows, with no external BLAS dependency. Eigen internal parallelism
+is disabled to avoid hidden worker pools in embedding applications. The API
+accepts numeric/encoded in-memory tables and prepared queries.
+
+\subsection{Domain Indices and Compact Maps}
+Full in-memory preprocessing initially spent substantial time accumulating
+frequencies in a balanced tree and repeatedly locating the same source keys by
+binary search. The current implementation constructs a transient domain index
+and reuses it for degree counts, context histograms, and source-row block
+encoding. It still returns keys in increasing order, so frequency ties, profile
+row order, and fitted partition labels retain their previous meaning.
+
+A preliminary scan determines the minimum and maximum valid key and the number
+of non-NULL occurrences $N$. If the inclusive integer span is at most
+$8\cdot2^{20}$ and at most $4N$, frequencies are accumulated by direct offset
+into an array. A parallel array maps observed offsets to consecutive sorted-key
+indices; gaps retain an invalid sentinel. Otherwise frequencies and positions
+use hash tables, with only distinct keys sorted to establish deterministic
+indices. Unsigned range arithmetic avoids overflow for domains spanning the
+signed 64-bit endpoints. Floating-point key columns retain checked integral
+conversion; NULL keys are excluded.
+
+The dense position array consumes at most 32 MiB per domain; its construction
+count array consumes at most 64 MiB. Sparse domains do not allocate an array
+proportional to their key range. These indices and counts are temporary
+preprocessing state, discarded after sampling. They do not consume the retained
+synopsis budget. Integer-column dispatch occurs once per scan rather than once
+per row. The same index converts source keys into fitted block labels during
+sampling preparation, avoiding another binary search for each occurrence.
+
+
+Both native partitioners emit sorted signed 64-bit keys and parallel unsigned
+32-bit block labels, plus distinct-key block counts. Frequency construction
+stably ranks positions in this key array and writes labels back to those
+positions. Spectral construction writes the fitted labels in key order.
+This avoids allocating a balanced-tree node for every output key and then
+converting the tree into a compact representation. Frequency ties and tail
+boundaries are unchanged. Binary search remains available for uncached lookups.
+
+\subsection{Column-Wise Profile Construction}
+The native pipeline reads typed source columns directly using the already
+computed domain indices. For each domain-column role, it retains the valid source
+row positions and their domain indices, and uses a single attribute-sized
+scratch array for quantile extraction. Histograms are accumulated directly into
+the final per-role profile matrix. This removes the former full row-major copy
+of all source context attributes and the repeated key search inside histogram
+construction. Attribute order, NULL bins, left insertion at quantile boundaries,
+and integer occurrence increments are preserved. Per-role profiles are still
+combined into the same dense fitting matrix; the method is not out of core.
+
+Context histograms require only seven quantile boundaries, not a fully sorted
+attribute column. The native routine selects the required adjacent order
+statistics and interpolates the quantiles, removing repeated boundaries as
+before. Profile and embedding buffers are reused within fitting. These changes
+reduce sorting, allocation, and repeated feature construction without changing
+the specified histogram counts or profile transformations.
+
+\subsection{Batched Spectral Assignment}
+Nearest-center assignment omits the row norm, which is common to every candidate:
+\begin{equation*}
+ q_{xb}=-2Z_x^\top\mu_b+\|\mu_b\|_2^2.
+\end{equation*}
+A matrix multiplication computes the dot products in batches of 4,096 rows,
+limiting the temporary score matrix. Center norms are computed once per
+assignment pass and added once per score. A vectorized minimum reduction
+replaces the scalar dependent argmin loop; a subsequent first-match scan
+preserves the original tie rule. For native fitting, the first score no larger
+than $q_{\min}+10^{-10}\max(1,|q_{\min}|)$ is selected. These arithmetic kernels
+retain the feature definitions, training subset, farthest-first initialization,
+iteration limit, and empty-cluster repair described above.
+
+\subsection{Sampling Without Full-Table Shuffles}
+Sampling labels use checked mixed-radix integer codes for block tuples and
+context codes. When testing a coarsening level, population counting stops once
+the number of distinct strata exceeds the permitted limit: that level cannot
+be selected. The accepted level still receives complete population counts.
+Only its distinct codes are sorted to establish deterministic labels. A stable
+counting-sort pass groups source row indices, retaining source order within
+each stratum, rather than sorting all row tuples or copying all source rows.
+
+Workload truth signatures are compressed without sorting one signature for every
+source row. If observed signatures fit below $2^{20}$, a bounded lookup array
+marks distinct values and assigns consecutive codes in increasing order.
+Otherwise, a hash table collects distinct signatures and only these distinct
+values are sorted. Both paths reproduce the previous sorted-unique labels,
+including their order; consequently stratum allocation and random draws remain
+unchanged for a fixed seed.
+
+Within each stratum, a sparse partial Fisher--Yates shuffle selects the required
+number of distinct positions, storing only the swaps needed for the selected
+prefix. A census retains every position directly. The portable backend uses
+SplitMix64 with rejection-based bounded integer draws. A table uses seed
+$\text{seed}+1009\cdot\text{table index}$ in sorted table-name order. Allocation,
+inclusion weights, and without-replacement semantics follow the sampling design;
+fixed seeds make a run reproducible.
+
+\subsection{Prepared Queries and Dense Inference}
+Sampled join columns are encoded into block IDs once and shared across queries.
+A prepared plan resolves predicate columns and variable bindings; it references
+the synopsis and shared caches rather than copying them. Predicate evaluation
+dispatches the column type and comparison operator outside the row loop, while
+retaining SQL NULL rejection and exact mixed integer/floating comparison rules.
+
+For eligible queries, zero-, one-, and two-dimensional count kernels accumulate
+weights directly into contiguous arrays. They avoid per-row tuple allocation
+and tree insertion. Dense contraction broadcasts factors over the at-most-two
+query variables and applies the original block-size normalizers. The sparse
+fallback retains support for larger scopes and exact keys; no speedup is claimed
+for that unchanged path. Each evaluation recomputes predicate masks and filtered
+counts. Prepared plans do not cache query answers, and queries with new filters
+still scan the retained rows.
+
+\subsection{Verification and Timing Scope}
+Validation uses the physical column type: signed integer values are finite by
+construction, so only valid floating-point entries require a finiteness scan.
+Column lengths, validity masks, sample weights, key-conversion rules, and output
+partition counts remain checked. This removes redundant per-row type dispatch
+and integer-to-floating conversion without weakening the input contract.
+
+The current Eigen regression report covers seven real-data configurations using
+64 blocks, rank 16, degree preservation, workload-block strata, square-root
+allocation, and at most 8,192 rows per table. The retained maps, samples, weights,
+and row order match the saved regression synopses on all seven; predictions
+match the reference within $\mathrm{rtol}=10^{-8}$ and $\mathrm{atol}=10^{-6}$.
+This is evidence on the checked inputs, not a guarantee of identical eigenspaces
+on all platforms or uniformly accurate cardinalities.
+
+\begin{samepage}
+On the local Apple Silicon Mac, Release C++20 with Eigen 3.4.0 produced:
+\begin{center}\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Dataset & Build (s) & Query (ms) & Median q-error\\
+\midrule
+STATS-CEB & 0.9178 & 0.0975 & 1.144\\
+IMDb 1\% & 0.1171 & 0.0622 & 1.036\\
+Full IMDb & 4.3299 & 0.0629 & 1.072\\
+Financial & 0.2089 & 0.0216 & 1.007\\
+TPC-H 0.01 & 0.0546 & 0.0218 & 1.006\\
+TPC-H 0.1 & 0.2523 & 0.0295 & 1.007\\
+TPC-DS 1 & 3.7936 & 0.0265 & 1.004\\
+\bottomrule
+\end{tabular}\end{center}\end{samepage}
+Build times cover validation, domain statistics, profiles, partition fitting,
+source block encoding, contexts, stratum planning, draws, and materialization.
+They exclude ingestion, schema encoding, training-filter extraction, fixture
+I/O, and serialization. Builds use one warmup and three timed runs. Prepared
+query timings exclude plan/cache setup and report the median of per-query
+medians over seven repetitions after warmup; answers are not cached.
+
+Q-error floors both truth and estimate at one. The existing workload split uses
+even-indexed predicates for training and reports odd-indexed queries separately
+in the retained report; the table above summarizes all queries. No false zeros
+occurred on these checked queries. These are regression measurements, not a new
+independent workload evaluation. Release and UBSan test suites passed in the
+recorded run. Combined ASan/UBSan validation was incomplete; configured
+Linux/Windows CI was not run locally. Timings are Mac-only.
+Raw records and reproduction commands are in
+\code{cpp/benchmarks/eigen_full/report.md}.
+
+\input{block_point_baseline_results.tex}
+\input{block_point_partition_ablation.tex}
+
+\section{Consequences for System Design}
+The estimator's core contract is a joint filtered count factor and a shared
+domain partition. A partition can improve approximation while interacting
+poorly with a particular sample. Protecting a heavy key in a singleton eliminates
+its within-block averaging, but can expose sampling zeros and reduce resolution
+elsewhere. A finer embedding can preserve additional context while spending
+cluster capacity on distinctions irrelevant to a workload. Workload-based strata
+can make selected filtered counts exact but increase variance for predicates
+that cut across the same strata. These observations motivate configurable
+components and separate census, sampling, and end-to-end checks, rather than a
+universal choice of partitioner or sampler.
+
+The essential correctness requirements are shared key encodings, distinct-key
+block sizes, row-occurrence sampling with correct inclusion weights, joint
+within-atom aggregation, and query-incidence normalization. The accompanying
+proofs specify what these requirements establish. They do not imply that the
+resulting point estimate is uniformly accurate on arbitrary data or queries.
+
+\appendix
+\section{Implementation Correspondence}\raggedright
+\label{sec:implementation}
+The following source locations identify the implementation described above;
+they are repository-relative and refer to the state inspected for this manuscript.
+
+\paragraph{Native preprocessing and inference.}
+\code{cpp/include/cardest/partition.hpp} declares the abstract partitioner and
+compact partition map. Under \code{cpp/src/preprocessing/},
+\code{domain_index.cpp} provides the transient dense/hash domain index;
+\code{partition.cpp} implements frequency ordering, \code{profiles.cpp} builds
+context statistics, and \code{spectral_partition.cpp} fits and replays adjusted
+spectral maps. \code{sampling_plan.cpp} implements stratum construction,
+allocation, and portable selection; \code{sample.cpp} retains the original
+sampler interface. \code{preprocessor.cpp} composes these strategies and checks
+an optional logical retained-byte budget, including validity bits and block
+caches. It rejects an oversized synopsis instead of silently changing its maps
+or sample. The cap is not an RSS limit.
+
+Under \code{cpp/src/inference/}, \code{factor_builder.cpp},
+\code{factor_evaluator.cpp}, and \code{estimator.cpp} provide general weighted
+counts and sparse inference. \code{fast_estimator.cpp} adds shared block caches,
+prepared plans, dense counts, and contraction with fallback. \code{KeyResolution}
+selects exact keys or blocks. The synopsis must outlive its engine, which must
+outlive prepared plans; all are treated as immutable during evaluation.
+
+\paragraph{Conditional counts.}
+\code{cpp/include/cardest/conditional_counts.hpp} defines joint/marginal
+summaries and support checks. \code{cpp/src/preprocessing/conditional_counts.cpp}
+builds full-data counts, selects budgeted summaries and persists their indexes;
+\code{synopsis_io.cpp} loads packed fallback state. The native inference path
+selects summaries per atom and falls back to weighted samples. The
+\code{conditional_budget} and \code{conditional_unlimited} modes retain fixed
+partitions and fallback samples. \code{cpp/tests/test_conditional.cpp} checks
+persistence, exact byte accounting, NULLs and marginal-only fallback.
+Independent SQL aggregate and NumPy contraction checks reside under
+\code{full_scale_benchmark/reproduction/}. Run
+\code{write_conditional_paper.py} there to regenerate the three-variant
+experimental tables from the recorded source hashes.
+
+\paragraph{Numerics, interfaces, and verification.}
+\code{cpp/src/numerics/eigen.cpp} implements the numerical adapter and
+\code{cpp/cmake/Numerics.cmake} resolves Eigen headers.
+\code{cpp/include/cardest/preprocessor.hpp} defines source projections, ordered
+domain roles, training filters, and preprocessing configuration. The core has
+no general SQL parser: the caller supplies atom scopes and predicates.
+Columns are signed 64-bit integers or doubles with validity masks. External
+string/date encodings must preserve equality; converting large integers to
+double can lose it. Native predicates retain SQL NULL rejection.
+
+\code{cpp/tests/test_core.cpp}, \code{test_advanced.cpp}, and
+\code{test_numerics.cpp} exercise inference, preprocessing, and numerical kernels.
+\code{cpp/ADVANCED.md} and \code{cpp/PORTABILITY.md} document interfaces and builds.
+The current measurement record is \code{cpp/benchmarks/eigen_full/report.md};
+its per-dataset files retain predictions, truths, timings, and synopsis hashes.
+Tests establish correspondence on checked inputs, not universal query accuracy.
+
+\clearpage
+\onecolumn
+\section{Implementation Pseudocode}
+\label{sec:pseudocode}
+The following procedures specify the implementation steps behind the main text.
+Indices and labels are zero-based. Maps return zero for missing numeric entries;
+factor scopes are sorted lists of distinct query-variable IDs. Ties are resolved
+in increasing key, label, or variable order unless stated otherwise. Random draws
+use a supplied generator; independent table sampling is the assumption of
+Proposition~2. Statistical formulas do not imply bitwise equality between different
+random-number generators or linear-algebra libraries.
+
+\paragraph{Composition.}
+For each shared domain, collect statistics with Algorithm~\ref{alg:profiles},
+then fit its map with Algorithm~\ref{alg:frequency} or \ref{alg:native-spectral}. For each table, construct strata with
+Algorithm~\ref{alg:strata} and retain weighted rows with Algorithm~\ref{alg:sampling}.
+Store maps, distinct-key block sizes, sampled columns, weights, and optional
+cached block IDs. At query time, Algorithm~\ref{alg:factors} constructs factors
+and Algorithm~\ref{alg:eliminate} evaluates them. Profile matrices and sampling
+plans are temporary preprocessing objects.
+
+\begin{pseudocode}{Collect domain statistics and context profiles}{alg:profiles}
+\textbf{Input:} full tables, ordered domain columns $\mathcal C_{\D}$, retained attributes.\\
+\textbf{Output:} sorted distinct keys $k$, degrees $D$, context counts $P$, combined frequencies $g$.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item $k\gets\operatorname{sort}(\bigcup_{(R,c)\in\mathcal C_{\D}}\operatorname{distinctNonNull}(R[c]))$;
+build an index $\operatorname{idx}(k_x)=x$. Initialize $D\gets0$ and an empty list of profile matrices.
+\item \textbf{For each} column role $j=(R,c)$:
+  \begin{enumerate}[label=\alph*.,leftmargin=2em]
+  \item $I\gets\{r\in R:r[c]\text{ is not NULL}\}$;
+  for every $r\in I$, increment $D_{\operatorname{idx}(r[c]),j}$.
+  \item \textbf{For each} retained attribute $a\ne c$, take the unique quantiles
+  $1/8,\ldots,7/8$ of finite $r[a]$ for $r\in I$ as sorted edges $e$.
+  Use no edges if there are no finite values.
+  Initialize $P^{j,a}$ with $|k|$ rows and $|e|+2$ zero columns.
+  For each $r\in I$, let $z$ be the insertion position of $r[a]$ in $e$
+  (left insertion); use $z=|e|+1$ for NULL. Increment $P^{j,a}_{\operatorname{idx}(r[c]),z}$.
+  Append this matrix to the profile list.
+  \end{enumerate}
+\item Concatenate the profile matrices by columns to obtain $P$;
+if the list is empty, set $P\gets D$. Set $g_x\gets\sum_jD_{x,j}$ and return $(k,D,P,g)$.
+\end{enumerate}
+Frequency-only construction needs only $k,D,g$ and skips context histograms.
+
+
+The native domain index supplies $\operatorname{idx}$ without per-row tree
+lookups, and its column-wise profile builder avoids copying all source attributes
+into one row-major context matrix.
+\end{pseudocode}
+
+\begin{pseudocode}{Frequency partition with protected heavy keys}{alg:frequency}
+\textbf{Input:} keys $k$, positive frequencies $g$, block budget $K>0$,
+singleton budget $H\leq K$.\\
+\textbf{Output:} key-to-block map $\pi$ and distinct-key block sizes $n$.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Sort keys by decreasing $g$, then increasing key; call the sequence $q$.
+The coordinator supplies $K\gets\min(K,|q|)$ and $H\gets\lfloor K/4\rfloor$;
+the lower-level routine uses its supplied $K,H$.
+\item Set $h\gets\min(H,|q|)$ and $t\gets|q|-h$.
+Reject $t>0$ and $h=K$. Initialize all $K$ sizes to zero.
+\item Assign $\pi(q_i)\gets i$ for $0\leq i<h$.
+\item \textbf{If} $t>0$, partition tail positions $j=0,\ldots,t-1$:
+  $\pi(q_{h+j})\gets h+\lfloor j(K-h)/t\rfloor$.
+
+\item For every key $x$, increment $n_{\pi(x)}$ once. Return $(\pi,n)$.
+\end{enumerate}
+An empty domain returns an empty key map; the lower-level routine may retain zero-sized padding slots.
+
+\end{pseudocode}
+
+\clearpage
+
+
+\begin{pseudocode}{Native deterministic adjusted spectral fitting}{alg:native-spectral}
+\textbf{Input:} sorted keys $k$, degree/profile matrices $(D,P)$, $K>0$, rank $r>0$,
+training target $M_f=32768$, iteration limit $I=25$, degree/heavy flags.\\
+\textbf{Output:} compact key/label arrays, distinct-key sizes, optional fitted model.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Reject an empty key domain. Set $N\gets|k|$, $K\gets\min(K,N)$,
+and $h\gets\lfloor K/4\rfloor$ if protecting heavy keys, otherwise zero.
+Construct $X=[H\;L]$ using the feature formulas in Section~\ref{sec:spectral}.
+\item Compute $X^\top X$ and its symmetric eigensystem with Eigen's
+\code{SelfAdjointEigenSolver}. Retain the
+$r'=\min(r,\operatorname{columns}(X),N)$ largest-eigenvalue directions in decreasing
+order. For each vector, choose its sign so its first largest-absolute coordinate
+is positive. Store these columns in $V$ and form $Z\gets XV$.
+Append scaled raw degrees when degree preservation is enabled.
+\item Let $o$ be key order, or stable decreasing combined-degree order when $h>0$.
+Let $t=N-h$, $c=K-h$, and $m=\min(t,\max(M_f,c))$.
+Take training rows $T_i=Z_{o_{h+\lfloor it/m\rfloor}}$, $0\leq i<m$.
+\item Initialize $c$ centers by farthest-first traversal, starting at $T_0$.
+After adding a center, update every training row's minimum squared distance to
+selected centers. For the next center, choose the first distance at least
+$d_{\max}-10^{-10}\max(1,d_{\max})$.
+\item For at most $I$ iterations:
+assign training rows with \textsc{Nearest} below; repair empty clusters with
+\textsc{RepairEmpty} below. Stop if repaired labels equal the previous
+iteration's labels; otherwise recompute centers by the arithmetic mean of each
+cluster, accumulating rows in input order.
+\item Assign all rows of $Z$ with \textsc{Nearest}. Extract tail labels in order
+$o_h,\ldots,o_{N-1}$ and repair empty tail clusters. Offset these labels by $h$;
+give the first $h$ keys in $o$ singleton labels $0,\ldots,h-1$.
+Write labels in original sorted-key order and count distinct keys per label.
+\end{enumerate}
+\textbf{Nearest$(Z,\mu)$:}
+Compute center norms once. In batches of 4,096 rows, compute
+$q=-2Z\mu^\top$ by matrix multiplication and add the norms.
+For each row, use a vector reduction for $q_{\min}$, then choose the first
+$b$ with $q_b\leq q_{\min}+10^{-10}\max(1,|q_{\min}|)$.
+
+\smallskip
+The embedding includes all keys, even when clustering trains only on a subset.
+Centers are not refitted after assigning all keys.
+
+\smallskip
+\textbf{RepairEmpty$(\ell,c)$:}
+Visit empty labels in increasing order. For each, choose a largest cluster
+(smallest label on a tie), move its last key in current input order to the empty
+label, and update counts. Require $c$ no greater than the number of keys.
+
+\end{pseudocode}
+
+
+
+\begin{pseudocode}{Build data- or workload-derived sampling strata}{alg:strata}
+\textbf{Input:} full table $R$, its join columns and partition maps, row budget $M$,
+mode in \{uniform, block, block-attribute, workload-block\}, training local conjunctions.\\
+\textbf{Output:} a row-to-stratum map and exact stratum populations, or the uniform marker.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Set $N\gets|R|$, $M\gets\min(M,N)$.
+If $N=0$ or $M=N$ or mode is uniform, return the uniform marker.
+Reject $M=0<N$. Cache $b_c(r)\gets\pi_c(r[c])$, or $-1$ for NULL, for every join column $c$.
+\item Initialize context code $z(r)\gets0$.
+For block-attribute mode, choose the non-join attribute with largest distinct
+non-NULL count in $[2,256]$ (ties by largest attribute name); if none, choose the
+highest-cardinality non-join attribute with more than one distinct value.
+If no attribute qualifies, retain zero codes.
+Otherwise use exact categories if its cardinality is at most 256;
+else use unique eight-bin quantile boundaries. Give NULL its own code.
+\item For workload-block mode, use the caller-supplied local conjunctions for this
+table; reject more than 24. Evaluate them on every source row
+and form the bit signature $\sum_{j=0}^{L-1}2^j\ind[\psi_j(r)]$.
+Replace distinct signatures by consecutive context codes $z(r)$.
+\item Set $s\gets0$ and $G_{\max}\gets\max(1,\lfloor M/2\rfloor)$.
+\textbf{Repeat}:
+  \begin{enumerate}[label=\alph*.,leftmargin=2em]
+  \item Give each row label
+  $a(r)\gets(z(r), (\lfloor(b_c(r)+1)/2^s\rfloor)_c)$.
+  Group equal tuples, number groups in sorted tuple order, and count their populations $N_g$.
+  \item If the number of groups is at most $G_{\max}$, return these labels and counts.
+  \item Increment $s$. If $s>8$, replace $z(r)$ by $z(r)\bmod G_{\max}$ and
+  remove join-column coordinates from subsequent \emph{sampling} labels.
+  \end{enumerate}
+\end{enumerate}
+The original inference maps and cached block IDs are never coarsened. At $s=0$,
+NULL has its own sampling coordinate; later merges may combine it with other
+coordinates. Record the selected context, training predicates, and coarsening
+level for evaluation. The tuple construction is equivalent to the implementation's
+mixed-radix encoding when integer arithmetic does not overflow.
+\end{pseudocode}
+
+\begin{pseudocode}{Allocate an exact row budget and draw weighted samples}{alg:sampling}
+\textbf{Input:} table $R$, budget $M$, uniform marker or strata with populations $N_g$,
+allocation policy, random generator.\\
+\textbf{Output:} sampled row occurrences with weights $w$ and population metadata $N=|R|$.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Set $M\gets\min(M,N)$. If $N=0$, return an empty sample.
+If $M=N$, return all rows with weight one. Reject $M=0<N$.
+\item For the uniform marker, choose $M$ distinct row positions uniformly,
+assign each weight $N/M$, and return.
+\item Let $G$ be the number of nonempty strata; reject $G>M$.
+Initialize $m_g\gets1$ for all strata.
+\item \textbf{If native proportional allocation}:
+set $a_g\gets(M-G)(N_g-1)/(N-G)$ and $m_g\gets1+\lfloor a_g\rfloor$.
+Add one to each of the first $M-\sum_gm_g$ strata in decreasing fractional-remainder
+order, with increasing-label ties.
+\item \textbf{If capped square-root allocation}, while $\sum_gm_g<M$:
+  \begin{enumerate}[label=\alph*.,leftmargin=2em]
+  \item $L\gets M-\sum_gm_g$; $c_g\gets N_g-m_g$;
+  $a_g\gets L\sqrt{N_g}\ind[c_g>0]/\sum_{h:c_h>0}\sqrt{N_h}$.
+  \item $\delta_g\gets\min(c_g,\lfloor a_g\rfloor)$.
+  If $\sum_g\delta_g=0$, set $\delta_g=1$ for the first $L$ active strata
+  in decreasing $a_g$ order (increasing-label ties), and zero elsewhere.
+  \item Set $m_g\gets m_g+\delta_g$ for all $g$ and repeat.
+  \end{enumerate}
+\item For every stratum $g$, choose $m_g$ distinct row positions uniformly within it.
+Append those rows and weights $N_g/m_g$ to the sample.
+\item Check $\sum_gm_g=M$, $1\leq m_g\leq N_g$, and
+$\sum_{r\in\Samp}w(r)=N$ up to floating-point tolerance. Return the sample and $N$.
+\end{enumerate}
+The portable native draw uses the partial shuffle described in
+Section~\ref{sec:optimizations}. The census branch covers $N=G$, avoiding a zero denominator. Grouping source row
+positions by labels allows sampling without copying the full source table.
+\end{pseudocode}
+
+\begin{pseudocode}{Construct filtered factors and domain normalizers}{alg:factors}
+\textbf{Input:} prepared query atoms $(R_i,\phi_i,V_i)$ with variable-to-column bindings,
+weighted table samples, maps $(\pi,n)$, exact-key or block mode, entry limit $L$.\\
+\textbf{Output:} sparse factors for Algorithm~\ref{alg:eliminate}.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Validate shared domain encodings and unique bindings within each atom.
+Reject repeated references to a sampled base table in the native path.
+Compute $d_v\gets|\{i:v\in V_i\}|$; initialize factor list $\mathcal F\gets[\ ]$.
+\item \textbf{For each} atom $i$, create a zero-default sparse map $F_i$ on sorted scope $V_i$:
+  \begin{enumerate}[label=\alph*.,leftmargin=2em]
+  \item \textbf{For each} retained row occurrence $r$ of $R_i$, skip it unless
+  $\phi_i(r)$ is TRUE. Skip it if any bound join column is NULL.
+  \item In scope order, form tuple $u$ from original encoded keys in exact-key mode,
+  or their block labels in block mode. Use validated cached block IDs when available;
+  otherwise look up the maps. A non-NULL key absent from its domain map is invalid input.
+  \item Add $w_i(r)$ to $F_i[u]$. An empty scope uses the empty tuple $()$.
+  Enforce finite sums and the configured factor-entry limit.
+  \end{enumerate}
+\item Append each $F_i$ to $\mathcal F$, including empty maps (zero factors).
+Do not multiply by the population metadata again.
+\item In block mode, for each variable $v$ with $d_v>1$, append a unary factor
+$G_v[b]\gets n_v(b)^{1-d_v}$ for every block with $n_v(b)>0$.
+Skip empty padded blocks. In exact-key mode, append no normalizers.
+\item Return $\mathcal F$. Missing entries mean zero; add no pseudocounts.
+\end{enumerate}
+Sampled factor construction changes only the coordinate tuple between the two
+modes. Local filters always act on retained raw attributes, not on cluster centers
+or block labels. These factors evaluate Equation~\eqref{eq:samplepoint} in block mode
+and the exact-key sampled expression in Section~\ref{sec:inference} otherwise.
+The fast path replaces sparse maps by contiguous arrays and contracts directly
+when the complete grid has at most two variables and fits its entry cap; the
+weighted counts and normalizers above are unchanged.
+\end{pseudocode}
+
+\begin{pseudocode}{Sparse variable elimination and its arithmetic kernels}{alg:eliminate}
+\textbf{Input:} sparse factors $\mathcal F$, positive maximum entry count $L$.\\
+\textbf{Output:} scalar point estimate, or an explicit resource/numerical error.
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item Validate sorted unique scopes, tuple arities, finite nonnegative entries,
+and at most $L$ entries per input factor. Let $U$ be the union of scopes.
+\item \textbf{While} $U\ne\varnothing$:
+  \begin{enumerate}[label=\alph*.,leftmargin=2em]
+  \item For each $v\in U$, compute
+  $s(v)=|\bigcup_{F:v\in\scope(F)}\scope(F)|$.
+  Choose $v$ minimizing $(s(v),v)$ lexicographically.
+  \item Remove all factors containing $v$ into a list $I$.
+  Stable-sort $I$ by increasing number of stored entries.
+  Set $A\gets I_0$; for each later factor $B$ set $A\gets\operatorname{Multiply}(A,B,L)$.
+  \item Set $A\gets\operatorname{SumOut}(A,v)$, append it to $\mathcal F$,
+  and remove $v$ from $U$.
+  \end{enumerate}
+\item All remaining scopes are empty. Return zero if any factor has no entries;
+otherwise return $\prod_{F\in\mathcal F}F[()]$, checking finiteness.
+An empty factor list has product one.
+\end{enumerate}
+\textbf{Multiply$(A,B,L)$:}
+Let $W=\scope(A)\cap\scope(B)$ and $T=\operatorname{sort}(\scope(A)\cup\scope(B))$.
+Index entries of $B$ by their projection onto $W$. Initialize empty factor $C$ on $T$.
+For every $(a,\alpha)\in A$, visit entries $(b,\beta)$ in the bucket for $a[W]$.
+Merge their compatible coordinates into $t$ on $T$; compute $z=\alpha\beta$.
+Reject nonfinite $z$; if $z\ne0$, store $C[t]=z$. Reject $|C|>L$.
+Return $C$. If $W$ is empty, all entries share one bucket, giving a Cartesian product.
+Each full merged assignment has a unique pair of input assignments.
+
+\smallskip
+\textbf{SumOut$(A,v)$:}
+Initialize a zero-default map $C$ on $\scope(A)\setminus\{v\}$.
+For every $(a,\alpha)\in A$, delete $v$'s coordinate to obtain $t$ and add
+$\alpha$ to $C[t]$, rejecting nonfinite sums. Return $C$.
+This cannot increase the number of entries.
+\end{pseudocode}
+
+\begin{thebibliography}{9}
+\bibitem{certifieddraft} \emph{Certified Block-Model Cardinality Estimation
+for Full Conjunctive Queries: Boundary statistics, spectral mixing, and
+higher-arity limits}. Technical research draft, 15 October 2026.
+Theorem 3.2 and Section 13.
+\bibitem{ht} D. G. Horvitz and D. J. Thompson.
+A Generalization of Sampling Without Replacement from a Finite Universe.
+\emph{Journal of the American Statistical Association} 47(260), 663--685, 1952.
+\href{https://doi.org/10.1080/01621459.1952.10483446}{doi:10.1080/01621459.1952.10483446}.
+\bibitem{dechter} R. Dechter. Bucket Elimination: A Unifying Framework for Reasoning.
+\emph{Artificial Intelligence} 113(1--2), 41--85, 1999.
+\href{https://doi.org/10.1016/S0004-3702(99)00059-4}{doi:10.1016/S0004-3702(99)00059-4}.
+\bibitem{factorjoin} Z. Wu, P. Negi, M. Alizadeh, T. Kraska, and S. Madden.
+FactorJoin: A New Cardinality Estimation Framework for Join Queries.
+\emph{Proceedings of the ACM on Management of Data} 1(1), Article 41, 2023.
+\href{https://doi.org/10.1145/3588721}{doi:10.1145/3588721}.
+\end{thebibliography}
+\end{document}

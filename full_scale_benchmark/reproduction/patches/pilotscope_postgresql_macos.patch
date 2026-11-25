@@ -1,0 +1,108 @@
+diff --git a/src/backend/optimizer/plan/planner.c b/src/backend/optimizer/plan/planner.c
+index d36dc65..bd8235d 100644
+--- a/src/backend/optimizer/plan/planner.c
++++ b/src/backend/optimizer/plan/planner.c
+@@ -14,6 +14,7 @@
+  */
+ 
+ #include "postgres.h"
++#include "pilotscope/parse_json.h"
+ 
+ #include <limits.h>
+ #include <math.h>
+diff --git a/src/backend/pilotscope/anchor2struct.c b/src/backend/pilotscope/anchor2struct.c
+index 3538aa2..a8c0d9a 100755
+--- a/src/backend/pilotscope/anchor2struct.c
++++ b/src/backend/pilotscope/anchor2struct.c
+@@ -142,8 +142,8 @@ reflect_item_t Record_Fetch_Anchor_ref_tbl[] = {
+     init_struct(pilot_trans_data,PilotTransData)
+ 
+     // init other vars
+-    AnchorName an                   = UNKNOWN_ANCHOR;
+-    ANCHOR_NAME                     = &an;
++    ANCHOR_NAME                     = (AnchorName*)palloc(sizeof(AnchorName));
++    *ANCHOR_NAME                    = UNKNOWN_ANCHOR;
+     anchor_num                      = 0;
+     enableSend                      = 1;
+     enableTerminate                 = false;
+@@ -346,4 +346,4 @@ static void free_all_struct()
+     free_palloc(record_pull_anchor);
+     free_palloc(table);
+     return;
+-}
+\ No newline at end of file
++}
+diff --git a/src/backend/pilotscope/parse_json.c b/src/backend/pilotscope/parse_json.c
+index fa285ad..24f6cd7 100755
+--- a/src/backend/pilotscope/parse_json.c
++++ b/src/backend/pilotscope/parse_json.c
+@@ -192,6 +192,7 @@ static cJSON* parse_relative_infomation(char* queryString,char* check_start,char
+     int  len_of_anchor_dict     = end-start+1;
+     char *string_of_anchor_dict = (char *)palloc((len_of_anchor_dict+1) * sizeof(char));
+     strncpy(string_of_anchor_dict,start,len_of_anchor_dict);
++    string_of_anchor_dict[len_of_anchor_dict] = '\0';
+     cJSON* anchor_dict = cJSON_Parse(string_of_anchor_dict);
+ 
+     // get each item
+@@ -223,4 +224,4 @@ static cJSON* parse_relative_infomation(char* queryString,char* check_start,char
+     }
+ 
+     return anchor_item;
+-}
+\ No newline at end of file
++}
+diff --git a/src/backend/pilotscope/send_and_receive.c b/src/backend/pilotscope/send_and_receive.c
+index 1b72f3b..0e9c9bb 100755
+--- a/src/backend/pilotscope/send_and_receive.c
++++ b/src/backend/pilotscope/send_and_receive.c
+@@ -79,7 +79,7 @@ static void init_and_reinit_http()
+ 		if(++init_times>MAX_SEND_TIMES)
+ 		{
+ 			elog(INFO,"Reach the maximum number of initing times!");
+-			return 0;
++			return;
+ 		}
+ 		else
+ 		{
+@@ -188,4 +188,4 @@ static int send_and_resend(char* string_of_pilottransdata)
+ 	// close fd
+ 	close(sockfd);
+ 	return 1;
+-}
+\ No newline at end of file
++}
+diff --git a/src/backend/pilotscope/utils/hashtable.c b/src/backend/pilotscope/utils/hashtable.c
+index fe3decd..5cc210a 100755
+--- a/src/backend/pilotscope/utils/hashtable.c
++++ b/src/backend/pilotscope/utils/hashtable.c
+@@ -12,6 +12,7 @@
+  */
+ 
+ #include "pilotscope/hashtable.h"
++#include "common/hashfn.h"
+ 
+ 
+ Hashtable* table;          // store the foreign subquery (its hash of prefix is the key) and the corresponding cardinality (value)
+@@ -87,4 +88,4 @@ char* get(Hashtable* table, const char* key, const int key_len)
+         current = current->next;
+     }
+     return NULL;
+-}
+\ No newline at end of file
++}
+diff --git a/src/include/pilotscope/anchor2struct.h b/src/include/pilotscope/anchor2struct.h
+index d9fb661..5a22cd6 100755
+--- a/src/include/pilotscope/anchor2struct.h
++++ b/src/include/pilotscope/anchor2struct.h
+@@ -104,8 +104,9 @@ extern int enable_parameterized_path_rows_estimation;
+ 
+ // function
+ extern void init_some_vars();
++extern void anchorname_to_enu(char* anchorname);
+ extern void end_anchor();
+ extern char* get_card_from_push_anchor(Hashtable* table, const char* key);
+ extern void store_aimodel_subquery2card();
+ 
+-#endif 
+\ No newline at end of file
++#endif 

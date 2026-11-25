@@ -1,0 +1,21 @@
+diff --git a/src/backend/executor/nodeOnline.c b/src/backend/executor/nodeOnline.c
+index b9ebfba..9baa49e 100644
+--- a/src/backend/executor/nodeOnline.c
++++ b/src/backend/executor/nodeOnline.c
+@@ -1476,6 +1476,16 @@ online_sample_from_btree(OnlineSampleJoinState *state, int i) {
+ 	/* evaluate runtime keys */
+ 	if (n_runtime_keys > 0) {
+ 		online_eval_runtime_keys(econtext, runtime_keys, n_runtime_keys);
++		/* SQL equality with a NULL runtime key has no join partners.
++		 * Reject this walk rather than submitting an invalid B-tree scan key. */
++		{
++			int keyno;
++			for (keyno = 0; keyno < state->n_joinkeys[i]; ++keyno) {
++				int flags = state->join_keys[i][keyno].sk_flags;
++				if ((flags & SK_ISNULL) && !(flags & SK_SEARCHNULL))
++					return NULL;
++			}
++		}
+ 		_bt_sample_set_key(sstate, state->n_joinkeys[i], state->join_keys[i]);
+ 	}
+ 	else {

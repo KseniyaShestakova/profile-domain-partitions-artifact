@@ -1,0 +1,47 @@
+\begin{table*}[p]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{TPC workloads: Construction cost and deployed synopsis size for the eleven CC partition strategies. Times (s) are medians of three native constructions; source loading, process startup, I/O and serialization are excluded. State is the packed synopsis plus conditional-count sidecar (MiB), not process RSS or peak construction memory.}
+\label{tab:tpc-cc-partition-cost}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrr}\toprule
+Partition strategy & Partition build (s) & CC build (s) & Full synopsis build (s) & State (MiB)\\\midrule
+\multicolumn{5}{l}{\textbf{TPC-H .01 (53 queries); cap 1.061 MiB}}\\*
+\midrule
+Ours: degree-preserving spectral & 0.051 & 0.004 & 0.056 & 0.954 \\
+frequency + heavy keys & 0.001 & 0.003 & 0.006 & 0.954 \\
+Serial V-optimal (F,F) & 0.002 & 0.003 & 0.008 & 0.954 \\
+End-biased (F,F) & 0.001 & 0.004 & 0.006 & 0.953 \\
+Compressed (F,F) & 0.001 & 0.003 & 0.007 & 0.952 \\
+MaxDiff (F,F) & 0.001 & 0.003 & 0.006 & 0.954 \\
+FactorJoin GBSA transfer & 0.002 & 0.003 & 0.007 & 0.952 \\
+Characteristic role sets (adaptation) & 0.003 & 0.003 & 0.007 & 0.950 \\
+SumRDF typed degrees (adaptation) & 0.003 & 0.003 & 0.007 & 0.953 \\
+MHIST-2 profile space (adaptation) & 0.043 & 0.003 & 0.048 & 0.951 \\
+STHoles profile windows (adaptation) & 0.022 & 0.003 & 0.026 & 0.945 \\
+\midrule
+\multicolumn{5}{l}{\textbf{TPC-H .1 (53 queries); cap 3.022 MiB}}\\*
+\midrule
+Ours: degree-preserving spectral & 0.225 & 0.010 & 0.245 & 2.311 \\
+frequency + heavy keys & 0.006 & 0.009 & 0.025 & 2.312 \\
+Serial V-optimal (F,F) & 0.026 & 0.009 & 0.045 & 2.326 \\
+End-biased (F,F) & 0.008 & 0.009 & 0.026 & 1.634 \\
+Compressed (F,F) & 0.008 & 0.009 & 0.028 & 2.317 \\
+MaxDiff (F,F) & 0.011 & 0.009 & 0.029 & 1.627 \\
+FactorJoin GBSA transfer & 0.023 & 0.008 & 0.041 & 2.275 \\
+Characteristic role sets (adaptation) & 0.028 & 0.008 & 0.045 & 1.583 \\
+SumRDF typed degrees (adaptation) & 0.031 & 0.008 & 0.049 & 2.043 \\
+MHIST-2 profile space (adaptation) & 0.188 & 0.010 & 0.208 & 2.310 \\
+STHoles profile windows (adaptation) & 0.129 & 0.009 & 0.148 & 2.146 \\
+\midrule
+\multicolumn{5}{l}{\textbf{TPC-DS 1 (120 queries); cap 6.074 MiB}}\\*
+\midrule
+Ours: degree-preserving spectral & 3.374 & 0.185 & 3.705 & 4.486 \\
+frequency + heavy keys & 0.039 & 0.183 & 0.356 & 4.510 \\
+Serial V-optimal (F,F) & 0.051 & 0.181 & 0.383 & 4.486 \\
+End-biased (F,F) & 0.041 & 0.187 & 0.332 & 4.457 \\
+Compressed (F,F) & 0.041 & 0.182 & 0.370 & 4.488 \\
+MaxDiff (F,F) & 0.045 & 0.187 & 0.393 & 4.484 \\
+FactorJoin GBSA transfer & 0.135 & 0.165 & 0.453 & 4.473 \\
+Characteristic role sets (adaptation) & 0.168 & 0.092 & 0.358 & 4.245 \\
+SumRDF typed degrees (adaptation) & 0.329 & 0.113 & 0.569 & 4.320 \\
+MHIST-2 profile space (adaptation) & 4.854 & 0.178 & 5.160 & 4.489 \\
+STHoles profile windows (adaptation) & 2.814 & 0.110 & 3.056 & 4.297 \\
+\bottomrule\end{tabular}}\end{table*}

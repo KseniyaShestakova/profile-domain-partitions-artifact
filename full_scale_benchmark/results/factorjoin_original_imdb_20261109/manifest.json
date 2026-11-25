@@ -1,0 +1,85 @@
+{
+  "method": "FactorJoin",
+  "source": {
+    "path": "certification_50pct/FactorJoin",
+    "url": "https://github.com/wuziniu/FactorJoin.git",
+    "commit": "b1ba71475c5e505dc2ca80681a529a539f2eda9f",
+    "local_changes": ""
+  },
+  "source_archive_sha256": "41f9acbf38a978d178144edf4a70e6723af1225eb50a3e25f734646a74f74475",
+  "dataset": "imdb_full",
+  "configuration": "imdb-light/fixed_start_key/200 bins/n_dim_dist=2/get_bin_means/seed0",
+  "adaptations": [
+    {
+      "path": "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/source/Join_scheme/data_prepare.py",
+      "before_sha256": "4d966ba556c00497ada0c3a8ffedd05fc240c017ac6bcc1cc4808de787b54b2f",
+      "after_sha256": "32de5449765dccc49fd7c7d7d8bffda7b6da065038d3519d6985ae0db68505b8",
+      "old": "pd.read_csv(table_obj.csv_file_location, sep=\"|\")",
+      "new": "pd.read_csv(table_obj.csv_file_location, header=None, escapechar=\"\\\\\", encoding=\"utf-8\")",
+      "reason": "Original converter expects pipe-separated headered export; local original IMDb files are headerless comma-separated CSV with backslash escapes. All original schema projection and encoding logic retained."
+    },
+    "Common 70-query JOB-light workload and matching truths supplied; original converter and inference CLI retain their JOBLightRanges filenames."
+  ],
+  "stages": [
+    {
+      "name": "preprocess",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "imdb-light",
+        "--preprocess_data",
+        "--data_path",
+        "/artifact/full_scale_benchmark/reproduction/data/imdb/{}.csv",
+        "--query_file_location",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/queries.sql",
+        "--save_folder",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/data"
+      ],
+      "status": "exited_successfully",
+      "wall_seconds": 56.75924825,
+      "exit_code": 0
+    },
+    {
+      "name": "train",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "imdb-light",
+        "--generate_models",
+        "--data_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/data/{}.csv",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/models",
+        "--n_dim_dist",
+        "2",
+        "--n_bins",
+        "200",
+        "--bucket_method",
+        "fixed_start_key",
+        "--get_bin_means"
+      ],
+      "status": "exited_successfully",
+      "wall_seconds": 589.0320469999999,
+      "exit_code": 0
+    },
+    {
+      "name": "infer",
+      "command": [
+        "/artifact/multidataset_study/bc-env/bin/python",
+        "run_experiment.py",
+        "--dataset",
+        "imdb-light",
+        "--evaluate",
+        "--model_path",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/models/model_imdb-light_fixed_start_key_200.pkl",
+        "--query_file_location",
+        "/artifact/full_scale_benchmark/results/factorjoin_original_imdb_20261109/data/JOBLightRangesQueries.sql"
+      ],
+      "status": "exited_successfully",
+      "wall_seconds": 1.6615756669999655,
+      "exit_code": 0
+    }
+  ]
+}
