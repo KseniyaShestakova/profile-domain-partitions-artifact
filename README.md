@@ -1,5 +1,7 @@
 # Profile-based domain partitions: reproduction artifact
 
+Our [**full technical report**](docs/technical_report.pdf) includes the proofs of all the theorems.
+
 Code and preserved numerical evidence for **Profile-Based Domain Partitions for
 Filtered Join Cardinality Estimation**, matching the paper snapshot identified
 by SHA-256 in [review/paper.json](review/paper.json). This export includes the
