@@ -7,6 +7,39 @@ Partitions for Cardinality Estimation**. The public paper calls our method
 **Profile-based Partitioning (PP)**; code and historical JSON retain the method
 identifier `conditional` and the older label CC. These denote the same method.
 
+## Main cardinality estimator code
+
+The estimator is implemented in **C++ under [`cpp/`](cpp/)**. Python loads data,
+invokes preprocessing and inference, and connects the estimator to the experiment
+harness. The main algorithms run in the C++ library.
+
+| Component | Important files | Purpose |
+|---|---|---|
+| Preprocessing pipeline | [`preprocessor.cpp`](cpp/src/preprocessing/preprocessor.cpp), [`preprocess_benchmark.cpp`](cpp/tools/preprocess_benchmark.cpp) | Construct the synopsis; the command-line driver applies the selected partitioning, conditional-summary and sampling configuration. |
+| Profiles and profile-based partitions | [`profiles.cpp`](cpp/src/preprocessing/profiles.cpp), [`spectral_partition.cpp`](cpp/src/preprocessing/spectral_partition.cpp) | Construct attribute-context profiles and fit the profile-based, degree-preserving domain partitions used by PP. |
+| Conditional summaries and fallback samples | [`conditional_counts.cpp`](cpp/src/preprocessing/conditional_counts.cpp), [`sampling_plan.cpp`](cpp/src/preprocessing/sampling_plan.cpp), [`sample.cpp`](cpp/src/preprocessing/sample.cpp) | Build and query conditional summaries, allocate samples, and retain sampling weights. |
+| Online inference | **[`fast_estimator.cpp`](cpp/src/inference/fast_estimator.cpp)** | Prepare query-specific inference plans and estimate cardinalities using conditional summaries or weighted samples. |
+| General factor inference | [`estimator.cpp`](cpp/src/inference/estimator.cpp), [`factor_builder.cpp`](cpp/src/inference/factor_builder.cpp), [`factor_evaluator.cpp`](cpp/src/inference/factor_evaluator.cpp) | Construct and evaluate factors, including the general inference path used when the fast kernel does not apply. |
+| Synopsis storage | [`synopsis_io.cpp`](cpp/src/preprocessing/synopsis_io.cpp) | Read and write the inference state. |
+| Public C++ interfaces | [`cpp/include/cardest/`](cpp/include/cardest/) | Query, synopsis, configuration, preprocessing and inference types; start with [`query.hpp`](cpp/include/cardest/query.hpp), [`preprocessor.hpp`](cpp/include/cardest/preprocessor.hpp) and [`fast_estimator.hpp`](cpp/include/cardest/fast_estimator.hpp). |
+| Python adapter and native bridge | **[`Ours` in `local.py`](full_scale_benchmark/adapters/local.py)**, [`native_bridge.cpp`](cpp/tools/native_bridge.cpp) | The Python adapter runs preprocessing and loads an inference session; the bridge exposes the C++ estimator through a C ABI called with Python `ctypes`. |
+
+For a first read, start with `Ours` to follow the experimental entry point,
+then `preprocessor.cpp` for synopsis construction and `fast_estimator.cpp` for
+online estimation. Follow `profiles.cpp` and `spectral_partition.cpp` for the
+paper's partitioning method. Alternative partitioning strategies for the
+ablation are implemented in
+[`historical_partition.cpp`](cpp/src/preprocessing/historical_partition.cpp).
+
+The call path is: Python `Ours.estimate()` → native `ce_session_estimate()` →
+C++ `FastEstimator`, with general factor inference as a fallback. The
+[`cpp/tests/`](cpp/tests/) directory contains correctness tests. DuckDB
+cardinality injection and execution are integrated separately in
+[`native_optimizer.py`](full_scale_benchmark/native_optimizer.py) and
+[`native_duckdb/`](full_scale_benchmark/native_duckdb/).
+
+## Getting started
+
 ```bash
 git clone https://github.com/KseniyaShestakova/profile-domain-partitions-artifact.git
 cd profile-domain-partitions-artifact
