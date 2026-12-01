@@ -1,0 +1,2170 @@
+{
+  "updated_utc": "2026-11-30T10:08:17.513947+00:00",
+  "definitions": {
+    "e2e": "Fresh all-connected-subplan CE/transport + native planning + DuckDB execution",
+    "absolute_times": "Mean and median across per-query medians of three timed repetitions, in milliseconds. Sum is whole-workload time based on those per-query medians.",
+    "speedup": "Baseline/CC, on matched successful or capped query pairs; >1 favors CC. P95 is the linear-interpolated 95th percentile of per-query ratios.",
+    "timeouts": "120 seconds per timed-out repetition for execution and total E2E; other failures excluded.",
+    "plan_equality": "Same physical operators and ordered children, with every extra_info field equal except Estimated Cardinality. This preserves scan type, join orientation and conditions.",
+    "oracle": "Oracle offline count generation/cached transport is not comparable online CE; E2E is unavailable. Execution uses its fresh paired CC reference.",
+    "native_plan_supplement": "The original native STATS timeout has no saved successful plan. Its plan is taken from the fresh oracle-campaign native control. All 385 other native control plans match between campaigns.",
+    "coverage": "IMDb FactorJoin sampling: 69/70; generated IMDb DeepDB failed and is excluded. All other displayed rows cover full workloads."
+  },
+  "control_plan_stability": [
+    {
+      "dataset": "stats",
+      "method": "conditional",
+      "plans_unchanged_between_campaigns": 146,
+      "pairs": 146
+    },
+    {
+      "dataset": "stats",
+      "method": "duckdb",
+      "plans_unchanged_between_campaigns": 145,
+      "pairs": 145
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "conditional",
+      "plans_unchanged_between_campaigns": 70,
+      "pairs": 70
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "duckdb",
+      "plans_unchanged_between_campaigns": 70,
+      "pairs": 70
+    },
+    {
+      "dataset": "financial",
+      "method": "conditional",
+      "plans_unchanged_between_campaigns": 106,
+      "pairs": 106
+    },
+    {
+      "dataset": "financial",
+      "method": "duckdb",
+      "plans_unchanged_between_campaigns": 106,
+      "pairs": 106
+    },
+    {
+      "dataset": "skew",
+      "method": "conditional",
+      "plans_unchanged_between_campaigns": 64,
+      "pairs": 64
+    },
+    {
+      "dataset": "skew",
+      "method": "duckdb",
+      "plans_unchanged_between_campaigns": 64,
+      "pairs": 64
+    }
+  ],
+  "source_sha256": {
+    "ec2-query-timings-compact.json.gz": "4e57b39c57735f93299188be0165a71fe7d83ef573a7e6556a404ee32465847b",
+    "ec2-plan-evidence-compact.json.gz": "91824c4885070c7ef0c7612dcdfbf1aefc9f30661fb5f191f338b3ff99c3bbfa",
+    "oracle-query-comparison-compact.json.gz": "cde746d5c67e6233222fcc884fcba397cb554ae4647eaab300800b439dfb166f"
+  },
+  "rows": [
+    {
+      "dataset": "stats",
+      "method": "conditional",
+      "label": "CC",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1297.7247364931902,
+        "median": 43.81174950003697,
+        "sum": 189467.8115280058
+      },
+      "execution_ms": {
+        "mean": 1293.2269083150945,
+        "median": 40.522692500189805,
+        "sum": 188811.12861400383
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "oracle_plan_matches": 128,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.8767123287671232,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "serial_voptimal",
+      "label": "Serial v-optimal",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1264.9972188081138,
+        "median": 43.78575550026653,
+        "sum": 184689.5939459846
+      },
+      "execution_ms": {
+        "mean": 1260.5683671506695,
+        "median": 41.18005899999844,
+        "sum": 184042.98160399776
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 1.007249568209988,
+        "median": 1.0002251535310958,
+        "p95": 1.0915425617993133,
+        "workload": 0.9747808477678285
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.008371596875152,
+        "median": 1.0011142609238244,
+        "p95": 1.0934920514875397,
+        "workload": 0.9747464725993255
+      },
+      "oracle_plan_matches": 117,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.8013698630136986,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "factorjoin",
+      "label": "FactorJoin 200-bin greedy",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1391.3880512123137,
+        "median": 120.79613249989052,
+        "sum": 203142.65547699764
+      },
+      "execution_ms": {
+        "mean": 1286.3209363972787,
+        "median": 40.75047549986266,
+        "sum": 187802.8567140026
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 2.36246362966709,
+        "median": 2.1297988665923713,
+        "p95": 8.338234950792101,
+        "workload": 1.0721750245527626
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0670539871582008,
+        "median": 1.0020326604430316,
+        "p95": 1.823384099744012,
+        "workload": 0.9946598915678199
+      },
+      "oracle_plan_matches": 67,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.4589041095890411,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "factorjoin_stats100",
+      "label": "FactorJoin 100-bin greedy",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1323.3646711303488,
+        "median": 67.02899799711304,
+        "sum": 193211.24198503094
+      },
+      "execution_ms": {
+        "mean": 1298.5418526508736,
+        "median": 39.99889500119025,
+        "sum": 189587.11048702753
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 1.497656172474251,
+        "median": 1.4444757818578822,
+        "p95": 2.5733834831482607,
+        "workload": 1.0197576064600917
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0644685882568028,
+        "median": 1.0031185316494224,
+        "p95": 1.8889703238180697,
+        "workload": 1.0041098312303938
+      },
+      "oracle_plan_matches": 63,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.4315068493150685,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "tkhist",
+      "label": "TkHist",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1407.5864407397528,
+        "median": 131.60573100049078,
+        "sum": 205507.62034800387
+      },
+      "execution_ms": {
+        "mean": 1259.6284861095862,
+        "median": 41.417345499667135,
+        "sum": 183905.75897199966
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 2.5478151771458064,
+        "median": 2.2303389519017722,
+        "p95": 9.693667084975349,
+        "workload": 1.084657170474718
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0397788375805266,
+        "median": 1.0032911070723038,
+        "p95": 1.4426988358802906,
+        "workload": 0.9740197006499945
+      },
+      "oracle_plan_matches": 95,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.6506849315068494,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "bayescard",
+      "label": "BayesCard",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1543.6073027945547,
+        "median": 158.33696899971983,
+        "sum": 225366.66620800493
+      },
+      "execution_ms": {
+        "mean": 1385.1114565890234,
+        "median": 42.336356000305386,
+        "sum": 202226.2726619975
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 3.137301721396815,
+        "median": 2.88475275403042,
+        "p95": 10.344561212823926,
+        "workload": 1.1894720501096456
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.1311666393600017,
+        "median": 1.0093096365054213,
+        "p95": 2.5731713764791344,
+        "workload": 1.0710506003881737
+      },
+      "oracle_plan_matches": 99,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.678082191780822,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "duckdb",
+      "label": "Native DuckDB",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 2646.993741582239,
+        "median": 55.80247950183548,
+        "sum": 386461.0862710069
+      },
+      "execution_ms": {
+        "mean": 2646.132011404131,
+        "median": 54.852717500580184,
+        "sum": 386335.27366500325
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 1.461576193272465,
+        "median": 1.0970149975118306,
+        "p95": 4.712394576061874,
+        "workload": 2.039718953601166
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.585385868702515,
+        "median": 1.1842224783909208,
+        "p95": 5.095578609167904,
+        "workload": 2.0461467313974273
+      },
+      "oracle_plan_matches": 26,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.1780821917808219,
+      "supplemental_fresh_native_plan_indices": [
+        57
+      ],
+      "censored_queries": 1
+    },
+    {
+      "dataset": "stats",
+      "method": "postgres",
+      "label": "PostgreSQL 16.15",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1426.9158146574987,
+        "median": 49.78654100068525,
+        "sum": 208329.7089399948
+      },
+      "execution_ms": {
+        "mean": 1420.785955904125,
+        "median": 42.73236449989781,
+        "sum": 207434.7495620022
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 1.1064352432058409,
+        "median": 1.0366792421534083,
+        "p95": 1.7382341353277793,
+        "workload": 1.0995519885930651
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0896189393969316,
+        "median": 1.0114950352377337,
+        "p95": 1.79557701680769,
+        "workload": 1.0986362460979282
+      },
+      "oracle_plan_matches": 75,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.5136986301369864,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "postgres19",
+      "label": "PostgreSQL 19",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1415.5884937055991,
+        "median": 48.76409049938957,
+        "sum": 206675.92008101742
+      },
+      "execution_ms": {
+        "mean": 1409.3886905479287,
+        "median": 42.09442600040347,
+        "sum": 205770.74881999765
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 1.096976550886417,
+        "median": 1.032951297173332,
+        "p95": 1.7425723595279878,
+        "workload": 1.090823387963544
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.077424731901693,
+        "median": 1.0067072938144275,
+        "p95": 1.7197037820583958,
+        "workload": 1.0898232023212213
+      },
+      "oracle_plan_matches": 76,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.5205479452054794,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "deepdb",
+      "label": "DeepDB RDC",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1692.2536738149624,
+        "median": 250.713184000233,
+        "sum": 247069.03637698453
+      },
+      "execution_ms": {
+        "mean": 1349.627059438393,
+        "median": 42.08440200000041,
+        "sum": 197045.55067800533
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 4.6138438119665475,
+        "median": 3.948154674618377,
+        "p95": 23.265222364997246,
+        "workload": 1.3040158873659895
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.1219591340592463,
+        "median": 1.016165010869349,
+        "p95": 2.3204697383687085,
+        "workload": 1.0436119529841679
+      },
+      "oracle_plan_matches": 61,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.4178082191780822,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "deepdb_relationship",
+      "label": "DeepDB relationship",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1619.3819992947272,
+        "median": 238.56657600117614,
+        "sum": 236429.77189703015
+      },
+      "execution_ms": {
+        "mean": 1300.2745831301881,
+        "median": 41.53825550019974,
+        "sum": 189840.08913700745
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 4.304319690859427,
+        "median": 3.69927588367379,
+        "p95": 20.837129024528068,
+        "workload": 1.247862473262815
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0255092035518982,
+        "median": 1.0088668186484457,
+        "p95": 1.1552850789468565,
+        "workload": 1.0054496815444984
+      },
+      "oracle_plan_matches": 102,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.6986301369863014,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "price",
+      "label": "PRICE",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1654.4968694728695,
+        "median": 392.5791979963833,
+        "sum": 241556.54294303895
+      },
+      "execution_ms": {
+        "mean": 1198.3845566438217,
+        "median": 43.07358549885976,
+        "sum": 174964.14526999797
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 6.128940451746494,
+        "median": 5.819256815311654,
+        "p95": 30.125965773150632,
+        "workload": 1.2749212702408492
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0764441997791592,
+        "median": 1.0282771240916455,
+        "p95": 1.6845293816209503,
+        "workload": 0.926662250018568
+      },
+      "oracle_plan_matches": 71,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.4863013698630137,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "wanderjoin",
+      "label": "WanderJoin (100 ms)",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 3700.4627982467805,
+        "median": 1647.8723394975532,
+        "sum": 540267.5685440297
+      },
+      "execution_ms": {
+        "mean": 1302.7277850273942,
+        "median": 40.42291900077544,
+        "sum": 190198.25661399955
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 29.034149701389612,
+        "median": 36.88980273025569,
+        "p95": 130.4208830678518,
+        "workload": 2.851500548757705
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.0063809805062927,
+        "median": 1.0045202307236802,
+        "p95": 1.1494599268735823,
+        "workload": 1.0073466432311389
+      },
+      "oracle_plan_matches": 141,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.9657534246575342,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "lpbound",
+      "label": "LpBound",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1816.2272595961676,
+        "median": 371.6833700018469,
+        "sum": 265169.17990104045
+      },
+      "execution_ms": {
+        "mean": 1389.951763787768,
+        "median": 39.75108249869663,
+        "sum": 202932.95751301412
+      },
+      "e2e_speedup": {
+        "pairs": 146,
+        "geomean": 6.203804874906652,
+        "median": 6.160084158756289,
+        "p95": 27.15416350417386,
+        "workload": 1.3995473836031778
+      },
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 1.061645909668332,
+        "median": 1.012830431194581,
+        "p95": 1.851569998643395,
+        "workload": 1.0747934139405537
+      },
+      "oracle_plan_matches": 55,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 0.3767123287671233,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "stats",
+      "method": "oracle",
+      "label": "True-cardinality oracle",
+      "coverage": 146,
+      "total_queries": 146,
+      "cohort": "fresh_oracle_campaign",
+      "e2e_ms": null,
+      "execution_ms": {
+        "mean": 1300.3802566643997,
+        "median": 40.251358999967124,
+        "sum": 189855.5174730025
+      },
+      "e2e_speedup": null,
+      "execution_speedup": {
+        "pairs": 146,
+        "geomean": 0.9904679247067468,
+        "median": 1.0000886314854331,
+        "p95": 1.0394029757175114,
+        "workload": 1.0124553836492243
+      },
+      "oracle_plan_matches": 146,
+      "oracle_plan_pairs": 146,
+      "oracle_plan_share": 1.0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "conditional",
+      "label": "CC",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1699.7497423284844,
+        "median": 650.2236225041997,
+        "sum": 118982.48196299392
+      },
+      "execution_ms": {
+        "mean": 1698.6256357142597,
+        "median": 649.4671725013177,
+        "sum": 118903.79449999818
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "oracle_plan_matches": 67,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.9571428571428572,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "serial_voptimal",
+      "label": "Serial v-optimal",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1693.9263502432627,
+        "median": 648.7213674990926,
+        "sum": 118574.8445170284
+      },
+      "execution_ms": {
+        "mean": 1692.7923676857713,
+        "median": 647.956927499763,
+        "sum": 118495.46573800399
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.003951747629572,
+        "median": 1.0002305096778927,
+        "p95": 1.0244219996207757,
+        "workload": 0.9965739708968896
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0039716145616011,
+        "median": 1.0002564280145223,
+        "p95": 1.0243564148639406,
+        "workload": 0.996565889560453
+      },
+      "oracle_plan_matches": 62,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.8857142857142857,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "factorjoin",
+      "label": "FactorJoin 200-bin fixed_start_key",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1784.0383617572245,
+        "median": 730.6083010007569,
+        "sum": 124882.68532300572
+      },
+      "execution_ms": {
+        "mean": 1762.6838830571485,
+        "median": 693.8996725002653,
+        "sum": 123387.87181400039
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.0969199372881226,
+        "median": 1.02504862034384,
+        "p95": 1.57435028262817,
+        "workload": 1.0495888408332825
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0282135899343747,
+        "median": 1.0008444848875762,
+        "p95": 1.41330074238556,
+        "workload": 1.0377118100634062
+      },
+      "oracle_plan_matches": 51,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.7285714285714285,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "factorjoin_job_sampling",
+      "label": "FactorJoin sampling",
+      "coverage": 69,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1814.520457217599,
+        "median": 805.876315011119,
+        "sum": 125201.91154801432
+      },
+      "execution_ms": {
+        "mean": 1792.816248145254,
+        "median": 790.3602240039618,
+        "sum": 123704.32112202252
+      },
+      "e2e_speedup": {
+        "pairs": 69,
+        "geomean": 1.141961534094987,
+        "median": 1.036125376618497,
+        "p95": 2.08136631566381,
+        "workload": 1.0525425244276205
+      },
+      "execution_speedup": {
+        "pairs": 69,
+        "geomean": 1.070966816469764,
+        "median": 0.9971703523528199,
+        "p95": 1.8038972718696151,
+        "workload": 1.0406341679475215
+      },
+      "oracle_plan_matches": 45,
+      "oracle_plan_pairs": 69,
+      "oracle_plan_share": 0.6521739130434783,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "tkhist",
+      "label": "TkHist",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1971.1875566573976,
+        "median": 806.4849699949264,
+        "sum": 137983.12896601783
+      },
+      "execution_ms": {
+        "mean": 1888.6344663569096,
+        "median": 673.160750498937,
+        "sum": 132204.41264498368
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.2510851762084854,
+        "median": 1.0933717207550337,
+        "p95": 1.8431625063118429,
+        "workload": 1.1596928109882052
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0271178524791187,
+        "median": 1.00124590514601,
+        "p95": 1.1714970573168404,
+        "workload": 1.111860333817906
+      },
+      "oracle_plan_matches": 59,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.8428571428571429,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "bayescard",
+      "label": "BayesCard",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1748.2638186279344,
+        "median": 732.6142509991769,
+        "sum": 122378.4673039554
+      },
+      "execution_ms": {
+        "mean": 1712.9247906853768,
+        "median": 666.1391719972016,
+        "sum": 119904.73534797638
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.2042184333658774,
+        "median": 1.0494936176324607,
+        "p95": 1.9509653515197989,
+        "workload": 1.0285418936042847
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0998205164159638,
+        "median": 0.997441694113018,
+        "p95": 1.8481905634376443,
+        "workload": 1.008418073217825
+      },
+      "oracle_plan_matches": 50,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.7142857142857143,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "duckdb",
+      "label": "Native DuckDB",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 2033.3546577851978,
+        "median": 655.6759595005133,
+        "sum": 142334.82604496385
+      },
+      "execution_ms": {
+        "mean": 2032.7606483140178,
+        "median": 655.0007894984446,
+        "sum": 142293.24538198125
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.0832690147113424,
+        "median": 1.0005050520512158,
+        "p95": 1.4733341252474264,
+        "workload": 1.1962670781168694
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.086616117772614,
+        "median": 1.0031759858388978,
+        "p95": 1.4773272708943723,
+        "workload": 1.1967090367497348
+      },
+      "oracle_plan_matches": 37,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.5285714285714286,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "postgres",
+      "label": "PostgreSQL 16.15",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1701.048480301272,
+        "median": 714.5939975016518,
+        "sum": 119073.39362108905
+      },
+      "execution_ms": {
+        "mean": 1698.113470743036,
+        "median": 709.7663854983693,
+        "sum": 118867.94295201253
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.016650539062011,
+        "median": 1.007165928539549,
+        "p95": 1.1630235761228265,
+        "workload": 1.0007640759933334
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.008243520200697,
+        "median": 1.0010303614229619,
+        "p95": 1.099914482652811,
+        "workload": 0.999698482726002
+      },
+      "oracle_plan_matches": 61,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.8714285714285714,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "postgres19",
+      "label": "PostgreSQL 19",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1687.6720184009173,
+        "median": 676.6495355004736,
+        "sum": 118137.04128806421
+      },
+      "execution_ms": {
+        "mean": 1684.7431304288746,
+        "median": 672.6030440004251,
+        "sum": 117932.01913002122
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.0083367748836585,
+        "median": 0.9983483166837497,
+        "p95": 1.14721577223106,
+        "workload": 0.9928944104965581
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0000300945670355,
+        "median": 0.9954119989891999,
+        "p95": 1.0982691875268609,
+        "workload": 0.9918272131342538
+      },
+      "oracle_plan_matches": 63,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.9,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "deepdb_python",
+      "label": "DeepDB RDC (Python)",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1919.0611345572895,
+        "median": 806.1082669992174,
+        "sum": 134334.27941901027
+      },
+      "execution_ms": {
+        "mean": 1864.231222457082,
+        "median": 750.5049459978181,
+        "sum": 130496.18557199574
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.2574608091404793,
+        "median": 1.0717629397327437,
+        "p95": 2.997310078305054,
+        "workload": 1.1290256952346236
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.078168056786059,
+        "median": 1.0007791295556205,
+        "p95": 1.792725625332742,
+        "workload": 1.0974938699033505
+      },
+      "oracle_plan_matches": 50,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.7142857142857143,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "deepdb_relationship",
+      "label": "DeepDB relationship",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1755.281109657101,
+        "median": 750.3227220004192,
+        "sum": 122869.67767599708
+      },
+      "execution_ms": {
+        "mean": 1699.859880042433,
+        "median": 659.7540644979745,
+        "sum": 118990.1916029703
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.1863661784239183,
+        "median": 1.0618772246243111,
+        "p95": 1.6925696186359613,
+        "workload": 1.032670319603958
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0057713852758066,
+        "median": 0.9988911798540483,
+        "p95": 1.0741590887891728,
+        "workload": 1.0007266135057793
+      },
+      "oracle_plan_matches": 66,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.9428571428571428,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "price",
+      "label": "PRICE",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1934.4018331143682,
+        "median": 915.2895610022824,
+        "sum": 135408.12831800577
+      },
+      "execution_ms": {
+        "mean": 1750.5216344001904,
+        "median": 705.7291444980365,
+        "sum": 122536.51440801332
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.5020441508610218,
+        "median": 1.2069451408047867,
+        "p95": 3.145461936268378,
+        "workload": 1.1380509641757228
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0105669128521322,
+        "median": 1.0014677520962674,
+        "p95": 1.1348643893309538,
+        "workload": 1.0305517576061476
+      },
+      "oracle_plan_matches": 61,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.8714285714285714,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "wanderjoin",
+      "label": "WanderJoin (100 ms)",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 3101.74803464345,
+        "median": 1834.5267700024124,
+        "sum": 217122.3624250415
+      },
+      "execution_ms": {
+        "mean": 1672.7445439003143,
+        "median": 637.3468269994191,
+        "sum": 117092.118073022
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 3.838090488816919,
+        "median": 2.2545746665489177,
+        "p95": 22.282072316416016,
+        "workload": 1.8248263008378929
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.01186642980321,
+        "median": 0.9980612704766754,
+        "p95": 1.1011928611425326,
+        "workload": 0.9847635104111314
+      },
+      "oracle_plan_matches": 61,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.8714285714285714,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "lpbound",
+      "label": "LpBound",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 1901.4038207573842,
+        "median": 886.1371949933528,
+        "sum": 133098.2674530169
+      },
+      "execution_ms": {
+        "mean": 1756.3432000856014,
+        "median": 720.4500930020004,
+        "sum": 122944.0240059921
+      },
+      "e2e_speedup": {
+        "pairs": 70,
+        "geomean": 1.480839423582055,
+        "median": 1.1847182746719633,
+        "p95": 2.8378282433432456,
+        "workload": 1.118637510809476
+      },
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 1.0851790774982486,
+        "median": 0.9987835996711076,
+        "p95": 1.871720464662991,
+        "workload": 1.0339789787448204
+      },
+      "oracle_plan_matches": 38,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 0.5428571428571428,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "imdb_full",
+      "method": "oracle",
+      "label": "True-cardinality oracle",
+      "coverage": 70,
+      "total_queries": 70,
+      "cohort": "fresh_oracle_campaign",
+      "e2e_ms": null,
+      "execution_ms": {
+        "mean": 1675.4455644714265,
+        "median": 640.847601000587,
+        "sum": 117281.18951299987
+      },
+      "e2e_speedup": null,
+      "execution_speedup": {
+        "pairs": 70,
+        "geomean": 0.9933995100658926,
+        "median": 0.9981890184489194,
+        "p95": 1.0257464680254251,
+        "workload": 0.995888189015661
+      },
+      "oracle_plan_matches": 70,
+      "oracle_plan_pairs": 70,
+      "oracle_plan_share": 1.0
+    },
+    {
+      "dataset": "financial",
+      "method": "conditional",
+      "label": "CC",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 11.01624668873863,
+        "median": 2.698553002119297,
+        "sum": 1167.7221490062948
+      },
+      "execution_ms": {
+        "mean": 10.220389953006679,
+        "median": 1.7889070004457608,
+        "sum": 1083.361335018708
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "oracle_plan_matches": 106,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 1.0,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "serial_voptimal",
+      "label": "Serial v-optimal",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 11.08134601898475,
+        "median": 2.6892530022450956,
+        "sum": 1174.6226780123834
+      },
+      "execution_ms": {
+        "mean": 10.277434773531738,
+        "median": 1.791112001228612,
+        "sum": 1089.4080859943642
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 1.0079975534123589,
+        "median": 1.0061792140069339,
+        "p95": 1.0610946899401457,
+        "workload": 1.0059093929253298
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.005056906558789,
+        "median": 1.0020613703312535,
+        "p95": 1.08560453303142,
+        "workload": 1.0055814720169536
+      },
+      "oracle_plan_matches": 106,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 1.0,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "factorjoin",
+      "label": "FactorJoin 200-bin greedy",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 20.171335811508744,
+        "median": 16.72887949644064,
+        "sum": 2138.161596019927
+      },
+      "execution_ms": {
+        "mean": 10.531565216846296,
+        "median": 2.341190498555079,
+        "sum": 1116.3459129857074
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 3.1813730269719733,
+        "median": 3.2780405397969057,
+        "p95": 9.295138485924692,
+        "workload": 1.8310533870060222
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.074408458167933,
+        "median": 1.0058821814142458,
+        "p95": 1.0983809183540745,
+        "workload": 1.0304465157660716
+      },
+      "oracle_plan_matches": 101,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.9528301886792453,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "tkhist",
+      "label": "TkHist",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 12.758800452227764,
+        "median": 4.508929998337408,
+        "sum": 1352.432847936143
+      },
+      "execution_ms": {
+        "mean": 10.263463801785068,
+        "median": 1.8334070009586867,
+        "sum": 1087.9271629892173
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 1.4429022589051115,
+        "median": 1.5052206905189154,
+        "p95": 2.237249742884516,
+        "workload": 1.1581803505971286
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.017011242072293,
+        "median": 1.007471199968458,
+        "p95": 1.1061617393426348,
+        "workload": 1.0042145014991055
+      },
+      "oracle_plan_matches": 104,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.9811320754716981,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "bayescard",
+      "label": "BayesCard",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 20.872241188456275,
+        "median": 12.934134500028449,
+        "sum": 2212.457565976365
+      },
+      "execution_ms": {
+        "mean": 10.384170320939344,
+        "median": 1.82349650276592,
+        "sum": 1100.7220540195704
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 3.1082981627351374,
+        "median": 4.609054127709342,
+        "p95": 7.077011511304235,
+        "workload": 1.8946780857579146
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0275016759069675,
+        "median": 1.012639266113319,
+        "p95": 1.1601915671238228,
+        "workload": 1.0160248648716659
+      },
+      "oracle_plan_matches": 106,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 1.0,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "duckdb",
+      "label": "Native DuckDB",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 10.630827009251488,
+        "median": 2.228425000794232,
+        "sum": 1126.8676629806578
+      },
+      "execution_ms": {
+        "mean": 10.237151490829726,
+        "median": 1.793416500731837,
+        "sum": 1085.138058027951
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 0.8700520397547478,
+        "median": 0.8690205680140339,
+        "p95": 0.9993455568543372,
+        "workload": 0.9650135213583101
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0131822186122712,
+        "median": 1.0029956481862368,
+        "p95": 1.1445452063361206,
+        "workload": 1.0016400096180398
+      },
+      "oracle_plan_matches": 86,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.8113207547169812,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "postgres",
+      "label": "PostgreSQL 16.15",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 11.59134923569959,
+        "median": 3.5330225036886986,
+        "sum": 1228.6830189841567
+      },
+      "execution_ms": {
+        "mean": 10.252800537685134,
+        "median": 1.998462501433096,
+        "sum": 1086.7968569946242
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 1.1821898112204339,
+        "median": 1.2202610752069551,
+        "p95": 1.4502210122487664,
+        "workload": 1.052204944497917
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0146009741429882,
+        "median": 1.0048901002055848,
+        "p95": 1.134216869476281,
+        "workload": 1.0031711690872345
+      },
+      "oracle_plan_matches": 105,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.9905660377358491,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "postgres19",
+      "label": "PostgreSQL 19",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 11.610476169873849,
+        "median": 3.406902500501019,
+        "sum": 1230.710474006628
+      },
+      "execution_ms": {
+        "mean": 10.249636490492398,
+        "median": 1.8115019993274473,
+        "sum": 1086.4614679921942
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 1.190355558025336,
+        "median": 1.245052316272119,
+        "p95": 1.4788889536713778,
+        "workload": 1.0539411923066928
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0196981112782948,
+        "median": 1.006268617228736,
+        "p95": 1.1388119112092694,
+        "workload": 1.002861587240819
+      },
+      "oracle_plan_matches": 105,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.9905660377358491,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "deepdb",
+      "label": "DeepDB RDC",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 27.219964717039815,
+        "median": 19.545342494893703,
+        "sum": 2885.3162600062205
+      },
+      "execution_ms": {
+        "mean": 10.28176354719897,
+        "median": 1.3823289973515784,
+        "sum": 1089.8669360030908
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 4.1786205196289075,
+        "median": 5.783362711956389,
+        "p95": 11.536052715474778,
+        "workload": 2.470892808243433
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0139379834779312,
+        "median": 1.0171854457040346,
+        "p95": 1.1942808817098163,
+        "workload": 1.0060050149235487
+      },
+      "oracle_plan_matches": 86,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.8113207547169812,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "deepdb_relationship",
+      "label": "DeepDB relationship",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 22.521735131961595,
+        "median": 13.727549499890301,
+        "sum": 2387.303923987929
+      },
+      "execution_ms": {
+        "mean": 10.261189858420897,
+        "median": 1.8324765005672816,
+        "sum": 1087.686124992615
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 3.2928554001310575,
+        "median": 4.33110191317924,
+        "p95": 7.500619260367378,
+        "workload": 2.044410929448817
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.010476393409584,
+        "median": 1.0090685964412947,
+        "p95": 1.1136013313376925,
+        "workload": 1.0039920106377365
+      },
+      "oracle_plan_matches": 106,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 1.0,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "price",
+      "label": "PRICE",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 53.49665813164908,
+        "median": 53.92028149617545,
+        "sum": 5670.645761954802
+      },
+      "execution_ms": {
+        "mean": 10.307890377280616,
+        "median": 1.8583869987196522,
+        "sum": 1092.6363799917453
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 8.791211748305198,
+        "median": 16.481706466144466,
+        "p95": 34.240242017435385,
+        "workload": 4.856160146298838
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.040395030822133,
+        "median": 1.0145731816969117,
+        "p95": 1.205550062958658,
+        "workload": 1.0085613586835986
+      },
+      "oracle_plan_matches": 105,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.9905660377358491,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "wanderjoin",
+      "label": "WanderJoin (100 ms)",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 512.6266302644547,
+        "median": 605.2822864985501,
+        "sum": 54338.42280803219
+      },
+      "execution_ms": {
+        "mean": 10.2536413207486,
+        "median": 1.7487314999016235,
+        "sum": 1086.8859799993515
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 87.24077616002631,
+        "median": 224.56243474237684,
+        "p95": 393.4241002072648,
+        "workload": 46.53369198680779
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0423892194478308,
+        "median": 1.0080986860983858,
+        "p95": 1.2766987699592878,
+        "workload": 1.003253434349845
+      },
+      "oracle_plan_matches": 106,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 1.0,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "lpbound",
+      "label": "LpBound",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 78.81881566030437,
+        "median": 92.35816599903046,
+        "sum": 8354.794459992263
+      },
+      "execution_ms": {
+        "mean": 10.678477103695359,
+        "median": 1.9384824990993366,
+        "sum": 1131.918572991708
+      },
+      "e2e_speedup": {
+        "pairs": 106,
+        "geomean": 12.72800084118888,
+        "median": 22.903076970996327,
+        "p95": 59.61837585050293,
+        "workload": 7.1547794713853845
+      },
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 1.0518033394195563,
+        "median": 1.0515699703208932,
+        "p95": 1.21230052312001,
+        "workload": 1.044820907303436
+      },
+      "oracle_plan_matches": 96,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 0.9056603773584906,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "financial",
+      "method": "oracle",
+      "label": "True-cardinality oracle",
+      "coverage": 106,
+      "total_queries": 106,
+      "cohort": "fresh_oracle_campaign",
+      "e2e_ms": null,
+      "execution_ms": {
+        "mean": 10.051971433999567,
+        "median": 1.4994575003584032,
+        "sum": 1065.508972003954
+      },
+      "e2e_speedup": null,
+      "execution_speedup": {
+        "pairs": 106,
+        "geomean": 0.9962192333427159,
+        "median": 0.9955012619542722,
+        "p95": 1.0420215633564398,
+        "workload": 0.9991420634888065
+      },
+      "oracle_plan_matches": 106,
+      "oracle_plan_pairs": 106,
+      "oracle_plan_share": 1.0
+    },
+    {
+      "dataset": "skew",
+      "method": "conditional",
+      "label": "CC",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 7.929370470037611,
+        "median": 6.603548004932236,
+        "sum": 507.4797100824071
+      },
+      "execution_ms": {
+        "mean": 7.1766928908800764,
+        "median": 5.851408503076527,
+        "sum": 459.3083450163249
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0,
+        "median": 1.0,
+        "p95": 1.0,
+        "workload": 1.0
+      },
+      "oracle_plan_matches": 59,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.921875,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "serial_voptimal",
+      "label": "Serial v-optimal",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 7.943037125528463,
+        "median": 6.662897496426012,
+        "sum": 508.3543760338216
+      },
+      "execution_ms": {
+        "mean": 7.197093703553037,
+        "median": 5.954408501565922,
+        "sum": 460.61399702739436
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 1.0006223797146119,
+        "median": 0.999074525970324,
+        "p95": 1.0321779712519472,
+        "workload": 1.0017235486149239
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0017830748152619,
+        "median": 0.9985860414953587,
+        "p95": 1.0370699348459846,
+        "workload": 1.002842648136565
+      },
+      "oracle_plan_matches": 49,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.765625,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "factorjoin",
+      "label": "FactorJoin 200-bin greedy",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 18.609703796983013,
+        "median": 17.156565496406984,
+        "sum": 1191.0210430069128
+      },
+      "execution_ms": {
+        "mean": 7.174402671353164,
+        "median": 5.922938500589225,
+        "sum": 459.1617709666025
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 2.2814122047731864,
+        "median": 2.138634592056324,
+        "p95": 3.230261605311939,
+        "workload": 2.34693332431657
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 0.9999583453077773,
+        "median": 0.9975812226459497,
+        "p95": 1.030168381711268,
+        "workload": 0.9996808809347516
+      },
+      "oracle_plan_matches": 41,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.640625,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "tkhist",
+      "label": "TkHist",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 13.776137141007894,
+        "median": 12.370599499263335,
+        "sum": 881.6727770245052
+      },
+      "execution_ms": {
+        "mean": 7.161009936908158,
+        "median": 5.904302997805644,
+        "sum": 458.3046359621221
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 1.645157824930161,
+        "median": 1.5554509412643016,
+        "p95": 2.367830995781213,
+        "workload": 1.7373557198598832
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 0.9958757366310927,
+        "median": 0.9924155765473452,
+        "p95": 1.0397755737769587,
+        "workload": 0.9978147380401566
+      },
+      "oracle_plan_matches": 35,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.546875,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "bayescard",
+      "label": "BayesCard",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 22.187788968381028,
+        "median": 20.464541001274483,
+        "sum": 1420.0184939763858
+      },
+      "execution_ms": {
+        "mean": 7.226940249665859,
+        "median": 5.960908500128426,
+        "sum": 462.52417597861495
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 2.7092853068227316,
+        "median": 2.5441470817999132,
+        "p95": 3.85527549711344,
+        "workload": 2.7981778695069326
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.005808872866688,
+        "median": 1.0013359976785308,
+        "p95": 1.044227502992763,
+        "workload": 1.007001464260737
+      },
+      "oracle_plan_matches": 38,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.59375,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "duckdb",
+      "label": "Native DuckDB",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 7.7604307189176325,
+        "median": 6.460011503804708,
+        "sum": 496.6675660107285
+      },
+      "execution_ms": {
+        "mean": 7.25655703126904,
+        "median": 5.964878997474443,
+        "sum": 464.41965000121854
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 0.9757555048230325,
+        "median": 0.9722619491603097,
+        "p95": 1.0136685862451753,
+        "workload": 0.9786944308178884
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.008687353811975,
+        "median": 1.003466829666158,
+        "p95": 1.0531214699648934,
+        "workload": 1.0111282650105389
+      },
+      "oracle_plan_matches": 24,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.375,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "postgres",
+      "label": "PostgreSQL 16.15",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 8.775377437359566,
+        "median": 7.4169575018459,
+        "sum": 561.6241559910122
+      },
+      "execution_ms": {
+        "mean": 7.230885078342908,
+        "median": 5.942507999861846,
+        "sum": 462.7766450139461
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 1.1037791944282527,
+        "median": 1.0891096761480283,
+        "p95": 1.1920861907587323,
+        "workload": 1.1066928289602216
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.007277436558604,
+        "median": 1.0024793711196622,
+        "p95": 1.0551796646495393,
+        "workload": 1.0075511364756458
+      },
+      "oracle_plan_matches": 31,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.484375,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "postgres19",
+      "label": "PostgreSQL 19",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 8.663762140486142,
+        "median": 7.331722001254093,
+        "sum": 554.4807769911131
+      },
+      "execution_ms": {
+        "mean": 7.196383249947758,
+        "median": 5.86723299784353,
+        "sum": 460.5685279966565
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 1.089244116094515,
+        "median": 1.079956082597433,
+        "p95": 1.160436928891261,
+        "workload": 1.0926166425472925
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0004749251478857,
+        "median": 0.997445282837294,
+        "p95": 1.0421060874348758,
+        "workload": 1.0027436535695575
+      },
+      "oracle_plan_matches": 36,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.5625,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "deepdb",
+      "label": "DeepDB RDC",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 19.287333108991334,
+        "median": 17.563038501975825,
+        "sum": 1234.3893189754453
+      },
+      "execution_ms": {
+        "mean": 7.161571014989931,
+        "median": 5.831142498209374,
+        "sum": 458.3405449593556
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 2.353315041465442,
+        "median": 2.2218497355209808,
+        "p95": 3.2682675308355322,
+        "workload": 2.4323914719171706
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 0.9976643646700616,
+        "median": 0.9981867880963227,
+        "p95": 1.0187901935269208,
+        "workload": 0.9978929186297826
+      },
+      "oracle_plan_matches": 47,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.734375,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "deepdb_relationship",
+      "label": "DeepDB relationship",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 17.343590406653675,
+        "median": 15.660859004128724,
+        "sum": 1109.9897860258352
+      },
+      "execution_ms": {
+        "mean": 7.189582484329549,
+        "median": 5.871902001672424,
+        "sum": 460.1332789970911
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 2.1321945956810557,
+        "median": 2.0275468378111374,
+        "p95": 2.8308896874282445,
+        "workload": 2.187259439092825
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0011311417039288,
+        "median": 0.9966449313644759,
+        "p95": 1.0506285617056386,
+        "workload": 1.001796035255438
+      },
+      "oracle_plan_matches": 37,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.578125,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "price",
+      "label": "PRICE",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 68.84774596887411,
+        "median": 64.59220499527873,
+        "sum": 4406.255742007943
+      },
+      "execution_ms": {
+        "mean": 7.270874875093369,
+        "median": 5.941847994108684,
+        "sum": 465.33599200597564
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 7.57388685472711,
+        "median": 7.092050738359573,
+        "p95": 13.9109940252865,
+        "workload": 8.682624456635779
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0155960316771984,
+        "median": 1.0126033095797973,
+        "p95": 1.0508136101296317,
+        "workload": 1.013123312596109
+      },
+      "oracle_plan_matches": 32,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.5,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "wanderjoin",
+      "label": "WanderJoin (100 ms)",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 511.11781290580893,
+        "median": 509.70926249647164,
+        "sum": 32711.54002597177
+      },
+      "execution_ms": {
+        "mean": 7.287895625609053,
+        "median": 6.042033499397803,
+        "sum": 466.4253200389794
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 64.09965785364113,
+        "median": 63.58899948760059,
+        "p95": 100.25643078860574,
+        "workload": 64.45881357632979
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0215893003530654,
+        "median": 1.0175192065962788,
+        "p95": 1.0681843696305116,
+        "workload": 1.015494983054143
+      },
+      "oracle_plan_matches": 47,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.734375,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "lpbound",
+      "label": "LpBound",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "original_baseline_campaign",
+      "e2e_ms": {
+        "mean": 51.38786798443107,
+        "median": 49.42007249701419,
+        "sum": 3288.8235510035884
+      },
+      "execution_ms": {
+        "mean": 7.276775265609103,
+        "median": 5.990613499307074,
+        "sum": 465.7136169989826
+      },
+      "e2e_speedup": {
+        "pairs": 64,
+        "geomean": 5.789176973885734,
+        "median": 5.340206992448763,
+        "p95": 10.528667004272712,
+        "workload": 6.480699593821264
+      },
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0146241192128747,
+        "median": 1.0112926165766,
+        "p95": 1.0533016375437059,
+        "workload": 1.013945472692054
+      },
+      "oracle_plan_matches": 27,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 0.421875,
+      "supplemental_fresh_native_plan_indices": [],
+      "censored_queries": 0
+    },
+    {
+      "dataset": "skew",
+      "method": "oracle",
+      "label": "True-cardinality oracle",
+      "coverage": 64,
+      "total_queries": 64,
+      "cohort": "fresh_oracle_campaign",
+      "e2e_ms": null,
+      "execution_ms": {
+        "mean": 6.984715828096455,
+        "median": 5.745765999563446,
+        "sum": 447.0218129981731
+      },
+      "e2e_speedup": null,
+      "execution_speedup": {
+        "pairs": 64,
+        "geomean": 1.0002914412689723,
+        "median": 1.0021214810182533,
+        "p95": 1.0179469349224386,
+        "workload": 1.0008965782125177
+      },
+      "oracle_plan_matches": 64,
+      "oracle_plan_pairs": 64,
+      "oracle_plan_share": 1.0
+    }
+  ]
+}

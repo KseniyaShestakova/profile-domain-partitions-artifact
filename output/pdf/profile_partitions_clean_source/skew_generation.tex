@@ -1,0 +1,26 @@
+\subsection{SKEW: Synthetic Workload Generation}
+\label{sec:skew}
+SKEW is a fixed synthetic workload designed to change join-key frequency distributions through local filters. It contains three bag relations $R,S,T$, each with columns \texttt{k}, \texttt{cohort}, and \texttt{active}. We use 2,048 shared keys and the degree multiset
+\[
+ d_j=24+\left\lfloor 256/j^{0.6}\right\rfloor,
+ \qquad j=1,\ldots,2048.
+\]
+Each relation independently permutes these degrees over the same key IDs and materializes that many rows per key. Thus every relation has 61,095 rows and the same marginal degree multiset, while a particular key generally has different frequencies across relations. Every key occurs in every unfiltered relation; this construction does not remove full-table key support.
+
+A random balanced assignment places the keys into eight hidden cohorts, $h(k)\in\{0,\ldots,7\}$, shared across the relations. Independently for each row, \texttt{cohort} equals $h(k)$ with probability $\rho=0.95$; otherwise it is uniform over the eight cohorts. The total probability of matching $h(k)$ is therefore $\rho+(1-\rho)/8$, rather than exactly $\rho$. Independently of keys, cohorts, and other rows, \texttt{active} is Bernoulli with $\beta=0.5$. We fix seed 17 and use separate pseudorandom streams for hidden cohorts, each relation's degree permutation, cohort noise, dependence choices, and active flags. This saved configuration is named SKEW; it is one configuration of the broader SKEW-2 generation study, not an average over seeds.
+
+The workload contains 64 \texttt{COUNT(*)} equijoins on \texttt{k}: 32 join $R$ with $S$, and 32 join $R,S,T$. Every participating relation is filtered by \texttt{active=1}. For each join arity, four families contribute eight queries each, indexed by $g=0,\ldots,7$. Number the participating relations by $i=0,1,2$:
+\begin{enumerate}
+\item \emph{Aligned equalities}: every relation filters \texttt{cohort}$=g$.
+\item \emph{Different-cohort equalities}: relation $i$ filters \texttt{cohort}$=(g+i)\bmod 8$.
+\item \emph{Aligned ranges}: every relation filters $g\le\texttt{cohort}<\min(g+2,8)$.
+\item \emph{Different ranges}: relation $i$ filters $a_i\le\texttt{cohort}<a_i+3$, using the following start triples in order:
+\[
+\begin{aligned}
+ &(0,1,2),\ (1,2,3),\ (2,3,4),\ (3,4,5),\\
+ &(2,1,0),\ (3,2,1),\ (0,3,5),\ (5,2,0).
+\end{aligned}
+\]
+Two-relation queries use the first two entries. All new-family ranges have width three and stay within $[0,8)$; the first six patterns overlap and the final two have no common cohort. With noisy row cohorts, the latter need not have empty joins.
+\end{enumerate}
+The hidden-cohort filters selectively retain different portions of the key domain; independent degree ranks prevent identical cross-relation frequency vectors, while active flags independently thin the retained rows. No estimated cardinalities or answer labels determine the generated data or queries. All 64 answers in this fixed configuration are positive and were independently checked by exact SQL joins of filtered, grouped key counts. The saved package \texttt{datasets/SKEW/} includes the full CSV tables, SQL workload, exact answers, checksums, and a standalone generator. The auxiliary unique-key dictionary used by some learned-baseline schema adapters preserves multiplicities and is not a fourth logical dataset table.

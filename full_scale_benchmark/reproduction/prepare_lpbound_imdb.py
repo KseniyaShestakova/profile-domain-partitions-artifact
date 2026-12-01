@@ -50,7 +50,9 @@ def main():
     LpBoundPaths.GENERATED_SQL_DIR = out/'generated/sql'
     LpBoundPaths.GENERATED_SQL_DIR.mkdir(parents=True)
     (out/'data/datasets').mkdir(parents=True)
-    (out/'data/datasets/imdb').symlink_to(ROOT/'full_scale_benchmark/reproduction/data/imdb',target_is_directory=True)
+    from lpbound_csv_paths import stage_csv_directory
+    csv_transport=stage_csv_directory(ROOT/'full_scale_benchmark/reproduction/data/imdb',out/'data/datasets/imdb')
+    (out/'csv_transport.json').write_text(json.dumps(csv_transport,indent=2)+'\n')
     shutil.copytree(SOURCE/'data/sql_scripts',out/'data/sql_scripts')
     queries = (SOURCE/'benchmarks/workloads/joblight/joblightQueries.sql').read_text().splitlines()
     truths = json.loads((ROOT/'imdb_full_study/queries.json').read_text())

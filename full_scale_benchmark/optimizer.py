@@ -47,6 +47,10 @@ def choose(query, estimate):
 
 
 def execute(db, query, estimator, truth, timeout_seconds):
+    import os
+    if os.environ.get('CARDEST_NATIVE_DUCKDB_LIBRARY'):
+        import native_optimizer
+        return native_optimizer.execute(db,query,estimator,truth,timeout_seconds)
     start=time.perf_counter();order,calls,unavailable=choose(query,estimator.estimate)
     planning=time.perf_counter()-start
     db.execute("SET disabled_optimizers='join_order,build_side_probe_side'")

@@ -11,6 +11,7 @@ import sys
 import time
 import traceback
 import random
+import copy
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE/'deps_legacy'))
@@ -45,9 +46,21 @@ def run(args):
     result=dict(dataset=args.dataset,method=args.method,status='starting',rows=[],metrics={},
                 configuration=vars(args),timing_scope='SQL/IR serialization, estimator parsing, query-specific inference preparation and evaluation; no answer caching',
                 end_to_end_scope='common external left-deep DP optimizer, cumulative estimated cardinality cost, DuckDB with join reordering disabled')
+    if os.environ.get('CARDEST_NATIVE_DUCKDB_LIBRARY'):
+        result['end_to_end_scope']='Native patched DuckDB optimizer and physical planner; fresh connected-subset CE and bridge, native prepare, prepared execution; all optimizer passes enabled'
     result['total_query_count']=min(args.limit,QUERY_COUNTS[args.dataset]) if args.limit else QUERY_COUNTS[args.dataset]
     result['environment']=dict(platform=platform.platform(),python=sys.version)
     result['implementation_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [*HERE.glob('*.py'),*HERE.glob('adapters/*.py'),*HERE.glob('reproduction/*.py'),ROOT/'cpp/tools/native_bridge.cpp']}
+    if os.environ.get('CARDEST_NATIVE_DUCKDB_LIBRARY'):
+        snapshot=directory/'native_integration_source';snapshot.mkdir(exist_ok=True)
+        files=[HERE/'native_optimizer.py',HERE/'optimizer.py',HERE/'run_one.py',
+               *[p for p in (HERE/'native_duckdb').iterdir() if p.is_file() and p.suffix in ('.py','.cpp','.hpp','.patch')]]
+        result['native_integration_sources']={}
+        for source in files:
+            name=str(source.relative_to(HERE)).replace('/','__')
+            content=source.read_bytes();(snapshot/name).write_bytes(content)
+            result['native_integration_sources'][str(source.relative_to(ROOT))]=dict(
+                sha256=hashlib.sha256(content).hexdigest(),snapshot=str(snapshot/name))
     def save():
         result['summary']=summary(result['rows'])
         temporary=path.with_suffix('.tmp');temporary.write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');temporary.replace(path)
@@ -57,6 +70,13 @@ def run(args):
         tables,domains,queries,compiled,*_=full.bench.study.load(args.dataset)
         result['total_query_count']=min(args.limit,len(compiled)) if args.limit else len(compiled)
         result['workload_sha256']=hashlib.sha256(json.dumps([(sql(q),queries[i]['truth']) for i,q in enumerate(compiled)],sort_keys=True).encode()).hexdigest()
+        resume_path=getattr(args,'resume_result',None)
+        if resume_path:
+            resume_path=Path(resume_path).resolve();resumed=json.loads(resume_path.read_text())
+            if (resumed['dataset'],resumed['method'],resumed['workload_sha256'])!=(args.dataset,args.method,result['workload_sha256']):raise ValueError('Resume workload mismatch')
+            if resumed['configuration']['execution_repeats']!=args.execution_repeats:raise ValueError('Resume repetition mismatch')
+            result['rows']=copy.deepcopy(resumed['rows'])
+            result['resume_provenance']=dict(source=str(resume_path),sha256=hashlib.sha256(resume_path.read_bytes()).hexdigest(),preserved_indices=[r['index'] for r in resumed['rows'] if r.get('end_to_end')])
         training=full.training_filters(compiled,tables)
         result['source_rows']={t:len(df) for t,df in tables.items()}
         result['source_columns']={t:list(df.columns) for t,df in tables.items()}
@@ -92,6 +112,7 @@ def run(args):
         result['status']='running';save()
         selected=range(len(compiled)) if not args.limit else range(min(args.limit,len(compiled)))
         for i in selected:
+            if any(r['index']==i for r in result['rows']):continue
             query=compiled[i];truth=queries[i]['truth'];row=dict(index=i,truth=truth,sql=sql(query),estimate=None,error=None)
             if hasattr(estimator,'set_query_sql'):
                 estimator.set_query_sql(queries[i]['sql'], len(query[0]))
@@ -117,13 +138,17 @@ def run(args):
         if not args.skip_execution:
             for row in result['rows']:
                 if row['estimate'] is None:continue
-                query=compiled[row['index']];truth=row['truth'];e2e=[]
+                e2e=row.get('end_to_end',[])
+                if len(e2e)>=args.execution_repeats or any(e['status']!='ok' for e in e2e):continue
+                query=compiled[row['index']];truth=row['truth']
                 if hasattr(estimator,'set_query_sql'):
                     estimator.set_query_sql(queries[row['index']]['sql'], len(query[0]))
-                for repeat in range(args.execution_repeats):
+                if resume_path:estimator.estimate(query) # restore warm inference state, outside timing
+                for repeat in range(len(e2e),args.execution_repeats):
                     try:e2e.append(optimizer.execute(db,query,estimator,truth,args.query_timeout))
                     except Exception:
-                        e2e.append(dict(status='failed_or_timeout',error=traceback.format_exc()));break
+                        e2e.append(dict(status='failed_or_timeout',error=traceback.format_exc()));row['end_to_end']=e2e;save();break
+                    row['end_to_end']=e2e;save()
                 row['end_to_end']=e2e;save()
         result['stage']='finished'
         result['status']='complete' if all(r['error'] is None for r in result['rows']) else 'partial_query_failures'

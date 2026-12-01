@@ -1,4 +1,4 @@
-"""Check the anonymous export and recompute the paper's Table 6 statistics."""
+"""Check the artifact and recompute the paper's Table 6 statistics."""
 import csv
 import hashlib
 import json
@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def local(path):
     value = str(path)
+    original = '/Users/kseniya/projects/cardinality_experiments_preview/'
+    if value.startswith(original): value = value[len(original):]
     if value.startswith('/artifact/'): value = value[len('/artifact/'):]
     p = ROOT/value
     assert p.resolve().is_relative_to(ROOT), path

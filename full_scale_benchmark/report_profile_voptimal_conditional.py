@@ -12,7 +12,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from pypdf import PdfReader
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path('/Users/kseniya/projects/cardinality_experiments_preview')
 SOURCE=ROOT/'full_scale_benchmark/results/profile_voptimal_cc_20261124'
 DEST=ROOT/'output/pdf/profile_voptimal_conditional_comparison.pdf'
 VALIDATION=json.loads((SOURCE/'validation.json').read_text())

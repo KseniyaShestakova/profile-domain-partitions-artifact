@@ -1,5 +1,5 @@
 \begin{table*}[p]\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Eleven partition strategies inside the same budgeted conditional-count (CC) estimator: mean CE latency (ms) and mean/median/P95/P99 q-error. Every strategy completes every query in each dataset. CE averages per-query median times from seven timed calls after two warmups. This is a separate timing cohort from the main-baseline and appendix ablation tables. Real-data configurations; TPC results are in Table~\ref{tab:tpc-cc-partition-accuracy} in Appendix~\ref{app:tpc-results}.}
+\caption{Eleven partition strategies inside the same budgeted conditional-count (CC) estimator: mean CE latency (ms) and mean/median/P95/P99 q-error. Every strategy completes every query in each dataset. CE averages per-query median times from seven timed calls after two warmups. This is a separate timing cohort from the main-baseline and appendix ablation tables. Real-data configurations and SKEW; TPC results are in Table~\ref{tab:tpc-cc-partition-accuracy} in Appendix~\ref{app:tpc-results}.}
 \label{tab:cc-partition-accuracy}
 \fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
  & & \multicolumn{4}{c}{q-error}\\
@@ -45,4 +45,20 @@ Characteristic role sets (adaptation) & 0.036 & 1.350 & 1.061 & 2.779 & 3.699 \\
 SumRDF typed degrees (adaptation) & 0.034 & 1.138 & 1.052 & 1.579 & 1.835 \\
 MHIST-2 profile space (adaptation) & 0.032 & 1.122 & 1.028 & 1.532 & 2.020 \\
 STHoles profile windows (adaptation) & 0.030 & 2.555 & 1.084 & 1.958 & 21.808 \\
+% SKEW_PARTITION_ROWS_START
+\midrule
+\multicolumn{6}{l}{\textbf{SKEW (64 queries)}}\\*
+\midrule
+Ours: degree-preserving spectral & 0.010 & 1.336 & 1.009 & 4.073 & 5.988 \\
+frequency + heavy keys & 0.010 & 23.224 & 7.452 & 108.399 & 195.313 \\
+Serial V-optimal (F,F) & 0.011 & 21.638 & 6.285 & 98.115 & 182.447 \\
+End-biased (F,F) & 0.010 & 21.304 & 5.730 & 100.530 & 195.657 \\
+Compressed (F,F) & 0.010 & 25.611 & 9.010 & 132.686 & 186.133 \\
+MaxDiff (F,F) & 0.010 & 22.140 & 6.464 & 104.894 & 185.558 \\
+FactorJoin GBSA transfer & 0.010 & 22.110 & 7.964 & 98.520 & 187.614 \\
+Characteristic role sets (adaptation) & 0.010 & 31.333 & 9.526 & 116.162 & 217.458 \\
+SumRDF typed degrees (adaptation) & 0.010 & 25.728 & 9.162 & 110.783 & 189.143 \\
+MHIST-2 profile space (adaptation) & 0.010 & 15.030 & 4.117 & 44.706 & 191.205 \\
+STHoles profile windows (adaptation) & 0.010 & 25.258 & 5.050 & 77.692 & 346.435 \\
+% SKEW_PARTITION_ROWS_END
 \bottomrule\end{tabular}}\end{table*}

@@ -10,6 +10,11 @@ source = Path(__file__).resolve().parents[1] / 'vendor/LpBound'
 sys.path.insert(0, str(source / 'src'))
 with contextlib.redirect_stdout(sys.stderr):
     import duckdb
+    original_duckdb_connect=duckdb.connect
+    def single_thread_connect(*args,**kwargs):
+        kwargs['config']=dict(kwargs.get('config',{}),threads=1,memory_limit='8GB')
+        return original_duckdb_connect(*args,**kwargs)
+    duckdb.connect=single_thread_connect
     from lpbound.config.paths import LpBoundPaths
     from lpbound.config.lpbound_config import LpBoundConfig
     from lpbound.acyclic.lpbound import estimate
@@ -32,7 +37,7 @@ with contextlib.redirect_stdout(sys.stderr):
         names = ['badges', 'comments', 'postHistory', 'postLinks', 'posts', 'tags', 'users', 'votes']
         counts = {t: db.execute('SELECT COUNT(*) FROM "' + t + '"').fetchone()[0] for t in names}
         db.close()
-print(json.dumps({'ready': True, 'base_counts': counts}), flush=True)
+print(json.dumps({'ready': True, 'base_counts': counts, 'duckdb_threads':1}), flush=True)
 for line in sys.stdin:
     try:
         request = json.loads(line)

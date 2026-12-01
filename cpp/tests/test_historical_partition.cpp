@@ -1,4 +1,5 @@
 #include "cardest/historical_partition.hpp"
+#include <algorithm>
 #include "cardest/preprocessor.hpp"
 #include <cmath>
 #include <iostream>

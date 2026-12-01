@@ -252,10 +252,8 @@ def main():
         role_file.write_text(str(len(roles)) + '\n' + '\n'.join(json.dumps(d) + ' ' + str(len(rs)) + '\n' + '\n'.join(json.dumps(t) + ' ' + json.dumps(c) for t, c in rs) for d, rs in roles.items()) + '\n')
         full_maps, _ = full.read_synopsis(reference_path.parent / 'synopsis.bin')
         meta = selection[dataset]['sources']['conditional']
-        selected_path = ROOT / str(meta['source']).removeprefix('/artifact/')
-        _provenance = json.loads((ROOT / 'review/export_provenance.json').read_text())
-        _record = next(x for x in _provenance if x['path'] == str(selected_path.relative_to(ROOT)))
-        assert sha(selected_path) == _record['exported_sha256']
+        selected_path = Path(meta['source'])
+        assert sha(selected_path) == meta['sha256']
         selected = json.loads(selected_path.read_text())
         cap = selected['metrics']['synopsis_budget_bytes']
         dataset_records = []

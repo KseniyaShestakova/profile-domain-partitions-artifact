@@ -5,9 +5,7 @@ from repro_paths import executable, configure
 configure()
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'full_scale_benchmark'))
-import run_one
-from common import sql,OPS
-from adapters.learned import Names,relationships
+from lpbound_transport_contract import sql,OPS,Names,relationships
 import numpy as np
 import duckdb
 
@@ -47,7 +45,10 @@ class Estimator:
    schema['groupby_variables'][t.upper()]=[['*']]
    schema['equality_predicate_variables'][t.upper()]=list(schema['relations'][t.upper()])
    schema['range_predicate_variables'][t.upper()]=list(schema['relations'][t.upper()])
-  for child,fk,parent,pk in relationships(tables,domains):
+  # Declare only verified PK/FK dependencies. Nonunique SKEW join roles remain
+  # join variables without invented functional dependencies.
+  pk_domains={d:roles for d,roles in domains.items() if any(tables[t][c].notna().all() and tables[t][c].is_unique for t,c in roles)}
+  for child,fk,parent,pk in relationships(tables,pk_domains):
    schema['fk_pk_joins_dict'].setdefault(child.upper(),[]).append(dict(pk_relation=parent.upper(),fk=fk.upper(),pk=pk.upper()))
   schema_path=paths.SCHEMAS_DIR/(name+'_schema.json');schema_path.write_text(json.dumps(schema))
   con=duckdb.connect(str(self.db));con.execute('SET threads=1')
@@ -130,6 +131,7 @@ def worker():
    print(json.dumps(response),file=out,flush=True)
 
 def main():
+ import run_one
  p=argparse.ArgumentParser();p.add_argument('dataset');p.add_argument('--output',required=True);p.add_argument('--numeric-encoding',choices=['rank']);a=p.parse_args()
  def adapter(_):
   def build(tables,domains,training,directory,config):

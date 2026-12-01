@@ -1,19 +1,20 @@
 \begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}
-\caption{Preprocessing (s) and compact serialized inference state (MiB). --: unknown/unavailable; n/e: no selected experiment. Native PostgreSQL catalog storage is unavailable; preprocessing reports ANALYZE. Original configurations and timing cohorts are retained. Real-data configurations; TPC configurations appear in Table~\ref{tab:tpc-prep} in Appendix~\ref{app:tpc-results}.}\label{tab:prep}
-\fitwidth{\textwidth}{\begin{tabular}{lrrrrrr}\toprule
-Method & \multicolumn{2}{c}{STATS-CEB} & \multicolumn{2}{c}{Full IMDb} & \multicolumn{2}{c}{Financial} \\
- & Prep. & MiB & Prep. & MiB & Prep. & MiB \\\midrule
-CC & 1.030 & 3.547 & 7.263 & 24.46 & 0.305 & 1.944 \\
-Serial V-optimal (F,F) & 0.088 & 3.559 & 2.142 & 30.17 & 0.034 & 1.944 \\
-FactorJoin & 168.51 & 6.158 & 645.79 & 1.087 & 8.009 & 6.850 \\
-TKHist & 21.75 & 2.634 & 503.60 & 0.792 & 14.38 & 0.598 \\
-BayesCard & 40.07 & 6.095 & 221.35 & 22.21 & 22.01 & 2.534 \\
-DuckDB & – & – & – & – & – & – \\
-PostgreSQL & 0.111 & -- & 0.859 & -- & 0.091 & -- \\
-DeepDB (RDC) & 911.43 & 175.98 & 393.80 & 48.78 & n/e & n/e \\
-PRICE & 10.33 & 41.23 & 216.73 & 48.54 & 12.60 & 41.21 \\
-Wander Join & 4.244 & 140.55 & 167.46 & 5799.01 & 6.385 & 156.23 \\
-LpBound & 10.86 & – & 127.58 & 1.264 & 10.35 & 21.44 \\
-DeepDB (rel.) & 603.06 & 184.05 & 213.11 & 12.26 & 61.01 & 83.48 \\
-DeepDB (Python) & n/e & n/e & 294.55 & 37.80 & n/e & n/e \\
-\bottomrule\end{tabular}}\end{table*}
+\caption{Preprocessing (s) and compact serialized inference state (MiB). --: unknown/unavailable; n/e: no selected experiment. Native PostgreSQL catalog storage is unavailable; preprocessing reports ANALYZE. Original configurations and timing cohorts are retained. Real-data configurations and SKEW; TPC configurations appear in Table~\ref{tab:tpc-prep} in Appendix~\ref{app:tpc-results}.}\label{tab:prep}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrrrrr}\toprule
+Method & \multicolumn{2}{c}{STATS-CEB} & \multicolumn{2}{c}{Full IMDb} & \multicolumn{2}{c}{Financial} & \multicolumn{2}{c}{SKEW} \\
+ & Prep. & MiB & Prep. & MiB & Prep. & MiB & Prep. & MiB \\\midrule
+CC & 1.030 & 3.547 & 7.263 & 24.46 & 0.305 & 1.944 & 0.015 & 0.818 \\
+Serial V-optimal (F,F) & 0.088 & 3.559 & 2.142 & 30.17 & 0.034 & 1.944 & 0.007 & 0.824 \\
+FactorJoin & 168.51 & 6.158 & 645.79 & 1.087 & 8.009 & 6.850 & 2.040 & 0.140 \\
+FactorJoin optimized (greedy100) & n/e & n/e & n/e & n/e & n/e & n/e & 2.336 & 0.078 \\
+TKHist & 21.75 & 2.634 & 503.60 & 0.792 & 14.38 & 0.598 & 0.258 & 0.125 \\
+BayesCard & 40.07 & 6.095 & 221.35 & 22.21 & 22.01 & 2.534 & 1.929 & 0.198 \\
+DuckDB & – & – & – & – & – & – & -- & -- \\
+PostgreSQL & 0.111 & -- & 0.859 & -- & 0.091 & -- & 0.028 & -- \\
+DeepDB (RDC) & 911.43 & 175.98 & 393.80 & 48.78 & n/e & n/e & n/e & n/e \\
+PRICE & 10.33 & 41.23 & 216.73 & 48.54 & 12.60 & 41.21 & 2.136 & 41.12 \\
+Wander Join & 4.244 & 140.55 & 167.46 & 5799.01 & 6.385 & 156.23 & 0.435 & 18.56 \\
+LpBound & 10.86 & – & 127.58 & 1.264 & 10.35 & 21.44 & 0.261 & 0.779 \\
+DeepDB (rel.) & 603.06 & 184.05 & 213.11 & 12.26 & 61.01 & 83.48 & 2.943 & 0.048 \\
+DeepDB (Python) & n/e & n/e & 294.55 & 37.80 & n/e & n/e & n/e & n/e \\
+\bottomrule\end{tabular}}\par\smallskip\begin{minipage}{0.98\textwidth}\footnotesize SKEW reuses the baseline campaign\textquotesingle s first saved native CC/Serial construction and the recorded external-adapter build boundaries. PostgreSQL reports ANALYZE only; its catalog size and DuckDB\textquotesingle s isolated build/state are unavailable. PRICE size includes its pretrained checkpoint, whose pretraining cost is unknown and excluded. Wander Join size includes retained heap tables and indexes. Native CC state is the packed synopsis plus count sidecar. Table~\ref{tab:cc-partition-cost} instead uses medians of three constructions from a separate cohort.\end{minipage}\end{table*}

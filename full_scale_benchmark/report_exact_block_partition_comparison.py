@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle,PageBreak
 from pypdf import PdfReader
 
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path('/Users/kseniya/projects/cardinality_experiments_preview')
 SOURCE=ROOT/'full_scale_benchmark/results/exact_block_partitions_20261124'
 DEST=ROOT/'output/pdf/exact_block_partition_comparison.pdf'
 DATASETS=['stats','imdb_1pct','imdb_full','financial','tpch_0.01','tpch_0.1','tpcds']

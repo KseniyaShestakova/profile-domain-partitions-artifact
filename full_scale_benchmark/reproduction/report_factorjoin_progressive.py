@@ -26,13 +26,19 @@ def metrics(record):
     e2e=[r for r in good if successful(r)]
     result=dict(ce_coverage=len(good),e2e_coverage=len(e2e),
         ce_median_ms=1000*st.median(r['estimation_seconds'] for r in good) if good else None,
-        q50=quantile([r['qerror'] for r in good],.5),q95=quantile([r['qerror'] for r in good],.95))
+        ce_mean_ms=1000*st.mean(r['estimation_seconds'] for r in good) if good else None,
+        ce_p95_ms=quantile([1000*r['estimation_seconds'] for r in good],.95),
+        q50=quantile([r['qerror'] for r in good],.5),q95=quantile([r['qerror'] for r in good],.95),
+        q99=quantile([r['qerror'] for r in good],.99))
     for field,name in [('planning_and_estimation_seconds','plan'),('execution_seconds','exec'),('total_seconds','e2e')]:
         values=[1000*timing(r,field) for r in e2e]
         result[name+'_mean_ms']=st.mean(values) if values else None
         result[name+'_median_ms']=st.median(values) if values else None
     values=[1000*r['all_subplan_estimation_seconds'] for r in good if 'all_subplan_estimation_seconds' in r]
-    if values: result['all_subplan_median_ms']=st.median(values)
+    if values:
+        result['all_subplan_median_ms']=st.median(values)
+        result['all_subplan_mean_ms']=st.mean(values)
+        result['all_subplan_p95_ms']=quantile(values,.95)
     return result
 
 
@@ -54,6 +60,8 @@ def main():
         pgpath=ROOT/'full_scale_benchmark/results/postgres_native_fixed_20261125'/ds/'postgres/result.json'
         pg=json.loads(pgpath.read_text())
         assert a['status']==b['status']=='complete',(ds,a['status'],b['status'])
+        assert a['metrics']['model_sha256']==b['metrics']['model_sha256']
+        assert digest(Path(b['metrics']['model_path']))==b['metrics']['model_sha256'],'Trained model changed'
         assert len(a['rows'])==len(b['rows'])==len(old['rows'])==len(pg['rows'])
         assert a['workload_sha256']==b['workload_sha256']==pg['workload_sha256']
         rowpairs=[];subplans=0;reuse=dict(bn_computations=0,bn_reuses=0,elimination_computations=0,elimination_reuses=0)
@@ -64,6 +72,7 @@ def main():
             assert ar['error'] is None and br['error'] is None
             assert ar['historical_estimate_matches'] and br['historical_estimate_matches'],(ds,ar['index'],'historical prediction changed')
             assert math.isclose(ar['estimate'],br['estimate'],rel_tol=1e-12,abs_tol=1e-8)
+            assert math.isclose(br['progressive_full_estimate'],br['estimate'],rel_tol=1e-12,abs_tol=1e-8), (ds,br['index'],'Batch/standalone root mismatch')
             audit=br['subplan_audit'];subplans+=audit['subplans']
             assert audit['all_subplan_estimates_match']
             assert audit['independent'].keys()==audit['progressive'].keys()
@@ -81,8 +90,16 @@ def main():
                 for mask,value in audit['independent'].items():
                     assert math.isclose(value,be['progressive_estimation']['estimates'][mask],rel_tol=1e-12,abs_tol=1e-8)
             data=dict(dataset=ds,index=ar['index'],
+                independent_ce_ms=1000*ar['estimation_seconds'],
+                progressive_ce_ms=1000*br['estimation_seconds'],
+                historical_factorjoin_ce_ms=1000*hr['estimation_seconds'],
+                historical_postgres_ce_ms=1000*pr['estimation_seconds'],
+                independent_batch_ms=1000*ar['all_subplan_estimation_seconds'],
+                progressive_batch_ms=1000*br['all_subplan_estimation_seconds'],
                 independent_plan_ms=1000*timing(ar,'planning_and_estimation_seconds'),
                 progressive_plan_ms=1000*timing(br,'planning_and_estimation_seconds'),
+                independent_execution_ms=1000*timing(ar,'execution_seconds'),
+                progressive_execution_ms=1000*timing(br,'execution_seconds'),
                 independent_e2e_ms=1000*timing(ar,'total_seconds'),
                 progressive_e2e_ms=1000*timing(br,'total_seconds'),
                 historical_factorjoin_e2e_ms=1000*timing(hr,'total_seconds') if successful(hr) else None,
@@ -90,7 +107,8 @@ def main():
                 batch_speedup=ar['all_subplan_estimation_seconds']/br['all_subplan_estimation_seconds'],
                 plan_speedup=timing(ar,'planning_and_estimation_seconds')/timing(br,'planning_and_estimation_seconds'),
                 e2e_speedup=timing(ar,'total_seconds')/timing(br,'total_seconds'),
-                subplans=audit['subplans'],qerror=br['qerror'])
+                subplans=audit['subplans'],qerror=br['qerror'],
+                historical_factorjoin_qerror=hr['qerror'],historical_postgres_qerror=pr['qerror'])
             rowpairs.append(data);pairs.append(data)
         reports[ds]=dict(queries=len(b['rows']),audited_subplans=subplans,reuse=reuse,
             independent=metrics(a),progressive=metrics(b),historical_factorjoin=metrics(old),historical_postgres=metrics(pg),
@@ -104,6 +122,7 @@ def main():
             evidence.append(dict(path=str(path),sha256=digest(path)))
         checks.append(dict(dataset=ds,queries=len(b['rows']),audited_subplans=subplans,passed=True))
     report=dict(datasets=reports,validation=checks,evidence=evidence,preservation=preservation,
+        report_script_sha256=digest(Path(__file__)),
         caveats=['Shared optimizer/DuckDB E2E, not native PostgreSQL execution',
                  'Fresh independent/progressive runs interleaved; preserved PostgreSQL and old FactorJoin are historical cohorts',
                  '2D progressive reuse adapter, not the incompatible legacy get_cardinality_bound_all implementation',
@@ -121,6 +140,10 @@ def main():
     for ds,r in reports.items():
         a,b,h,p=(r[k] for k in ('independent','progressive','historical_factorjoin','historical_postgres'))
         text.append(f"{ds} | {r['queries']} | {h['e2e_mean_ms']:.3f} | {p['e2e_mean_ms']:.3f} | {a['e2e_mean_ms']:.3f} | {b['e2e_mean_ms']:.3f} | {a['plan_mean_ms']:.3f} | {b['plan_mean_ms']:.3f}")
+    text+=['','Dataset | Historical FJ median E2E | Historical PG median E2E | Fresh independent median E2E | Progressive median E2E']
+    for ds,r in reports.items():
+        a,b,h,p=(r[k] for k in ('independent','progressive','historical_factorjoin','historical_postgres'))
+        text.append(f"{ds} | {h['e2e_median_ms']:.3f} | {p['e2e_median_ms']:.3f} | {a['e2e_median_ms']:.3f} | {b['e2e_median_ms']:.3f}")
     text+=['','Dataset | Independent batch | Progressive batch | Paired batch speedup (gmean) | Paired Plan+CE speedup (gmean) | Paired E2E speedup (gmean)']
     for ds,r in reports.items():
         a,b=r['independent'],r['progressive']
@@ -129,7 +152,7 @@ def main():
            'Positive values mean FactorJoin is slower; historical PG comparisons include cohort effects.']
     for ds,r in reports.items():
         text.append(f"{ds} | {r['historical_factorjoin_e2e_gap_vs_historical_pg_pct']:+.2f} | {r['independent_e2e_gap_vs_historical_pg_pct']:+.2f} | {r['progressive_e2e_gap_vs_historical_pg_pct']:+.2f}")
-    text+=['','Dataset | Independent standalone CE | Progressive standalone CE | Historical q50/q95 | New q50/q95 | BN reuses | Intermediate-factor reuses']
+    text+=['','Dataset | Independent standalone CE | Progressive standalone CE | Historical q50/q95 | New q50/q95 | Audited-pass BN reuses | Audited-pass intermediate-factor reuses']
     for ds,r in reports.items():
         a,b,h=(r[k] for k in ('independent','progressive','historical_factorjoin'))
         text.append(f"{ds} | {a['ce_median_ms']:.3f} | {b['ce_median_ms']:.3f} | {h['q50']:.6g}/{h['q95']:.6g} | {b['q50']:.6g}/{b['q95']:.6g} | {r['reuse']['bn_reuses']} | {r['reuse']['elimination_reuses']}")

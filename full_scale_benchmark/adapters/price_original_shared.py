@@ -5,6 +5,7 @@ types and all four statistics generators are used without changing their source.
 """
 import hashlib
 import importlib.util
+import json
 import math
 import os
 from pathlib import Path
@@ -25,6 +26,8 @@ class Estimator:
         self.torch = torch
         torch.set_num_threads(1)
         self.dataset = os.environ['PRICE_SHARED_DATASET']
+        self.integer_columns = {t:{c for c in frame if np.issubdtype(frame[c].dtype,np.integer)}
+                                for t,frame in tables.items()} if self.dataset in ('skew','skew2') else {}
         name = ('imdb' if self.dataset in ('imdb_full','imdb_1pct') else
                 'tpc_h' if self.dataset.startswith('tpch_') else self.dataset)
         vendor = ROOT / 'full_scale_benchmark/vendor/PRICE'
@@ -122,6 +125,10 @@ class Estimator:
         pgfile.write_bytes(pickle.dumps(dict(pg_stats=pg_stats, pg_class=pg_relations, ddl=ddl), pickle.HIGHEST_PROTOCOL))
         required = [stats / f for f in ('histogram40.pkl', 'fanout40.pkl', 'summary40.pkl', 'size.pkl', 'abbrev_col_type.pkl')]
         files = required + [checkpoint, pgfile]
+        if self.integer_columns:
+            transport = directory / 'integer_column_transport.json'
+            transport.write_text(json.dumps({t:sorted(columns) for t,columns in self.integer_columns.items()},sort_keys=True)+'\n')
+            files.append(transport)
         self.metrics = dict(preprocessing_seconds=time.perf_counter() - start,
             column_metadata_source=str(metadata),
             column_metadata_kind='supplied_schema' if config.get('column_metadata') else 'published',
@@ -131,10 +138,15 @@ class Estimator:
             pretraining_note='Published pretrained checkpoint; pretraining not rerun and not counted as zero.',
             state_size_kind='Unique original PRICE statistics + published checkpoint + exported PostgreSQL pg_stats, relation statistics and DDL; PG runtime/catalog overhead not isolated; base data excluded like other estimators.',
             config='Original fixed column metadata, four unchanged upstream statistics generators, SQL features, padding and checkpoint. CPU single thread; online PG EXPLAIN input, PG estimated singletons, no oracle counts or cached query estimates. Canonical common data; STATS dates converted to original numeric epoch convention. Schema join-pair fanouts cover DP subplans.')
+        if self.dataset in ('skew','skew2'):
+            self.metrics['sql_transport']='Exact >=n AND <n+1 to =n normalization on integer-typed SKEW columns; original DuckDB workload unchanged; no PRICE source or model changes'
 
     def statement(self, query):
         sources, conditions, seen = [], [], {}
         for table, columns, axes, predicates in query[0]:
+            if self.dataset in ('skew','skew2'):
+                from adapters.price_sql_transport import singleton_integer_ranges
+                predicates=singleton_integer_ranges(predicates,self.integer_columns[table])
             alias = self.alias[self.table_names[table]]
             sources.append(self.table_names[table] + ' ' + alias)
             for column, axis in zip(columns, axes):

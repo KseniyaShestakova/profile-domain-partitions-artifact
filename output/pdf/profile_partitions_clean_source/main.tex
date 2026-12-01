@@ -1,0 +1,386 @@
+\def\hidecomments{1}
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{pvldb}
+\usepackage{amsmath,amssymb,booktabs}
+\setlength{\emergencystretch}{2em}
+\newif\ifreviewcomments
+\ifdefined\hidecomments\reviewcommentsfalse\else\reviewcommentstrue\fi
+\newcommand{\draftcomment}[1]{\ifreviewcomments\par\noindent{\color{red}\raggedright\textbf{Template comment:} #1\par}\par\fi}
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{}
+\newsavebox{\paptablebox}
+\newcommand{\fitwidth}[2]{\sbox{\paptablebox}{#2}\ifdim\wd\paptablebox>#1\resizebox{#1}{!}{\usebox{\paptablebox}}\else\usebox{\paptablebox}\fi}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\D}{\mathcal{D}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title{Profile-Based Domain Partitions for Filtered Join Cardinality Estimation}
+\author{Kseniya Shastakova}
+\affiliation{\institution{EPFL}\city{Lausanne}\country{Switzerland}}
+\email{kseniya.shastakova@epfl.ch}
+\author{Christoph Koch}
+\affiliation{\institution{EPFL}\city{Lausanne}\country{Switzerland}}
+\email{christoph.koch@epfl.ch}
+\begin{abstract}
+Accurate cardinality estimation for select-project-join queries requires capturing
+both join-key skew and the effect of selection predicates on key frequencies.
+We present an estimator centered on profile-based partitioning of join attribute
+domains, which groups values by their per-relation frequencies and filter-relevant
+attribute distributions. By capturing distinctions missed by frequency-only
+histograms, these partitions reduce within-bucket variation and improve a
+piecewise-constant approximation of filtered frequencies. Our analysis links this
+variation to join estimation error. We estimate filtered key frequencies within
+each partition bucket using precomputed conditional counts for supported predicates
+and partition-aware weighted sampling otherwise, then combine these estimates
+through specialized factor evaluation to obtain the final join cardinality.
+Experiments demonstrate a favorable accuracy--latency trade-off against established
+estimators, achieving low median and tail q-error with submillisecond estimation
+latency.
+\end{abstract}
+\maketitle
+\vldbtopmatter
+\noindent\textbf{PVLDB Artifact Availability:} A public artifact URL has not yet been assigned. The project runbook documents the preserved experiments and source selection.
+
+\section{Introduction}
+Cardinality estimates guide join ordering, and estimation errors can substantially affect query plans~\cite{leis}. Filtered joins are particularly difficult: a predicate changes not only the number of surviving rows but also their distribution over join keys. Frequency histograms address unconditional skew, yet keys with equal unfiltered frequencies can respond differently to the same predicate. A small synopsis must retain useful distinctions before future predicate constants are known.
+
+Consider two keys with equal degrees in each of two tables. After filtering, both tables might retain only the first key. A single block treats the surviving mass as spread uniformly across both keys and underestimates their join by a factor of two. If the filters instead retain opposite keys, the true join is empty while the same block estimate remains positive. Equal initial degrees alone cannot distinguish these cases.
+\draftcomment{Many prior works relax join-key uniformity assumptions (this is discussed in FactorJoin, need to take some citations from there).}
+\draftcomment{Add microbenchmark confirming this claim.}
+
+We use data-derived per-key profiles that combine marginal attribute histograms with degrees in each table/column role. A low-rank spectral embedding followed by clustering groups keys with similar context. Degree-preserving features and heavy-key singleton protection provide explicit variants. At query time, weighted samples or preaggregated conditional counts construct factors over partition blocks. Factor contraction then produces a point estimate under SQL bag semantics.
+
+This design builds on histogram and factor-graph estimation, including FactorJoin~\cite{factorjoin}. We do not claim a new general factorization principle or novelty merely from substituting grouped counts for a learned conditional distribution. Our contributions are: (i) an implementation-specified profile partitioner with degree and heavy-key variants; (ii) a common estimator exposing the interaction between partitions, weighted samples, and conditional summaries; (iii) a separation of structural and sampling error with variance and boundary-sensitive guarantees; and (iv) an audited six-workload evaluation of accuracy, latency, storage, preprocessing, and controlled shared-engine execution.
+\draftcomment{Plain, degree-preserving, heavy-key-\allowbreak protected and higher-rank versions are presented and compared.}
+\draftcomment{Sampling and conditional count aggregation strategy for estimating filtered base table counts withing each block (not sure that this should be listed as contribution, but it makes sense to make a short discription of our system somewhere in the introduction and mention this there).}
+\draftcomment{Comparison to frequency-based partition strategy showing that indeed total frequency is insufficient because keys with similar total frequencies can behave differently after filters.}
+\draftcomment{Partition-based query estimator leveraging our partition strategies. Comparison to SOTA shows the advantage of using partitions. Write a few words about experimental results and superiority of our method.}
+
+The diagnostic evidence supports using profiles, but not a universal spectral advantage. An existing affine-fit audit explains much more filtered-count variation with full profiles than with combined frequency (Section~\ref{sec:analysis}). In the conditional-count partition comparison, degree-preserving spectral improves several accuracy tails; different partitioners win on different datasets. Conditional counts mitigate rare-filter sample misses, at a storage cost. End-to-end improvements depend on subplan estimates, optimizer objectives, and execution time.
+
+\input{related_work.tex}
+
+\section{Partition-Based Cardinality Estimator}
+\label{sec:estimator}
+\draftcomment{Here we introduce the main definitions regarding filtered frequency, partitions and cardinality estimation based on them, including formulas with exact cardinality and estimate where each frequency was replaced with the average from its block.}
+A query consists of atoms $R_i$ with local predicates $\phi_i$ and equality-variable scopes $V_i$, for $i=1,\ldots,m$. Let $V=\bigcup_iV_i$ and $d_v=|\{i:v\in V_i\}|$. For key assignment $x_{V_i}$, define the filtered frequency
+\begin{equation}
+f_i(x_{V_i})=\sum_{r\in R_i}\ind[\phi_i(r)=\mathrm{TRUE}]\ind[r[V_i]=x_{V_i}].
+\end{equation}
+Rows are occurrences, so duplicates contribute multiplicity. NULL join keys do not match; local UNKNOWN predicates do not pass. Shared domain encodings preserve equality across participating columns. The exact bag cardinality is
+\begin{equation}\label{eq:exact}
+ C=\sum_{x\in\prod_{v\in V}\D_v}\prod_i f_i(x_{V_i}).
+\end{equation}
+For each variable $v$, partition its non-NULL domain using $\pi_v$, with nonempty blocks $B_{v,b}$ and distinct-key sizes $n_v(b)=|B_{v,b}|$. Let
+\begin{equation}
+ F_i(b_{V_i})=\sum_{x_{V_i}:\pi(x_{V_i})=b_{V_i}} f_i(x_{V_i}).
+\end{equation}
+This is a joint count, retaining within-table dependencies between join variables. Replace $f_i$ by its cell mean,
+\begin{equation}
+ \bar f_i(x_{V_i})=F_i(\pi(x_{V_i}))/\prod_{v\in V_i}n_v(\pi_v(x_v)).
+\end{equation}
+Grouping Equation~\eqref{eq:exact} by complete block assignments gives
+\begin{equation}\label{eq:block}
+ C_\pi=\sum_b\prod_iF_i(b_{V_i})\prod_{v\in V}n_v(b_v)^{1-d_v}.
+\end{equation}
+The exponent follows because a complete cell has $\prod_v n_v(b_v)$ key assignments, whereas local densities divide by the corresponding domain sizes once per incident atom. For a two-table join, one block contributes $F_R(b)F_S(b)/n_b$; an $m$-table star contributes $\prod_iF_i(b)/n_b^{m-1}$. A path $R(x)\mathbin{\bowtie} S(x,y)\mathbin{\bowtie} T(y)$ yields
+\begin{equation*}
+ \sum_{a,b}\frac{F_R(a)F_S(a,b)F_T(b)}{n_x(a)n_y(b)}.
+\end{equation*}
+The expression also covers cycles and higher-arity factors. Singleton blocks and exact local counts recover the exact answer. Otherwise, uniformity within Cartesian cells is an approximation; it can assign mass to absent key combinations. Full-domain block sizes remain fixed after filtering and sampling.
+
+\section{Partition Strategies}
+\subsection{Frequency-Based Partitioning}
+\draftcomment{Base method, singleton blocks for the most frequent values, then grouping values with similar frequency into the same batch. Write the definition and motivation for introducing it.}
+For domain roles $j=(R,c)$, let $D_{x,j}$ count occurrences of key $x$ in column $c$ of table $R$, and let $g(x)=\sum_jD_{x,j}$. Sort keys by decreasing $g$, breaking ties by key order. With effective budget $K\le|\D|$, reserve $H=\lfloor K/4\rfloor$ heavy-key singletons and divide the remaining sequence into $K-H$ contiguous groups of nearly equal distinct-key count. This is not equal-row-mass binning. The motivation is exactness for constant filtered frequencies within cells; unconditional similarity is only a proxy for that requirement.
+
+\subsection{Join-Key Profiles and Spectral Partitioning}\label{sec:spectral-partitions}
+\draftcomment{Say that frequency before filtering is not sufficient to judge about filtered frequency. Support this by microbenchmark on our datasets.}
+\draftcomment{To address this limitation, we introduce reacher join-key profiles, capturing not only frequency information but also degrees and relation to other attributes distribution. Provide the definition.}
+For each domain role and retained context attribute, form up to eight value ranges using distinct empirical quantile boundaries at $1/8,\ldots,7/8$ across rows with a non-NULL role key. Include a separate NULL bin. For key $x$, concatenate its counts in these shared bins into $P_x$. Profiles are marginal attribute histograms, not joint attribute distributions. Every coordinate identifies a role, attribute, and bin; boundaries do not vary by key. If no context attributes exist, use degree profiles instead.
+
+Normalize context and log-degree coordinates as
+\begin{align}
+ H_{x,\ell}&=\sqrt{P_{x,\ell}/\max(1,\sum_aP_{x,a})},\\
+ L_{x,j}&=\log(1+D_{x,j})/s_j,\quad
+ s_j=\max(1,\sqrt{|\D|^{-1}\sum_x\log^2(1+D_{x,j})}).\nonumber
+\end{align}
+For $X=[H\ L]$, compute the leading $r$ eigenvectors $V_r$ of $X^\top X$ and embed keys as $Z=XV_r$, with $r$ capped by the requested rank, feature count, and key count. This is an uncentered truncated-SVD embedding, not construction of an all-pairs key affinity graph. We normalize eigenvector signs deterministically; repeated eigenspaces can still vary across numerical platforms.
+\draftcomment{We cluster join-key profile vectors using standard spectral clustering approach. Here, provide all the necessary formulas and definitions.}
+
+Cluster the embedding with farthest-first initialization and at most 25 Lloyd iterations. Fit on up to $\max(32768,K)$ evenly spaced tail positions, assign all keys, and repair empty clusters by moving a key from a largest cluster. Keys have equal clustering weight. The degree-preserving variant appends
+\begin{equation}
+ A_{x,j}=D_{x,j}/\max(1,\sqrt{|\D|^{-1}\sum_yD_{y,j}^2})
+\end{equation}
+after projection, clustering $[Z\ A]$. Thus raw role-degree distinctions survive dimensionality reduction; equal degrees inside a block are not enforced. Heavy-key protection instead reserves $H$ singletons and clusters the tail. Higher-rank spectral uses rank 32 rather than 16 without appending raw degrees. The main deployment uses rank 16, degree augmentation, and no protected singletons. Profile matrices and embeddings are fitting intermediates, not retained inference state.
+
+\section{Computing Filtered Frequencies}
+\draftcomment{Computing average filtered frequency over the block still requires scanning every original table entirely and evaluating filter predicate on it. To avoid this cost, we use sampling. Maybe add some references to show that this is a standard approach.}
+\subsection{Weighted Block-Stratified Sampling}
+Partition a table's row occurrences into strata using the tuple of join-block labels. Stratum $g$ has $N_g$ rows, of which $m_g$ are sampled uniformly without replacement. Retained rows receive inverse-inclusion weight $w(r)=N_g/m_g$~\cite{ht}. For sample $S_i$,
+\begin{equation}\label{eq:ht}
+ \widehat F_i(b)=\sum_{r\in S_i}w(r)\ind[\phi_i(r)=\mathrm{TRUE}]\ind[\pi(r[V_i])=b].
+\end{equation}
+Counts already include population scaling through weights. The total row budget is exact, with $1\le m_g\le N_g$. Capped square-root allocation starts with one row per stratum and repeatedly distributes remaining capacity proportionally to $\sqrt{N_g}$, using floors and deterministic residual allocation. It protects small groups more than proportional allocation but is not universally variance-optimal.
+\draftcomment{Describe the sampling strategy we evaluate, namely block-stratified with square-root allocation. Write formulas where needed.}
+If strata exceed half the row budget, successively coarsen sampling block labels, up to eight levels; a bounded category merge supplies the final fallback. These merges change only sampling strata. Inference partitions and full distinct-key block sizes remain unchanged. Every resulting stratum has positive inclusion probability. A table smaller than its budget is retained in full.
+
+\subsection{Conditional Counts and Fallback}
+For an eligible table with one declared join-key role and retained attributes $a$, CC stores observed grouped counts
+\begin{equation}
+ H_R(b,z)=\sum_{r\in R}\ind[\pi(r[k])=b]\ind[r[a]=z].
+\end{equation}
+A supported predicate returns $F_R^H(b;\phi)=\sum_zH_R(b,z)\ind[\phi(z)=\mathrm{TRUE}]$. Joint tuples preserve correlations among retained attributes. Marginals answer conjunctions on a single attribute; separate marginal selectivities are never multiplied to approximate a multi-attribute conjunction. NULL-key groups are included for unjoined scalar counts and excluded from joined factors.
+
+CC keeps block-only fallback samples. For each eligible table, a full-source scan constructs joint candidates; deployment selection orders candidates by serialized bytes per source row and retains joint summaries that fit, otherwise trying totals and low-cardinality marginals. Selection uses schema and data, without query-error feedback. This cap bounds deployed bytes, not peak construction memory. Unsupported bindings, predicates, multi-key tables, or evaluator scopes use samples. The dense CC path requires at most two query equality variables and a grid within the entry cap. Larger queries use sparse sample evaluation.
+
+Use exact $F_i^H$ where available and $\widehat F_i$ elsewhere in Equation~\eqref{eq:block}. Dense arrays accelerate small grids; general sparse variable elimination handles larger scopes~\cite{dechter}. CC is still a smoothed join estimator even if every local count is exact. The core rejects sampled self-joins because reusing one sample invalidates the independent-table argument; census self-joins are permitted.
+
+\section{Theoretical Guarantees}
+\label{sec:theory}
+\draftcomment{Write theorems with variance and boundary error bounds. Explain the intuition behind them: that our estimation is good when variance inside each block is small, and thus our partition strategies make sense.}
+\draftcomment{All the proofs are provided in the Appendix (add a link to relevant sections in Appendix).}
+All structural statements fix predicates and partitions and use exact local counts. They are valid for bag multiplicities and do not assume primary or foreign keys. Proofs are in Appendix~\ref{app:proofs}; these are mathematical bounds, not deployed online certificates.
+
+\begin{theorem}[Two-atom residual bound]\label{thm:two}
+For filtered shared-key count vectors $f,s$ and cell-averaging projection $P_\pi$, put $T_\pi=I-P_\pi$. Then
+\begin{equation}
+ C-C_\pi=(T_\pi f)^\top(T_\pi s),\qquad
+ |C-C_\pi|\le\sum_B\sqrt{V_f(B)V_s(B)},
+\end{equation}
+where $V_f(B)=\sum_{x\in B}(f(x)-\bar f_B)^2$.
+\end{theorem}
+The signed cell error is $|B|\operatorname{Cov}_B(f,s)$. Small within-block variation controls error; degree or profile similarity is a practical proxy, not an unconditional guarantee on filtered variance.
+
+For a general complete block cell $b$, let $N_b=\prod_vn_v(b_v)$ and use independent uniform keys in that cell. Define $\mu_i=\E_bf_i$, $\sigma_i^2=\E_b(f_i-\mu_i)^2$, and extrema $\ell_i,M_i$ over its local Cartesian cell, including implicit zero tuples.
+\begin{theorem}[General structural bounds]\label{thm:general}
+Define
+\begin{equation}\label{eq:variance}
+ B_{\rm var}(b)=\sum_{i<j}\sigma_i\sigma_j
+ \left(\prod_{k<j,k\ne i}\mu_k\right)\left(\prod_{k>j}M_k\right).
+\end{equation}
+For boundary $J_i=V_i\cap\bigcup_{j>i}V_j$, let $q_i(y)$ average $f_i$ over its nonboundary coordinates, and put $a_i=\E_y|q_i(y)-\mu_i|/2$. Define
+\begin{equation}\label{eq:boundary}
+ B_{\rm bd}(b)=\sum_i a_i\left(\prod_{j<i}\mu_j\right)
+ \left(\prod_{j>i}M_j-\prod_{j>i}\ell_j\right).
+\end{equation}
+Then $|C-C_\pi|\le\sum_bN_b\min(B_{\rm var}(b),B_{\rm bd}(b))$ for any atom order.
+\end{theorem}
+The boundary contains columns through which an atom can affect the remaining joins. Variation invisible after averaging private coordinates need not contribute to that atom's bound. These statistics require additional source computation; they are not all in the deployed synopsis. Neither bound establishes that spectral partitions always outperform frequency partitions. Better clustering loss need not order actual error.
+
+\begin{proposition}[Sampling target and local variance]\label{prop:sampling}
+Fix partitions, strata, allocations, summary selection, and query. For independently sampled distinct base tables, the hybrid estimator has expectation $C_\pi$. For a binary filtered-cell event with finite-population stratum variance $S_g^2$,
+\begin{equation}
+ \operatorname{Var}(\widehat F_i)=\sum_g N_g^2(1-m_g/N_g)S_g^2/m_g,
+\end{equation}
+with singleton strata contributing zero. Exact summary factors have zero sampling variance.
+\end{proposition}
+Thus $\widehat C_\pi-C=(\widehat C_\pi-C_\pi)+(C_\pi-C)$. Removing sampling fluctuation need not improve a realized q-error because it can cancel structural error. No positive-answer or relative-error guarantee follows from unbiasedness alone.
+
+\section{Evaluation}
+\draftcomment{Describe my MacBook configuration.}
+The retained measurements use an Apple M4 Pro with 24 GB unified memory, macOS, Release C++20 with Eigen 3.4.0. Common execution uses DuckDB 1.4.5. Most adapters run under Python 3.9.6; LpBound uses an isolated Python 3.12 environment with its pinned statistics dependencies. Numerical-library thread limits are one. Upstream DeepDB process pools retain their defaults, so preprocessing is not a strict single-core comparison. A shared machine lock prevents benchmark jobs from overlapping, without controlling unrelated applications.
+
+\subsection{Datasets and Workloads}
+\draftcomment{For each dataset, describe it briefly, including citations of the paper if it is used in some papers, or alternatively mention that the dataset is custom.}
+\draftcomment{Create a table summarizing datasets: mention the number of queries and database size (number of rows and total memory occupied by the database). In the same table, characterize queries (which predicates - equalities, inequalities, etc. are supported). Reference this table here.}
+Table~\ref{tab:data} summarizes three real-data configurations and the synthetic SKEW workload (Section~\ref{sec:skew}). The three TPC configurations are reported in Table~\ref{tab:tpc-data} in Appendix~\ref{app:tpc-results}. STATS-CEB uses the verified simplified eight-table Stack Exchange release and all 146 official full queries~\cite{stats}. IMDb uses six projected JOB-light tables at full scale~\cite{leis}. Financial uses the Berka relational banking data with a custom 106-query workload~\cite{berka}. TPC-H and TPC-DS use generated data and custom filtered COUNT-join workloads, not the complete analytical benchmark suites~\cite{tpch,tpcds}. Queries are inner equijoins with local comparisons and conjunctions; outer joins, cross-table inequalities, and distinct projections are outside scope.
+
+\begin{table*}[t]\centering\small
+\caption{Retained real-data projections and the synthetic SKEW workload. TPC projections are in Table~\ref{tab:tpc-data} in Appendix~\ref{app:tpc-results}. Payload is the normalized in-memory value-array footprint, eight bytes per retained numeric/encoded cell, computed from recorded row counts and column lists. It excludes validity masks, dictionaries, indexes, and object overhead; database/process resident memory was not isolated. All workloads use local comparison predicates and equijoins.}\label{tab:data}
+\begin{tabular}{lrrrrl}\toprule
+Dataset & Tables & Rows & Payload (MiB) & Queries & Predicate operators \\\midrule
+% DATASET_ROWS_START
+STATS-CEB & 8 & 1,029,842 & 44.37 & 146 & $=,\ne,<,\le,>,\ge$ \\
+Full IMDb & 6 & 62,121,470 & 987.09 & 70 & $=,\ne,<,\le,>,\ge$ \\
+Financial & 8 & 1,079,680 & 81.38 & 106 & $=,\ne,<,\le,>,\ge$ \\
+SKEW & 3 & 183,285 & 4.20 & 64 & $=,<,\ge$ \\
+% DATASET_ROWS_END
+\bottomrule\end{tabular}\end{table*}
+
+\input{skew_generation.tex}
+
+\subsection{Baselines and Configuration Fidelity}
+\draftcomment{For each baseline, summarize the method used there.}
+We compare the FactorJoin factor graph and bound estimator~\cite{factorjoin}, BayesCard's Bayesian networks~\cite{bayescard}, DeepDB's sum-product-network ensembles~\cite{deepdb}, DuckDB's native EXPLAIN estimates~\cite{duckdb}, standalone PostgreSQL's native statistics~\cite{postgresce}, PRICE's pretrained attention model~\cite{price}, XDB/Wander Join's random walks~\cite{wander}, and LpBound's degree-norm statistics and linear programs~\cite{lpbound}. FLAT and SumRDF are excluded from the reported tables. For FLAT, the supplied FSPN artifact lacks the multi-table ensemble/SQL pipeline. This is an artifact gap, not an algorithmic impossibility.
+Block and CC do not use training predicates or target answer labels, although the retained schema projection is benchmark-specific. FactorJoin, BayesCard, DeepDB, and LpBound construct data/statistics models in these selected configurations. PRICE uses external pretraining; its cost is unknown and excluded. Wander Join samples online. Standalone PostgreSQL uses data-only native statistics. The main comparison uses CC; Section~\ref{sec:filtered-frequency} separately compares it with sampling only. Supplementary sampling results are in Appendix~\ref{app:wa}.
+\draftcomment{Provide the summary of adaptations made to these methods for the cases where it diverges a lot from the original pipeline or where the original method didn't support our workload.}
+Original upstream algorithms are preferred by configuration fidelity, not lowest observed error. Schema transfers retain upstream training/inference with supplied metadata and transport. FactorJoin uses greedy-200 on STATS, fixed-start-key-200 on full IMDb, and recorded fallback configurations elsewhere. Financial and TPC-DS require original-generator key-pair metadata views. BayesCard receives a fresh-set constructor argument; TPC-H declares numeric dates continuous and retains two empty-support inference failures per scale. Relationship-based DeepDB is distinct from RDC. Original relationship construction uses a one-million-row cap; populations are checked against full-outer counts. The retained STATS and full-IMDb RDC rows have an audited inner/full-outer normalization concern and cannot establish superiority over correctly normalized DeepDB. Full IMDb additionally reports interpreted RDC as DeepDB (Python). Completed historical cohorts are retained; cross-cohort timing ratios are descriptive.
+
+LpBound uses its original statistics and OR-Tools estimator, 5,000 MCVs, 128 buckets, and $p_{\max}=10$. Financial and TPC transfers use reversible ordered integer transport: positive even codes identify values, and odd gap codes represent unseen literals, preserving comparisons and joins. Required dictionaries count toward state. PRICE retains the published checkpoint and original generators/features/model; supplied schema metadata replaces database-specific published metadata for transfers. Online PostgreSQL estimates provide features; they are not oracle singleton counts. XDB uses a disclosed NULL-key rejected-walk fix and numeric transport, with a 100 ms walk budget and uncontrolled RNG. The excluded SumRDF integrations use historical relational-to-RDF adaptations~\cite{sumrdf}. No original partial result is silently filled using an adapted estimator.
+
+\paragraph{Standalone PostgreSQL} PostgreSQL 16.15 (Homebrew) supplies native planner cardinalities~\cite{postgresce}. Each dataset is freshly loaded into an isolated schema using the same encoded values and NULLs. Integral columns use BIGINT and other numeric columns use DOUBLE PRECISION, matching the native input type policy. The default statistics target is fixed at 100, with no extended statistics, indexes, or declared key constraints. Per-table ANALYZE builds native histograms, most-common-value lists and distinct-count estimates; no training queries or answer labels enter statistics construction. Automatic maintenance is disabled on benchmark tables before loading; explicit ANALYZE fixes the statistics, which are verified unchanged after CE and E2E. Parallel query and JIT are disabled. Integer-valued predicate constants are serialized as integer literals, avoiding implicit BIGINT-to-NUMERIC casts that bypass column statistics; fractional constants are unchanged. Each CE call submits this semantically equivalent COUNT SQL to EXPLAIN (FORMAT JSON) and reads the input cardinality below the final aggregate, rather than its one-row output. Online timings include SQL serialization, server planning, local connection transport and JSON decoding; no answers are cached. Preprocessing reports ANALYZE separately from source loading; shared catalog storage is unavailable, not zero. One untimed CE warmup precedes three timed calls. Three shared-engine E2E repetitions use the same 60-second execution cap and exact-count/order checks as the other new baselines. PostgreSQL supplies every connected-subplan estimate to the common left-deep optimizer; execution remains in DuckDB, so these are not native PostgreSQL execution timings. The campaign uses the exclusive machine lock and forms a new timing cohort on 25 November 2026.
+
+\paragraph{TKHist.} TKHist~\cite{tkhist} uses the author implementation at commit \texttt{db211d21}, with supplied-schema and compiled-predicate transport. We retain 200 grid edges (199 intervals), top-$k=10$, 4,000 dominant keys per published/supplied training path, and the upstream non-CDF filter histograms. These parameters are fixed across datasets without answer-label tuning and are not matched by synopsis bytes. The schema transfer supplies the bridge table population in the original two-domain formula instead of the STATS-specific constant 91,976; queries with more than two domains or without a unique bridge are unsupported. Original Python histogram and correction operators are retained. The saved campaign uses one CE warmup, three timed CE calls, and three shared-engine executions with a 60-second cap. Build time covers histogram/correction construction; source loading and executor creation are separate. This is an author-operator schema transfer, not a reproduction of every published-system claim. Timing comparisons use retained cohorts.
+
+\paragraph{Serial V-optimal (F,F).} We add a frequency-serial partition baseline inside the same conditional-count estimator. Keys in each shared domain are sorted by pooled occurrence frequency; exact weighted one-dimensional dynamic programming minimizes within-bucket frequency squared error. Equal-frequency ties are split deterministically when necessary. The partition cap is 64, fallback sampling is block-stratified with at most 8,192 rows/table, and seed is 17. Conditional summaries use the existing data-only selection policy and historical per-dataset CC byte caps. No test predicates or answer labels enter construction. The tables label this configuration Serial V-optimal (F,F); it uses CC throughout.
+
+\subsection{Metrics and Reproduction Protocol}
+Our default is $K\le64$, rank 16 with raw-degree augmentation, at most 8,192 rows/table, and seed 17. CC retains a cap based on historical uncompacted Block bytes. All variants now share compact maps and packed validity masks; CC is larger than compact Block in every dataset. Storage changes preserve samples, weights, full-domain block sizes, and summary selection. Historical timings/build costs exclude the new offline compaction pass. State is serialized inference bytes, not RSS; runtime caches and peak training memory are separate and incompletely isolated across systems.
+
+Full-query CE uses timed calls after warmup and includes measured query-specific preparation. We report mean and median over per-query times. Q-error~\cite{leis,stats} is
+\begin{equation}
+ q=\max\left(\frac{\max(\widehat C,1)}{\max(C,1)},\frac{\max(C,1)}{\max(\widehat C,1)}\right).
+\end{equation}
+Flooring is an evaluation convention, not pseudocounts in inference. P50, P95, and P99 use linear interpolation over the saved per-query values. Quantiles cover successful CE queries; different coverage implies different accuracy subsets.
+
+Shared E2E uses a left-deep dynamic program minimizing cumulative estimated intermediate cardinality. DuckDB executes the chosen join order with reordering and build/probe swapping disabled. E2E includes all subplan estimation, search, and execution; count/physical-order verification is outside timing. The recorded planning phase combines CE and optimizer search, so we call it Plan+CE rather than invent an isolated CE measurement. New non-PRICE runs generally use three repetitions and a 60 s execution cap; historical repetitions differ. Successful per-query phase times use median repetitions. PRICE retains 300 s timeouts without retry: capped E2E aggregates and ratios are lower bounds, and phase decomposition is omitted for a censored dataset/method row. Native PostgreSQL PRICE results have different boundaries and are not pooled here.
+
+The Serial V-optimal campaign ran on 24 November 2026 after acquiring the shared exclusive machine lock. All six reported datasets were freshly built and all 548 reported queries completed CE and E2E. CE uses one warmup and three timed calls; E2E uses three executions with a 60-second execution cap. Every estimate and conditional-count coverage value matches the independent hybrid-factor reference; the fresh state files match the independently SQL-validated state byte for byte. This is a new single-seed timing cohort. Raw results and validation are under \texttt{full\_scale\_benchmark/}\allowbreak\texttt{results/}\allowbreak\texttt{serial\_voptimal\_baseline\_20261124/}. 
+
+For paired queries, speed-up is $s_q=t_{a,q}/t_{\rm CC,q}$; geometric mean, median, P95, and P99 are computed from these ratios, not aggregate-mean division. Values above one favor CC. Completed measured cohorts are reused; Serial V-optimal adds a fresh measurement cohort covering the six reported datasets. Regenerating tables alone performs no benchmarks. The evidence manifest fixes selected source records, SQL/truth identities, and hashes; unavailable cells have no fabricated values. The source package includes table derivation code and the selected-source audit.
+
+\section{Experimental Results and Analysis}
+\label{sec:analysis}
+\subsection{Preprocessing and Memory Consumption}
+\draftcomment{Table 1 shows preprocessing summary.}
+\input{prep_tables.tex}
+Table~\ref{tab:prep} separates construction time from serialized inference state on real data and SKEW; Table~\ref{tab:tpc-prep} gives the TPC results. On full IMDb, CC occupies 24.456 MiB, largely due to joint dictionaries; Section~\ref{sec:filtered-frequency} quantifies the additional space relative to sampling only. Its cap remains the historical 30.295 MiB Block size. Serial V-optimal (F,F) with CC occupies 30.167 MiB and respects this same cap. This is a fixed-policy comparison, not retuning under an equal realized state size. Serial V-optimal reports the first fresh native construction, including conditional counts, excluding source encoding, I/O and startup. Full adapter times and native stages are retained in its raw evidence. Build boundaries and timing cohorts differ across baselines; close differences do not establish controlled preprocessing speed-ups.
+
+\subsection{Q-Error and Estimation Latency}
+\draftcomment{Make a table looking like table 1, but with four super-columns (``Average CE time, ms'', ``Median CE time, ms'', ``Median q-error'', ``p95 q-error'' instead of preprocessing time and summary size).}
+\input{accuracy_tables.tex}
+Table~\ref{tab:accuracy} reports the included methods on real data and, in its continued SKEW panel, on synthetic data; Table~\ref{tab:tpc-accuracy} gives the corresponding TPC results. In the historical real/TPC cohorts, CC completes CE and E2E for all 548 query instances, with median full-query CE below 1 ms on every dataset. On full IMDb, CC achieves median/P95/P99 q-errors 1.072/1.826/15.68 with median CE time 0.011 ms. Section~\ref{sec:filtered-frequency} isolates the effect of conditional summaries relative to sampling only.
+
+% SKEW_PROTOCOL_START
+The SKEW panel uses the saved 26 November 2026 full-query cohort and reports SQL-to-estimate latency, including the same SQL frontend for every method. All 64 CC estimates match independent factor evaluation; the learned-baseline bridge SQL matches the exact target answers. CC and Serial V-optimal retain 64 blocks and at most 8,192 fallback rows/table, under the same per-case Block byte cap. Table~\ref{tab:prep} adds saved SKEW preprocessing and state measurements; SKEW has no E2E measurements in Table~\ref{tab:e2e}. Standalone PostgreSQL 16.15 adds a fresh 27 November 2026 cohort: statistics target 100, no indexes, key constraints or extended statistics, parallelism and JIT disabled, and equivalent integer literals. All 64 actual explained SQL statements match exact grouped-join answers in PostgreSQL; its explicit ANALYZE statistics remain fixed across measurement. SKEW is a single fixed seed, and its 62-query PRICE subset does not support a whole-workload ranking.
+% SKEW_PROTOCOL_END
+
+Wander Join can attain strong accuracy at its much larger online budget. The excluded SumRDF subsets cannot support a whole-workload ranking. Failed BayesCard and LpBound queries remain failures rather than substituted answers.
+
+
+
+TKHist gives full-IMDb P50/P95/P99 q-errors 2.324/24.66/58.58. On TPC-DS (Table~\ref{tab:tpc-accuracy}), it completes 104/120 CE and E2E queries. The original store-key histogram fitting fails for store sales and store returns (array lengths 199 and 120); the 16 affected queries remain failures. On the identical 104-query subset, TKHist and CC have P50/P95/P99 q-errors 37.83/41.01/41.15 and 1.015/1.055/1.078, respectively. The other five reported TKHist datasets have full coverage. Main-table quantiles retain each method's successful subset; partial coverage does not establish a full-workload ranking.
+
+In the historical real/TPC cohorts, standalone PostgreSQL completes 548/548 full-query CE cases and 548/548 shared-engine E2E cases. Coverage by dataset is STATS-CEB 146/146 CE and 146/146 E2E; Full IMDb 70/70 CE and 70/70 E2E; Financial 106/106 CE and 106/106 E2E; TPC-H .01 53/53 CE and 53/53 E2E; TPC-H .1 53/53 CE and 53/53 E2E; TPC-DS 1 120/120 CE and 120/120 E2E. For full IMDb its P50/P95/P99 q-errors are 2.349/15.28/40.09. All PostgreSQL/CC E2E ratios pair identical successful SQL/truth instances with the exact historical CC cohort; they are descriptive comparisons across measurement cohorts.
+
+\subsection{Filter Sensitivity Diagnostic}
+
+A separate existing census diagnostic fits nonconstant filtered count vectors using an affine model of combined frequency $g$ or full profiles $X=[H\ L\ A]$. Median in-sample $R^2(g)/R^2(X)$ is 0.138/0.951 on STATS (398 atoms), 0.000767/0.671 on full IMDb (45), and 0.043/0.953 on Financial (74). This supports richer filter-response information in profiles. It is neither a new controlled equal-degree microbenchmark nor held-out prediction. The tested sufficient condition for actual spectral-error dominance passes no observed many-to-many pair; the theory must not be presented as proving the empirical ranking.
+
+
+
+% CC_PARTITION_COMPARISON_START
+\subsection{Partition Strategies with Conditional Counts}\label{sec:cc-partitions}\label{app:cc-partitions}
+Table~\ref{tab:cc-partition-accuracy} compares eleven partitioners inside CC on three real-data workloads and SKEW (44 runs, 4,246 estimates). Table~\ref{tab:cc-partition-cost} reports construction and state measurements for the same four workloads (44 runs). Tables~\ref{tab:tpc-cc-partition-accuracy} and~\ref{tab:tpc-cc-partition-cost} in Appendix~\ref{app:tpc-results} report the three TPC workloads (33 runs, 2,486 estimates). All use at most 64 blocks/domain, 8,192 block-stratified fallback rows/table, seed 17, and the same per-dataset byte cap. Partitions can change sampled rows and retained summaries, so these are complete fixed-policy pipeline comparisons. No test predicates or answer labels enter construction.
+
+The tables separately report mean CE latency and mean, median, P95 and P99 q-error, versus construction times and deployed state. The 24 November 2026 cohort uses three builds and seven timed CE calls/query. Source-SQL counts and independent estimates were verified. Timings retain this separate cohort; results are descriptive single-seed measurements.
+% SKEW_PARTITION_PROTOCOL_START
+SKEW adds a fresh 26 November 2026 cohort with the same eleven displayed strategies, unchanged compiled partitioners, three native builds, two CE warmups and seven timed calls/query. All strategies share its 885,573-byte cap, derived from the saved 8,192-row Spectral Block construction. Every deployed summary is checked against full-source SQL and all 704 estimates and supported-atom counts against independent factor evaluation. Table~\ref{tab:cc-partition-accuracy} includes IR serialization and native inference, excluding the common SQL frontend; its q-error quantiles use one value per query. The SKEW panel of Table~\ref{tab:accuracy-skew} instead includes SQL parsing and pools repeated observations, so its timing and percentile aggregation differ. On SKEW, degree-preserving spectral gives mean/median/P95/P99 q-errors 1.336/1.009/4.073/5.988. The other strategies have P95 at least 44.706 and P99 at least 182.447; mean CE is approximately 0.010 ms for every strategy. This remains a fixed-seed pipeline comparison, not a multi-seed robustness result.
+% SKEW_PARTITION_PROTOCOL_END
+% CC_PARTITION_COMPARISON_END
+
+% CC_PARTITION_APPENDIX_START
+
+Frequency-serial V-optimal, end-biased, compressed and MaxDiff constructions~\cite{histograms1996} use pooled domain occurrence counts. The FactorJoin GBSA transfer~\cite{factorjoin} uses per-role degree distributions. Characteristic role sets~\cite{characteristicsets2011} group keys by the table/column roles in which they occur; the SumRDF typed-degree adaptation~\cite{sumrdf} groups by discretized per-role degree signatures. MHIST-2~\cite{mhist1997} and STHoles-style~\cite{stholes2001} adaptations partition per-key degree/attribute-profile space. MHIST uses recursive axis splits; STHoles-style uses nested profile windows generated without benchmark-query feedback. These labelled adaptations replace only the key-domain partitioner and do not reproduce the original complete systems. Each domain has at most 64 nonempty blocks; structural signatures can use fewer.
+
+Mean CE latency averages the per-query medians of seven timed calls after two warmups. It includes IR serialization, native parsing, preparation and evaluation, and excludes loading the synopsis. Q-error uses the paper's floor-at-one convention; P95/P99 use linear interpolation. All queries and outliers are retained.
+
+Partition build includes domain statistics, profiles where used, and fitting. Full synopsis construction additionally includes sampling, materialization and conditional-count construction. Reported state includes fallback samples, partial key maps and the CC sidecar; runtime caches and process RSS are not included. The byte cap is shared within a dataset, while actual realized sizes may differ. Values are rounded to three decimals; a displayed 0.000 time denotes a positive measurement below display precision. Source hashes and unrounded measurements are retained with the artifact.
+\clearpage
+\input{cc_partition_accuracy_tables.tex}
+\clearpage
+\input{cc_partition_cost_tables.tex}
+\clearpage
+% CC_PARTITION_APPENDIX_END
+
+\subsection{End-to-End Evaluation}
+\draftcomment{To assess the practical applicability of our method, we measure end-to-end performance of DuckDB query engine with different cardinality estimators injected.}
+\draftcomment{Make a table with 4 column groups: CE time, ms; Execution time, ms; E2E time, ms. Here CE means the time spent in cardinality estimation during E2E experiments, so it includes intermediate result size estimation, not just the final results size estimation. Inside each column group, place mean, median and p95 quantile.}
+\draftcomment{2 row groups: actual timings and speed-up of our method with CC configuration over the measured baseline. Inside the first row group we have rows corresponding to all the evaluated baseline; inside the second one - rows corresponding to all the methods except ours with CC configuration. Mention CE and E2E coverage for each method-dataset pair (also as a table).}
+The consolidated timing table (Table~\ref{tab:e2e}) in Appendix~\ref{app:e2e} reports Plan+CE, execution, and E2E distributions plus paired CC ratios. Each dataset has an absolute-time panel and a paired-ratio panel; paired E2E coverage remains in the timing table. Pure accumulated subplan-CE time was not recorded separately from search, so reporting it as an isolated measurement would be unsupported.
+
+On STATS, CC's paired geometric-mean E2E speed-ups over FactorJoin, BayesCard, retained RDC DeepDB, PRICE, and Wander Join are 2.833, 3.767, 4.956, 6.351, and 53.406. The corresponding full-IMDb values are 1.076, 1.104, 1.085, 1.343, and 4.343. These cross-cohort ratios are descriptive; the RDC concern prevents interpreting that row as an accuracy comparison against a correctly normalized model. Differences between typical-query ratios and aggregate E2E means reflect skew and the choice of statistic.
+\draftcomment{Mention why on some datasets we see higher/lower E2E time improvement - because query execution time might be the supressing term in the sum, and due to inconsistencies in cost-functions smaller cardinality estimation error doesn't always imply better plan.}
+On full IMDb, execution often dominates: very large CE reductions produce modest E2E improvements. Full-query q-error also omits subplan behavior; our optimizer minimizes a simplified cumulative-cardinality objective rather than a complete physical cost model. More accurate final cardinalities therefore do not guarantee faster plans. This is a controlled join-order harness, not native integration into every baseline's optimizer.
+
+% FILTERED_FREQUENCY_START
+\clearpage
+\twocolumn[{\input{filtered_frequency_tables.tex}\par\vspace{1em}}]
+\subsection{Filtered Frequency Estimation Strategies}\label{sec:filtered-frequency}
+Table~\ref{tab:filtered-frequency} averages 10 runs with distinct sampling seeds for each of twelve configurations: 120 measured synopses and 11,580 full-query estimates. Seeds are paired across strategies. CC and the original sampler use at most 8,192 rows/table; the larger sampler fills at least 99.9\% of each seed\textquotesingle s CC state without exceeding it, using byte-only calibration. All share verified degree-preserving partitions and at most 64 blocks/domain.
+
+Each column averages ten per-run statistics; q-error quantiles are computed within each run before averaging. Per-run mean CE averages query medians of seven calls after two warmups. Build time includes native construction and compaction, excluding source I/O/encoding, startup, serialization/loading and calibration. Method order rotates; all three states are resident for CE. All estimates are independently verified in NumPy. One interrupted Financial build was repeated with identical state; its rebuild time is used.
+
+On full IMDb, mean q-error averaged over 10 runs falls from 9,458.854 for Sampling only to 29.615 with the larger budget, versus 1.708 for CC. Averaged P99 falls from 239,789 to 981.855, versus 15.680 for CC. Larger samples substantially improve robustness, but grouped counts retain a strong tail-accuracy advantage at matched space and reduce mean CE from 1.521 to 0.012 ms relative to the larger sampler.
+
+STATS-CEB remains mixed, while Financial shows small accuracy differences. Thus the 10-run averages support workload-dependent benefits: summary coverage and rare-filter behavior matter alongside occupied space.
+
+% SKEW_FREQUENCY_DISCUSSION_START
+SKEW retains the fixed generated data (seed 17, $\rho=0.95$, $\beta=0.5$); only synopsis sampling varies over the same ten seeds used for the other datasets. These are 30 constructed synopses (ten seeds times three configurations), not 30 datasets or query-trained models. The larger sampler uses 8,568--8,569 rows/table and fills at least 99.98\% of each seed\textquotesingle s CC bytes. Averaged mean/P99 q-error is 1.336/5.988 for CC, 1.568/8.894 for the original sampler and 1.740/12.973 for the larger sampler. Sampling has slightly lower averaged P95 (3.863 and 3.889 versus 4.073); larger samples do not improve every realized error statistic. Mean CE averaged across runs is 0.010 ms for CC versus 0.070 and 0.073 ms for the two samplers.
+% SKEW_FREQUENCY_DISCUSSION_END
+
+\subsection{Limits and Reproducibility}
+The evaluation combines source-validated measurement cohorts rather than one simultaneous isolated matrix. Single-seed native comparisons, inherited build boundaries, uncontrolled XDB draws, method-specific failures, and the retained RDC normalization issue limit broad superiority claims. No clean Linux/Windows reproduction or comprehensive isolated RSS comparison is established. A public artifact URL remains pending. The runbook distinguishes audit/report regeneration from fresh training and measurement; the preserved source manifest and derivation script reproduce this paper's tables without rerunning experiments. A broader SQL scope, independent workloads, multiple seeds, and controlled repeated timing remain future work.
+
+\section{Conclusion and Future Work}
+\draftcomment{List main contributions and insights from this work.}
+Profile-based partitions add predicate-relevant context to unconditional degrees. Weighted stratification and conditional grouped counts offer complementary local-count providers within the same block estimator. Variance and boundary-sensitive bounds explain what must be small for structural accuracy while separating sampling fluctuation. The six-workload evidence demonstrates low-latency estimation and a strong full-IMDb tail improvement, with explicit storage and information costs. Future work includes predictive summary allocation, robust partition selection on independent workloads, and native optimizer evaluation with controlled repeated measurements.
+
+\clearpage
+\appendix
+\section{Proofs}\label{app:proofs}
+\subsection{Residual and Structural Bounds}
+For Theorem~\ref{thm:two}, write $f=Pf+Tf$ and $s=Ps+Ts$. Since cell averaging is a symmetric idempotent projection, the cross terms vanish and $C_\pi=f^\top Ps=(Pf)^\top(Ps)$. Therefore $C-C_\pi=(Tf)^\top(Ts)$. Apply Cauchy--Schwarz separately in each cell and then sum absolute values. The coefficient one is sharp: one cell with $f=s=(1,3)$ has error 2 and residual energies 2 each.
+
+For Theorem~\ref{thm:general}, fix a complete cell and put $e_i=f_i-\mu_i$. Telescoping the product gives
+\begin{equation*}
+ \E_b\prod_i f_i-\prod_i\mu_i
+ =\sum_i\left(\prod_{k<i}\mu_k\right)\E_b\left[e_i\prod_{k>i}f_k\right].
+\end{equation*}
+Inside each expectation, subtract the constant product of suffix means; $\E_be_i=0$ preserves the value. Telescope that suffix difference again, obtaining
+\begin{equation*}
+ \sum_{i<j}\left(\prod_{k<j,k\ne i}\mu_k\right)
+ \E_b\left[e_i e_j\prod_{k>j}f_k\right].
+\end{equation*}
+Bound $f_k\le M_k$, use $\E|e_ie_j|\le\sigma_i\sigma_j$, and multiply by $N_b$ to obtain Equation~\eqref{eq:variance}.
+
+For the boundary bound, in the first telescoping expansion integrate the coordinates of $V_i\setminus J_i$, which occur in no suffix atom. This replaces $e_i$ by $q_i-\mu_i$. For any centered variable $D$ and $L\le h\le U$, $|\E Dh|\le(U-L)\E|D|/2$: positive and negative masses of $D$ are equal, and subtracting $L$ does not change the expectation. Conditional on external coordinates, the suffix product lies between $\prod_{j>i}\ell_j$ and $\prod_{j>i}M_j$. Applying this inequality and summing proves Equation~\eqref{eq:boundary}. Both bounds hold cellwise, so take their minimum before summing $N_b$. No independence between overlapping atom factors is used.
+
+\subsection{Sampling Target and Variance}
+For Proposition~\ref{prop:sampling}, each retained row indicator $I_r$ obeys $\E[I_r/p_r]=1$, giving unbiased local counts. Exact summaries are constants. Independence across distinct base-table samples factorizes each product's expectation, yielding $\E\widehat C_\pi=C_\pi$. Within stratum $g$, uniform sampling without replacement gives the fixed binary event mean a variance of
+\begin{equation*}(1-m_g/N_g)S_g^2/m_g.\end{equation*} Multiplying by $N_g^2$ and summing independent stratum totals gives the stated variance. The result fixes the query and preprocessing; it does not license tuning against sampled error or sharing one sample across repeated atoms.
+
+\clearpage
+\onecolumn
+\input{imdb_pilot_appendix.tex}
+\clearpage
+\twocolumn
+
+% TPC_APPENDIX_TABLES_START
+\onecolumn
+\section{TPC Workload Results}\label{app:tpc-results}
+Tables~\ref{tab:tpc-data}--\ref{tab:tpc-accuracy} contain the TPC-H SF 0.01, TPC-H SF 0.1, and TPC-DS SF 1 portions of the main comparison. All measurements, successful-query subsets and configurations are unchanged. Tables~\ref{tab:tpc-cc-partition-accuracy} and~\ref{tab:tpc-cc-partition-cost} report the TPC portions of the CC-strategy comparison. The shared-engine timing tables cover all seven datasets.
+\input{tpc_tables.tex}
+\clearpage
+\input{tpc_cc_partition_accuracy_tables.tex}
+\clearpage
+\input{tpc_cc_partition_cost_tables.tex}
+\clearpage
+\twocolumn
+% TPC_APPENDIX_TABLES_END
+
+% WA_APPENDIX_START
+\clearpage
+\onecolumn
+\input{wa_appendix_tables.tex}
+\clearpage
+\twocolumn
+% WA_APPENDIX_END
+
+\section{Detailed Shared-Engine Timings}\label{app:e2e}
+Table~\ref{tab:e2e} groups all included methods by dataset and reports matched E2E counts; FLAT and SumRDF are excluded. A dash is unmeasured or unavailable, not zero. Ratios divide comparator time by CC time on identical successful queries. Rows without a comparator/CC match have no ratio. Phase quantiles are computed separately and therefore need not add to E2E quantiles. For censored PRICE rows, E2E uses 300-second substitutions and reported ratios/aggregates are lower bounds; phase distributions are omitted. Preprocessing and full-query CE remain distinct from these all-subplan Plan+CE measurements.
+\input{e2e_tables.tex}
+
+
+
+
+\clearpage
+\setlength{\bibsep}{1pt}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

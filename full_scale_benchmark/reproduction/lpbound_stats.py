@@ -35,13 +35,22 @@ def main():
     from lpbound.acyclic.lpbound import build_lpbound_statistics, estimate
     import duckdb
     import numpy as np
+    original_connect=duckdb.connect
+    def single_thread_connect(*a,**kw):
+        connection=original_connect(*a,**kw)
+        connection.execute('SET threads=1')
+        connection.execute("SET memory_limit='8GB'")
+        return connection
+    duckdb.connect=single_thread_connect
     LpBoundPaths.DATA_DIR = out / 'data'
     LpBoundPaths.DATA_DIR.mkdir()
     LpBoundPaths.OUTPUT_DIR = out / 'generated'
     LpBoundPaths.GENERATED_SQL_DIR = out / 'generated/sql'
     LpBoundPaths.GENERATED_SQL_DIR.mkdir(parents=True)
     shutil.copytree(SOURCE / 'data/sql_scripts', out / 'data/sql_scripts')
-    shutil.copytree(SOURCE / 'data/datasets/stats', out / 'data/datasets/stats')
+    from lpbound_csv_paths import stage_csv_directory
+    csv_transport = stage_csv_directory(SOURCE / 'data/datasets/stats', out / 'data/datasets/stats')
+    (out/'csv_transport.json').write_text(json.dumps(csv_transport,indent=2)+'\n')
     (out / 'lps').mkdir()
     workload = SOURCE / 'benchmarks/workloads/stats/statsQueries.sql'
     queries = workload.read_text().splitlines()
@@ -51,7 +60,7 @@ def main():
     config = LpBoundConfig(benchmark_name='stats', num_mcvs=5000, num_buckets=128, p_max=10)
     result = {'method': 'LpBound', 'dataset': 'STATS-CEB', 'status': 'building',
         'source': json.loads((ROOT / 'full_scale_benchmark/sources.json').read_text())['LpBound'],
-        'config': {'num_mcvs': 5000, 'num_buckets': 128, 'p_max': 10},
+        'config': {'num_mcvs': 5000, 'num_buckets': 128, 'p_max': 10, 'duckdb_threads':1, 'memory_limit':'8GB'},
         'workload_sha256': hashlib.sha256(workload.read_bytes()).hexdigest(),
         'workload_verified': True, 'duckdb': duckdb.__version__, 'rows': [],
         'timing_scope': 'Original Python frontend including statistics lookup, LP construction and OR-Tools solution; NOT native C++ solver latency',

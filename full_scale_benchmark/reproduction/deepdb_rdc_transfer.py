@@ -2,18 +2,21 @@
 
 The exact training COUNT callback executes the original SQL in DuckDB. No
 normalization correction, ensemble-selection change, or reduced samples is used.
+An optional scoped training context supports caller-audited schema transport
+edge cases; existing callers retain the original default path.
 """
 import argparse
 import json
 import logging
 import sys
 import time
+from contextlib import nullcontext
 from pathlib import Path
 from original_transfer import ROOT, Transport, export_source, run_one
 
 
 class OriginalRDC(Transport):
-    def __init__(self,tables,domains,training,directory,config):
+    def __init__(self,tables,domains,training,directory,config,training_context=None):
         start=time.perf_counter();stages={};stage='source_and_transport';tick=start
         def finish(name):
             nonlocal tick
@@ -25,6 +28,7 @@ class OriginalRDC(Transport):
             from data_preparation.prepare_single_tables import prepare_all_tables
             from data_preparation.join_data_preparation import prepare_sample_hdf
             from ensemble_creation.rdc_based import candidate_evaluation
+            import ensemble_creation.rdc_based as rdc_module
             from ensemble_compilation.spn_ensemble import read_ensemble
             from ensemble_compilation.physical_db import DBConnection
             from evaluation.utils import parse_query
@@ -49,9 +53,10 @@ class OriginalRDC(Transport):
             DBConnection.get_result=exact_count
             self.rdc=models/'pairwise_rdc.pkl'
             try:
-                candidate_evaluation(self.schema,str(hdf),10000,
-                    [10000000,10000000,1000000,1000000,1000000],100000000,
-                    str(models),'supplied',[10,10,5,1,1],5,3,.3,str(self.rdc))
+                with training_context(self, rdc_module) if training_context else nullcontext():
+                    candidate_evaluation(self.schema,str(hdf),10000,
+                        [10000000,10000000,1000000,1000000,1000000],100000000,
+                        str(models),'supplied',[10,10,5,1,1],5,3,.3,str(self.rdc))
             finally:DBConnection.get_result=previous;db.close()
             finish(stage);stage='load_inference_state'
             path=models/'ensemble_join_3_budget_5_10000000.pkl'

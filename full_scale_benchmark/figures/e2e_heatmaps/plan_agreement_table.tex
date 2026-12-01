@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Numbers of physical plans matching TrueCard and PP; cardinality annotations ignored. n/e: not evaluated; available plan coverage is recorded in input JSON.}
+\label{tab:plan-agreement}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l|rr|rr|rr|rr}
+\toprule
+ & \multicolumn{2}{c|}{STATS-CEB} & \multicolumn{2}{c|}{IMDb-JOB-light} & \multicolumn{2}{c|}{Financial} & \multicolumn{2}{c}{SKEW} \\
+Method & TrueCard & PP & TrueCard & PP & TrueCard & PP & TrueCard & PP \\\midrule
+PP & 128 & 146 & 67 & 70 & 106 & 106 & 59 & 64 \\
+FactorJoin 200-bin & 67 & 63 & 51 & 50 & 101 & 101 & 41 & 39 \\
+FactorJoin 100-bin greedy & 63 & 60 & n/e & n/e & n/e & n/e & n/e & n/e \\
+FactorJoin sampling & n/e & n/e & 45 & 43 & n/e & n/e & n/e & n/e \\
+TkHist & 95 & 98 & 59 & 61 & 104 & 104 & 35 & 35 \\
+BayesCard & 99 & 104 & 50 & 53 & 106 & 106 & 38 & 38 \\
+Native DuckDB & 26 & 27 & 37 & 37 & 86 & 86 & 24 & 23 \\
+PostgreSQL 19 & 76 & 85 & 63 & 62 & 105 & 105 & 36 & 36 \\
+DeepDB RDC & 61 & 64 & 50 & 50 & 86 & 86 & 47 & 48 \\
+DeepDB relationship & 102 & 110 & 66 & 67 & 106 & 106 & 37 & 37 \\
+PRICE & 71 & 78 & 61 & 59 & 105 & 105 & 32 & 32 \\
+WanderJoin (10 ms) & 124 & 123 & 49 & 49 & 105 & 105 & 37 & 34 \\
+LpBound & 55 & 55 & 38 & 39 & 96 & 96 & 27 & 26 \\
+TrueCard & 146 & 128 & 70 & 67 & 106 & 106 & 64 & 59 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

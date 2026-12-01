@@ -184,8 +184,7 @@ def worker(args):
             oldpath = HERE/'results/historical_partitions_optimized_20261124'/args.dataset/strategy/'result.json'
             old = json.loads(oldpath.read_text())
             assert old['source_sha256'] == source_sha and old['workload_sha256'] == workload_sha
-            # Export portability: compare archived partition assignments below;
-            # binary hashes differ across compilers and operating systems.
+            assert old['environment']['preprocess_binary_sha256'] == environment['preprocess_binary_sha256']
             full_maps, _ = full.read_synopsis(oldpath.parent/'synopsis.bin')
             for domain,(keys,labels,sizes) in maps.items():
                 original=full_maps[domain];positions=np.searchsorted(original[0],keys)

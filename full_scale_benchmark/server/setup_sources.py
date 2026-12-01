@@ -21,7 +21,9 @@ def main():
             temporary=ROOT/'.server'/('checkout-'+name)
             run(['git','clone',pin['url'],temporary])
             run(['git','-C',temporary,'checkout','--detach',pin['commit']])
-            shutil.copytree(temporary,path,dirs_exist_ok=True)
+            # Upstream repositories include optional dataset symlinks whose
+            # targets are intentionally absent from a clean source checkout.
+            shutil.copytree(temporary,path,dirs_exist_ok=True,symlinks=True)
         run(['git','-C',path,'cat-file','-e',pin['commit']+'^{commit}'])
         actual=subprocess.check_output(['git','-C',path,'rev-parse','HEAD'],text=True).strip()
         if actual!=pin['commit']:raise ValueError(f'{name}: checkout must be at {pin["commit"]}, found {actual}')
