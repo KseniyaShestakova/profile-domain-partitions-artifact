@@ -1,8 +1,22 @@
 # Reproducing the current paper
 
+## Compile the complete paper
+
+All author-supplied sources for the full paper and proof appendix are included in
+`docs/latex/`, including `acmart.cls`, `pvldb.sty`,
+`ACM-Reference-Format.bst`, `references.bib`, tables and figure PDFs.
+
+Install Tectonic, then run `python3 scripts/build_paper.py --check` to verify local
+dependencies and `python3 scripts/build_paper.py --install` to compile and replace
+`docs/technical_report.pdf` (the build also retains `.paper-build/main.pdf`).
+The compiler automatically runs bibliography and reference passes. Standard TeX
+packages and fonts come from the Tectonic bundle; its first run may need network
+access. Build artifacts and logs stay in `.paper-build/`. The source ZIP provenance
+and two normalized input paths are recorded in `review/paper_source.json`.
+
 ## Paper selection
 
-`review/current_paper.json` identifies the PDF checked on 2026-12-01. Our method
+`review/current_paper.json` identifies the PDF rebuilt and checked on 2026-12-03. Our method
 is PP in the paper, `conditional` in experiment records, and CC in some historical
 filenames. Do not rename raw JSON identifiers: scripts use them as stable keys.
 The main figures use WanderJoin **10 ms**, PostgreSQL **19.0**, and exclude

@@ -1,0 +1,249 @@
+\section{Preliminaries}\label{sec:background}
+We consider select-project-join queries with local filter predicates
+and equijoin conditions under SQL bag semantics, without duplicate
+elimination. Let $R_1,\ldots,R_m$ denote the input relations, where
+each $R_i$ has a local predicate $\phi_i$ and a set of join variables $V_i$. Columns connected by equality conditions share the same join variable. Let $V=\bigcup_i V_i$.
+Throughout the paper, we will use the running example with relations $R'_1(id,k,r)$ and $R'_2(id,k,r)$ represented in \cref{tab:running-example},
+joined on $k$, with predicates $\phi'_1=\phi'_2=(r=a)$.
+\begin{table}[!htbp]
+\centering
+\caption{Relations used in the running example.}
+\label{tab:running-example}
+\begin{minipage}[t]{0.45\linewidth}
+\centering
+\footnotesize
+$R'_1$\par\smallskip
+\begin{tabular}{rrc}
+\toprule
+$id$ & $k$ & $r$ \\
+\midrule
+1 & 1 & $a$ \\
+2 & 1 & $a$ \\
+3 & 2 & $a$ \\
+4 & 3 & $a$ \\
+5 & 4 & $b$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\centering
+\footnotesize
+$R'_2$\par\smallskip
+\begin{tabular}{rrc}
+\toprule
+$id$ & $k$ & $r$ \\
+\midrule
+1 & 1 & $b$ \\
+2 & 1 & $b$ \\
+3 & 2 & $a$ \\
+4 & 3 & $b$ \\
+5 & 4 & $a$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+For an assignment $x_{V_i}$ to the join variables of $R_i$, define
+its \emph{filtered frequency} as
+$
+f_i(x_{V_i})
+=
+\left|\left\{
+r \in R_i :
+\phi_i(r)=\mathrm{TRUE}
+\;\land\;
+r[V_i]=x_{V_i}
+\right\}\right|.$
+In our running example, the filtered frequencies are
+$f_1(1)=2$, $f_1(2)=f_1(3)=1$, and $f_1(4)=0$ for $R'_1$,
+and $f_2(1)=f_2(3)=0$ and $f_2(2)=f_2(4)=1$ for $R'_2$.
+\emph{Unfiltered frequency} of $x_{V_i}$, later also referred to as simply \emph{frequency}, is
+$
+g_i(x_{V_i})
+=
+\left|\left\{
+r \in R_i : r[V_i]=x_{V_i}
+\right\}\right|.$ In our running example, the unfiltered frequencies are
+$g_1(1)=g_2(1)=2$ and $g_1(x)=g_2(x)=1$
+for $x\in\{2,3,4\}$.
+We count rows with multiplicity, and NULL join keys do not participate in equality matches.
+
+The query cardinality is
+$
+C(Q)
+=
+\sum_{x \in \prod_{v \in V}\mathcal{D}_v}
+\prod_{i=1}^{m} f_i(x_{V_i}),$
+where $\mathcal{D}_v$ is the non-NULL domain of join variable $v$.
+Projection preserves this cardinality under bag semantics. In the running example, the query cardinality is $1$.
+
+Our goal is to estimate $C(Q)$ accurately with low estimation
+latency using compact, precomputed summaries. The central challenge is that filters can reshape join-key frequency distributions: keys with similar unfiltered frequencies may have substantially different filtered frequencies.
+
+We measure estimation accuracy using q-error, the multiplicative
+discrepancy between the true cardinality $C(Q)$ and its estimate $\hat{C}(Q)$ \cite{moerkotte2009preventing}:
+$
+q(C(Q),\hat{C}(Q)) =
+\max\left\{\frac{\hat{C}(Q)'}{C(Q)'},\frac{C(Q)'}{\hat{C}(Q)'}\right\}, $
+where $C(Q)'=\max(C(Q),1),\ \hat{C}(Q)'=\max(\hat{C}(Q),1).
+$
+Following \cite{sumrdf}, we floor both cardinalities at one to
+avoid division by zero. A q-error of one indicates agreement
+between the floored cardinalities.
+
+Small differences in q-error near one can represent substantial
+differences in estimation error. For a fixed true cardinality,
+increasing q-error from $1.001$ to $1.002$ doubles the absolute
+error for overestimates and approximately doubles it for
+underestimates.
+
+\section{Related Work} \label{sec:related_work}
+
+Cardinality estimation has been studied extensively, resulting in a wide range of approaches that differ in how they summarize data and use these summaries during query optimization. This section reviews the main families of CE methods.
+
+
+\subsection{Histogram and Statistics-Based Methods}
+Histogram-based methods summarize an attribute’s value-frequency distribution by partitioning its distinct values into buckets and storing compact statistics, such as tuple counts and numbers of distinct values, for each bucket \cite{ioannidis1995balancing,poosala1996improved,ioannidis2003history}. These statistics approximate individual value frequencies, typically assuming uniformity within each bucket. Histograms thus capture skew across buckets while providing a compact representation for efficient selectivity and join cardinality estimation.
+
+Production optimizers use histograms alongside other column statistics
+for cardinality estimation. PostgreSQL combines most-common-value
+frequencies with equal-frequency histograms over the remaining values, with within-bucket interpolation  for range predicates
+\cite{postgresce}. Oracle selects frequency,
+top-frequency, or hybrid histograms based on distinct-value counts, data distribution, and statistics-gathering settings
+\cite{oracleHistograms}.
+
+
+Poosala et al. provide a histogram taxonomy based on partition classes
+and constraints, \textit{sort} parameters that order values, \textit{source} parameters that guide bucket boundary selection, and
+assumptions for approximating values and frequencies within buckets
+\cite{poosala1996improved}. Prior work describes the following
+partitioning strategies. \emph{Serial V-optimal}(F,F) minimizes the sum of within-bucket squared frequency deviations
+\cite{ioannidis1995balancing,poosala1996improved}.  \emph{End-biased}(F,F) places selected values from the
+    low- and high-frequency ends into singleton buckets and groups
+    the remaining values in a single middle bucket
+    \cite{poosala1996improved}.
+     An \emph{equi-sum}(F,F) histogram with $P$ buckets
+    partitions frequency-ordered values so that each bucket has
+    approximately the same total frequency
+    \cite{poosala1996improved}.
+  A \emph{compressed}(F,F) histogram stores the $n$
+    highest-frequency values in singleton buckets and partitions
+    the remainder as in an equi-sum histogram
+    \cite{poosala1996improved}.
+    A \emph{MaxDiff}(F,F) histogram with $P$ buckets sorts
+    values by frequency and places bucket boundaries at the
+    $P-1$ largest absolute differences between adjacent frequencies
+    \cite{poosala1996improved}.
+   FactorJoin uses a greedy bin selection algorithm to iteratively refine bins, aiming to reduce within-bin frequency variance \cite{wu2023factorjoin}.
+
+
+% \begin{itemize}[topsep=0pt, leftmargin=*, labelsep=0.5em]
+%     \item \emph{Serial V-optimal}(F,F) minimizes the sum of
+%     within-bucket squared frequency deviations
+%     \cite{ioannidis1995balancing,poosala1996improved};
+
+%     \item \emph{End-biased}(F,F) places selected values from the
+%     low- and high-frequency ends into singleton buckets and groups
+%     the remaining values in a single middle bucket
+%     \cite{poosala1996improved};
+
+%     \item An \emph{equi-sum}(F,F) histogram with $P$ buckets
+%     partitions frequency-ordered values so that each bucket has
+%     approximately the same total frequency
+%     \cite{poosala1996improved};
+
+%     \item A \emph{compressed}(F,F) histogram stores the $n$
+%     highest-frequency values in singleton buckets and partitions
+%     the remainder as in an equi-sum histogram
+%     \cite{poosala1996improved};
+
+%     \item A \emph{MaxDiff}(F,F) histogram with $P$ buckets sorts
+%     values by frequency and places bucket boundaries at the
+%     $P-1$ largest absolute differences between adjacent frequencies
+%     \cite{poosala1996improved};
+
+%     \item FactorJoin uses a greedy bin selection algorithm to iteratively refine bins, aiming to reduce within-bin frequency variance \cite{wu2023factorjoin}.
+% \end{itemize}
+
+Multidimensional histograms aim to capture joint attribute
+distributions, including correlations between attributes.
+MHIST-2 recursively partitions multidimensional space using binary
+splits selected from one-dimensional marginal distributions
+\cite{poosala1997selectivity}. STHoles learns nested rectangular
+buckets from query feedback and merges buckets to satisfy a
+space budget \cite{stholes2001}.
+TKHist retains top-$k$ join-key identities and frequencies within histogram bins and tracks dependencies between dominant join paths and filter attributes to refine filtered-join estimates \cite{tkhist}.
+
+Beyond conventional histograms, RDF estimators use structural
+statistics to capture dependencies among triples. Characteristic
+Sets group subjects by their predicate sets and retain counts and
+predicate multiplicities for star-join estimation
+\cite{characteristicsets}. RDF-3X combines histograms with frequent join-pattern counts \cite{rdf3x}.
+SumRDF instead groups resources into a weighted graph summary
+and derives estimates from its possible-worlds semantics
+\cite{sumrdf}.
+
+%Histograms replace a frequency distribution by a compact set of buckets. Their accuracy depends on the ordering of values, the choice of boundaries, and the information retained per bucket~\cite{histograms1996}. PostgreSQL combines histograms, most-common-value frequencies and distinct counts in its selectivity and join rules~\cite{postgresce}; DuckDB likewise uses base-table statistics in cardinality estimation and join ordering~\cite{duckdbstats}. These native estimators are inexpensive to invoke, but their summaries and combination rules can omit correlations that influence filtered joins. TKHist~\cite{tkhist} retains dominant join-key information to represent nonuniformity within bins and discovers correlations between dominant join paths and filter attributes. It illustrates that histogram estimators need not impose uniformity on every value in a bucket.
+
+%\paragraph{Frequency-based constructions.}
+%The classical histogram taxonomy distinguishes the sort parameter from the source quantity being approximated~\cite{histograms1995,histograms1996}. In our $(F,F)$ transfers, both are frequency: keys are ordered by their pooled occurrence count across domain roles.
+%\emph{End-biased} histograms isolate values at the low- and high-frequency ends and retain one nonsingleton middle bucket; our variant chooses the singleton allocation minimizing the middle bucket's squared error~\cite{histograms1995}.
+%\emph{Compressed} histograms isolate sufficiently large frequencies and partition the remainder by approximately equal frequency mass~\cite{histograms1996}. \emph{MaxDiff} puts boundaries at the largest adjacent differences in the source quantity~\cite{histograms1996}. Our compressed and MaxDiff rows apply these rules in frequency order, rather than the value/area orders used in several original range-selectivity experiments.
+
+%\paragraph{Heavy keys and multiple frequency vectors.}
+%Our \emph{frequency + heavy keys} control follows the classical principle of representing important values separately~\cite{histograms1995}: it reserves $\lfloor K/4\rfloor$ singleton buckets and divides the frequency-ordered tail into nearly equal distinct-key groups. This control adapts singleton protection with our fixed allocation. FactorJoin's \emph{GBSA} considers several join-key frequency vectors: it initializes minimum-variance bins for the largest-domain role with half the budget, then spends the remaining budget refining high-variance bins for other roles~\cite{factorjoin}. Our transfer represents the shared union of keys, including zero occurrences in individual roles. The proposed \emph{degree-preserving spectral} row uses attribute-bin profiles together with role frequencies, projects the profiles before clustering, and appends raw-degree coordinates after projection (Section~\ref{sec:spectral-partitions}). This row evaluates the partitioner proposed in this paper.
+
+%\paragraph{Multidimensional and structural partitions.}
+%MHIST-2 recursively refines multidimensional space using binary splits selected from one-dimensional projected distributions~\cite{mhist1997}. Our \emph{MHIST-2 profile space} adaptation uses MaxDiff gaps in projections of per-key degree and attribute-profile features. STHoles learns nested rectangular buckets from query feedback and merges buckets to meet a space budget~\cite{stholes2001}. Our \emph{STHoles profile windows} adaptation uses predetermined synthetic windows and parent--child merges in that same feature space; it does not use benchmark-query feedback or implement the original system's complete refinement machinery. \emph{Characteristic sets} group RDF subjects by their outgoing property sets to estimate star patterns~\cite{characteristicsets2011}; our \emph{characteristic role sets} substitute relational table/column-role presence for RDF properties. SumRDF uses graph summarization and an expectation over graphs represented by a summary~\cite{sumrdf}. Its typed-summary construction includes histograms of incoming and outgoing degrees. Our \emph{SumRDF typed degrees} row transfers this degree-signature component, discretizing positive per-role degrees with a separate absence marker; it omits RDF class inference, graph partitioning and MinHash refinement. The table evaluates these four partition-only adaptations inside our common estimator.
+
+However, histogram-based and other statistical approaches face several limitations.
+A finite histogram can merge keys with different responses to a predicate, even when their unfiltered frequencies agree. Minimizing an unconditional frequency objective therefore does not guarantee low filtered-join q-error. Multidimensional buckets retain additional dependencies, but their space and fitting costs grow with dimensionality; workload-aware refinement can devote too little resolution to unfamiliar regions~\cite{poosala1997selectivity, stholes2001}. Structural signatures preserve selected graph or role information, but do not by themselves encode arbitrary attribute predicates. These limitations motivate our filter-relevant profiles while leaving within-bucket variation as an explicit approximation error.
+
+\subsection{Sampling-Based Methods}
+Sampling evaluates predicates on retained or newly drawn rows and scales the observed contributions using their inclusion probabilities \cite{ht}. By evaluating predicates directly on sampled tuples, sampling
+supports flexible predicates and captures attribute dependencies
+without requiring dedicated joint-distribution summaries. Join synopses precompute samples containing join context for foreign-key joins~\cite{joinsynopses1999}. Wander Join instead performs online random walks through matching tuples and weights successful walks by their inverse sampling probabilities~\cite{li2016wanderjoin}. These methods avoid committing every supported predicate to a fixed set of histogram boundaries.
+
+A key challenge is capturing rare qualifying events within a small
+sample. Independent base-table samples may contain few matching
+join tuples, whereas join-aware samples require additional
+construction effort and coverage of the relevant join relationships.
+Online random walks instead explore matching tuples during
+estimation, adding optimization overhead. Skew and selective
+predicates can lead to high variance or no observed matches
+\cite{joinsynopses1999,li2016wanderjoin}. These difficulties create an
+accuracy--latency trade-off: limited budgets can yield inaccurate
+estimates for complex joins, while additional online sampling
+increases optimization time
+\cite{han2021benchmark,leis2017sampling}.
+
+% \subsection{Sketch-Based Methods}
+% Sketches compress key-frequency vectors using shared randomized hash functions. For a two-way equijoin, appropriately combined sketches approximate the inner product of those vectors. AGMS and Fast-AGMS are established examples~\cite{joinsketch2008}. COMPASS integrates Fast-AGMS sketches into optimization, evaluating filters and updating sketches online before composing them for candidate joins~\cite{compass2021}.
+
+% Their compact, composable state is attractive, but collisions and estimator variance create a space--accuracy trade-off. A sketch of an entire relation generally cannot answer an arbitrary filtered-subset query without additional information or computation. Maintaining predicate-specific sketches consumes space, while constructing them online adds optimization work; composing sketches for multiway joins also requires care~\cite{joinsketch2008,compass2021}. Unlike a randomized sketch, our synopsis retains explicit key-to-block assignments and exact counts or weighted sampled rows within those blocks.
+
+\subsection{Learned Cardinality Estimators}
+\emph{Data-driven} methods learn distributions from database tuples or join samples. DeepDB uses ensembles of relational sum-product networks~\cite{hilprecht2020deepdb}. BayesCard uses Bayesian networks with efficient structure learning and inference~\cite{bayescard}. NeuroCard combines join sampling with an autoregressive density model~\cite{yang2020neurocard}. FLAT uses factorize-sum-split-product networks to capture attribute correlations through independent and conditional factorizations \cite{flat}.
+
+\emph{Query-driven} methods learn from query/cardinality pairs. MSCN encodes tables, joins and predicates as sets and incorporates sample information~\cite{kipf2019learned}. PRICE pretrains a self-attention model over transferable distribution statistics and query features to support unseen databases, with optional database-specific fine-tuning~\cite{price}.
+It bridges query-driven prediction and data-derived statistics.
+
+Learned models can capture dependencies missed by simple marginal statistics, but introduce representation, training, maintenance and inference costs \cite{wang2021ready, wang2023lpce}. Data-driven accuracy depends on the fitted distribution and the data or join samples used to construct it. Supervised approaches additionally require cardinality labels and adequate workload coverage. Cross-database pretraining reduces target-specific training, but still relies on suitable features and a model that generalizes to the target setting~\cite{price}.
+
+\subsection{Pessimistic and Bound-Based Methods}
+Pessimistic estimators return upper bounds instead of attempting to approximate the typical cardinality. SafeBound compresses degree-sequence information and extends degree-based bounds to predicates~\cite{safebound}. LpBound summarizes degree sequences by $\ell_p$ norms and derives bounds using linear programs encoding statistics and information-theoretic inequalities~\cite{lpbound}.
+
+One-sided guarantees address dangerous underestimation, but an upper bound can be much larger than the true count. Tightness depends on which frequency, correlation and predicate information the statistics retain; additional statistics and stronger inference increase preparation or optimization work. Guarantees also depend on valid statistics and the supported query model~\cite{safebound,lpbound}.
+
+\subsection{Hybrid Methods}
+Combining families is an established design choice. FactorJoin combines learned single-table models with histogram-based join estimation, using factor-graph inference over join-key distributions conditioned on filter predicates
+\cite{wu2023factorjoin}. MSCN also combines query learning with samples~\cite{kipf2019learned}. These systems illustrate the benefits of combining
+complementary estimation techniques.
+
+
+
+% \color{red}
+
+
+% Our method is explicitly inspired by \emph{histograms and sampling}. It retains the histogram idea of replacing frequencies by bucket averages, but constructs shared buckets from profiles that distinguish both per-role degrees and filter-relevant attribute distributions. It then obtains filtered frequencies per bucket from exact conditional summaries where supported, with weighted stratified sampling otherwise. This separates partition design from local-count representation and factor evaluation. The approach still pays for summary construction and storage, retains sampling uncertainty outside summary coverage, and approximates variation inside each bucket. Our contribution is the resulting profile-based partitioning and hybrid synopsis design, together with its analysis and measured trade-offs; the comparisons use clearly identified whole-system baselines and partition-only adaptations.
+% \color{black}

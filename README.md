@@ -2,6 +2,21 @@
 
 Our [**full technical report**](docs/technical_report.pdf) includes the proofs of all the theorems.
 
+The complete [LaTeX source](docs/latex/main.tex),
+including the appendix, bibliography, document class, style and figures, is bundled.
+With [Tectonic](https://tectonic-typesetting.github.io/) installed, check and build it:
+
+```bash
+python3 scripts/build_paper.py --check
+python3 scripts/build_paper.py --install
+```
+
+The build resolves standard TeX packages/fonts through Tectonic (network access may
+be needed on its first run), runs bibliography/reference passes, and rejects missing
+local dependencies or unresolved references. `--install` updates the technical
+report and its verification metadata. On macOS it runs under
+`caffeinate`. Build logs and a dependency receipt are written to `.paper-build/`.
+
 Reproduction code and saved EC2 measurements for **Profile-Based Domain
 Partitions for Cardinality Estimation**. The public paper calls our method
 **Profile-based Partitioning (PP)**; code and historical JSON retain the method

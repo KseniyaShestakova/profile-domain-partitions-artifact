@@ -1,0 +1,109 @@
+% \section{Reduced-Scale IMDb Diagnostic}\label{app:imdb-pilot}
+
+% We retain IMDb 1\% as a reduced-scale diagnostic rather than an independent benchmark dataset. It uses a deterministic movie-key subset, retaining the corresponding rows in all six projected tables. The same 70 JOB-light queries are evaluated with cardinalities recomputed on this subset; 1\% denotes the snapshot rather than an exact row-count ratio. All measurements below are unchanged. Full-scale IMDb results appear in the main evaluation.
+
+% \begin{table*}[!ht]\centering\small
+% \caption{Reduced-scale IMDb projection; payload follows Table~\ref{tab:data}.}\label{tab:imdb-pilot-data}
+% \fitwidth{\textwidth}{\begin{tabular}{lrrrrl}\toprule
+% Dataset & Tables & Rows & Payload (MiB) & Queries & Predicate operators \\\midrule
+% IMDb 1\% & 6 & 613,467 & 9.752 & 70 & $=,\ne,<,\le,>,\ge$ \\
+% \bottomrule\end{tabular}}\end{table*}
+
+
+% \begin{table*}[!ht]\centering\small
+% \caption{IMDb 1\% preprocessing and state, with the conventions of Table~\ref{tab:prep}.}\label{tab:imdb-pilot-prep}
+% \fitwidth{\textwidth}{\begin{tabular}{lrr}\toprule
+% Method & Prep. (s) & State (MiB) \\\midrule
+% CC & 0.153 & 1.572 \\
+% Serial V-optimal (F,F) & 0.035 & 1.629 \\
+% FactorJoin & 11.75 & 0.709 \\
+% TKHist & 2.394 & 0.414 \\
+% BayesCard & 7.471 & 1.204 \\
+% DuckDB & – & – \\
+% PostgreSQL & 0.050 & -- \\
+% DeepDB (RDC) & n/e & n/e \\
+% PRICE & 4.500 & 41.66 \\
+% Wander Join & 3.860 & 57.62 \\
+% LpBound & 2.793 & 3.514 \\
+% DeepDB (rel.) & 36.52 & 3.866 \\
+% DeepDB (Python) & n/e & n/e \\
+% \bottomrule\end{tabular}}\end{table*}
+
+
+% \begin{table*}[!ht]\centering\small
+% \caption{IMDb 1\% full-query CE and q-error, with the conventions of Table~\ref{tab:accuracy}.}\label{tab:imdb-pilot-accuracy}
+% \fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
+%  & \multicolumn{2}{c}{CE (ms)} & \multicolumn{3}{c}{q-error}\\
+% Method & Mean & Median & P50 & P95 & P99\\\midrule
+% \label{tab:accuracy-imdb_1pct}
+% CC & 0.011 & 0.010 & 1.032 & 1.716 & 3.157 \\
+% Serial V-optimal (F,F) & 0.013 & 0.012 & 1.168 & 2.577 & 24.66 \\
+% FactorJoin & 1.644 & 1.552 & 14.32 & 860.06 & 45287 \\
+% TKHist & 9.426 & 8.216 & 1.717 & 72.30 & 365.28 \\
+% BayesCard & 3.076 & 2.503 & 1.429 & 18.80 & 168.23 \\
+% DuckDB & 0.279 & 0.256 & 24.43 & 3833.10 & 12429 \\
+% PostgreSQL & 0.144 & 0.130 & 1.987 & 14.57 & 39.47 \\
+% DeepDB (rel.) & 5.310 & 4.811 & 1.479 & 42.99 & 1354.90 \\
+% PRICE & 10.01 & 9.596 & 2.335 & 96.18 & 335.70 \\
+% Wander Join & 102.00 & 101.03 & 1.072 & 3.556 & 12.00 \\
+% LpBound & 12.06 & 10.98 & 5.594 & 22653 & 1094627 \\
+% \bottomrule\end{tabular}}\end{table*}
+
+
+% \clearpage
+
+% \begin{table*}[!ht]\centering\small
+% \caption{IMDb 1\% partition comparison; conventions follow Table~\ref{tab:cc-partition-accuracy}.}\label{tab:imdb-pilot-partition-accuracy}
+% \fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
+% & & \multicolumn{4}{c}{q-error}\\
+% Partition strategy & Mean CE (ms) & Mean & Median & P95 & P99\\\midrule
+% \multicolumn{6}{l}{\textbf{IMDb 1\% (70 queries)}}\\*
+% \midrule
+% Ours: degree-preserving spectral & 0.011 & 1.152 & 1.032 & 1.716 & 3.157 \\
+% frequency + heavy keys & 0.013 & 1.472 & 1.196 & 2.862 & 5.000 \\
+% Serial V-optimal (F,F) & 0.010 & 2.163 & 1.168 & 2.577 & 24.655 \\
+% End-biased (F,F) & 0.011 & 2.059 & 1.397 & 4.350 & 12.000 \\
+% Compressed (F,F) & 0.025 & 1.637 & 1.234 & 2.557 & 12.000 \\
+% MaxDiff (F,F) & 0.011 & 1.771 & 1.141 & 4.405 & 12.000 \\
+% FactorJoin GBSA transfer & 0.011 & 1.503 & 1.385 & 2.118 & 4.311 \\
+% Characteristic role sets (adaptation) & 0.010 & 4.795 & 1.532 & 20.448 & 58.488 \\
+% SumRDF typed degrees (adaptation) & 0.011 & 4.795 & 1.532 & 20.448 & 58.488 \\
+% MHIST-2 profile space (adaptation) & 0.011 & 6.363 & 1.739 & 30.989 & 64.769 \\
+% STHoles profile windows (adaptation) & 0.010 & 12.429 & 2.157 & 60.048 & 197.513 \\
+% \bottomrule\end{tabular}}\end{table*}
+
+
+% \begin{table*}[!ht]\centering\small
+% \caption{IMDb 1\% construction and state; conventions follow Table~\ref{tab:cc-partition-cost}.}\label{tab:imdb-pilot-partition-cost}
+% \fitwidth{\textwidth}{\begin{tabular}{lrrrr}\toprule
+% Partition strategy & Partition build (s) & CC build (s) & Full synopsis build (s) & State (MiB)\\\midrule
+% \multicolumn{5}{l}{\textbf{IMDb 1\% (70 queries); cap 1.650 MiB}}\\*
+% \midrule
+% Ours: degree-preserving spectral & 0.101 & 0.017 & 0.127 & 1.572 \\
+% frequency + heavy keys & 0.005 & 0.016 & 0.032 & 1.578 \\
+% Serial V-optimal (F,F) & 0.007 & 0.016 & 0.034 & 1.629 \\
+% End-biased (F,F) & 0.006 & 0.015 & 0.033 & 1.554 \\
+% Compressed (F,F) & 0.006 & 0.016 & 0.033 & 1.649 \\
+% MaxDiff (F,F) & 0.006 & 0.016 & 0.035 & 1.549 \\
+% FactorJoin GBSA transfer & 0.015 & 0.016 & 0.043 & 1.617 \\
+% Characteristic role sets (adaptation) & 0.019 & 0.015 & 0.045 & 1.515 \\
+% SumRDF typed degrees (adaptation) & 0.043 & 0.015 & 0.069 & 1.515 \\
+% MHIST-2 profile space (adaptation) & 0.157 & 0.017 & 0.186 & 1.610 \\
+% STHoles profile windows (adaptation) & 0.053 & 0.015 & 0.079 & 1.540 \\
+% \bottomrule\end{tabular}}\end{table*}
+
+
+% \begin{table*}[!ht]\centering\small
+% \caption{IMDb 1\% filtered frequency strategies, averaged over ten runs using the protocol of Table~\ref{tab:filtered-frequency}.}\label{tab:imdb-pilot-frequency}
+% \fitwidth{\textwidth}{\begin{tabular}{lrrrrrrr}\toprule
+% & & & & \multicolumn{4}{c}{q-error}\\
+% Strategy & Build time (s) & State (MiB) & Mean CE (ms) & Mean & Median & P95 & P99\\\midrule
+% \multicolumn{8}{l}{\textbf{IMDb 1\% (70 queries per run)}}\\*
+% \midrule
+% CC+sampling & 0.135 & 1.572 & 0.012 & 1.497 & 1.033 & 2.043 & 11.911 \\
+% Sampling only & 0.118 & 1.425 & 0.084 & 1.893 & 1.050 & 2.539 & 19.380 \\
+% Sampling only (larger budget) & 0.119 & 1.572 & 0.093 & 2.338 & 1.041 & 4.416 & 29.389 \\
+% \bottomrule\end{tabular}}\end{table*}
+
+
+% On IMDb 1\%, averaged mean q-error is 1.497 for CC, 1.893 for the original sampler and 2.338 for the larger sampler. Averaged P99 is 11.911, 19.380 and 29.389, respectively. Increasing sample size improves the median but worsens the averaged mean and tails in these runs. These averages illustrate that increasing the sample budget does not guarantee improved realized mean or tail q-error; summary coverage and rare-filter behavior also matter.

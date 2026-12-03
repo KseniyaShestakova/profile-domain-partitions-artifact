@@ -1,0 +1,42 @@
+\subsection{SKEW: Synthetic Workload Generation}
+\label{sec:skew}
+In this subsection, we introduce SKEW, a synthetic dataset and
+query workload designed to evaluate partitioning strategies under
+filter-induced shifts in join-key distributions. Its predicates
+substantially change relative join-key frequencies, making
+unfiltered frequencies alone insufficient to characterize keys'
+responses to filters. We use SKEW to demonstrate the benefits of
+our profile-based partitioning approach.
+
+SKEW consists of three bag relations $R,S,T$, each with columns
+\texttt{k}, \texttt{group}, and \texttt{active}. Column \texttt{k}
+is the join key, \texttt{group} identifies a categorical group,
+and \texttt{active} is a binary indicator. Predicates on
+\texttt{group} and \texttt{active} select rows and thereby alter
+the distribution of qualifying join keys.
+
+We use 2,048 shared keys with degrees $d_j=24+\lfloor256/j^{0.6}\rfloor$, $j=1,\ldots,2048$.
+Each relation independently assigns these degrees to key IDs,
+yielding 61,095 rows per relation with every key represented.
+Independent assignments preserve the same degree distribution
+across relations while avoiding identical per-key frequencies,
+so join estimation must account for each key's frequency in
+each relation.
+
+A random balanced assignment places the keys into eight hidden groups, $h(k)\in\{0,\ldots,7\}$, shared across the relations. Independently for each row, \texttt{group} equals $h(k)$ with probability $\rho=0.95$; otherwise it is uniform over the eight groups. The probability of matching $h(k)$ is therefore
+$\rho+(1-\rho)/8$, rather than exactly $\rho$.  Group noise allows joins to remain non-empty even when relations are filtered on disjoint group sets. An independent Bernoulli attribute \texttt{active}, with \(\beta=0.5\), allows predicates to select approximately half the rows independently of their join keys and groups. We fix seed 17 and use separate pseudorandom streams for hidden groups, each relation's degree permutation, group noise, dependence choices, and active flags.
+
+The workload contains 64 \texttt{COUNT(*)} equijoins on \texttt{k}: 32 join $R$ with $S$, and 32 join $R,S,T$. Every participating relation is filtered by \texttt{active=1}. For each join arity, four families contribute eight queries each, indexed by $g=0,\ldots,7$. Number the participating relations by $i=0,1,2$:
+\begin{enumerate}[topsep=0pt, leftmargin=*, labelsep=0.5em]
+\item \emph{Aligned equalities}: every relation filters \texttt{group}$=g$.
+\item \emph{Different-group equalities}: relation $i$ filters \texttt{group}$=(g+i)\bmod 8$.
+\item \emph{Aligned ranges}: every relation filters $g\le\texttt{group}<\min(g+2,8)$.
+\item \emph{Different ranges}: relation $i$ filters $a_i\le\texttt{group}<a_i+3$, using the following triples $(a_0, a_1, a_2): \ (0,1,2),\ (1,2,3),\ (2,3,4),$ $\ (3,4,5), (2,1,0),\ (3,2,1),\ (0,3,5),\ (5,2,0).$
+Two-relation queries use the first two entries.
+\end{enumerate}
+All 64 queries in the generated instance have non-empty results.
+
+Filters on \texttt{group} induce substantial shifts in join-key distributions by retaining different portions of the key domain. Independent degree assignments vary key frequencies across relations, removing simplifying alignment and making cardinality estimators account for different per-key frequencies across tables. The predicate \texttt{active=1} independently retains roughly half the rows, regardless of their join keys or groups. This gives each query both independent and key-dependent filtering.
+
+%No estimated cardinalities or answer labels determine the generated data or queries.
+%The saved package \texttt{datasets/SKEW/} includes the full CSV tables, SQL workload, exact answers, checksums, and a standalone generator. The auxiliary unique-key dictionary used by some learned-baseline schema adapters preserves multiplicities and is not a fourth logical dataset table.

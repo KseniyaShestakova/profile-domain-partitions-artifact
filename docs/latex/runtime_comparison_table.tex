@@ -1,0 +1,103 @@
+\begin{table*}[!tp]
+\centering
+\scriptsize
+\caption{Mean and median E2E and execution times (ms), using per-query medians of three timed runs after warm-up. E2E includes CE/transport, planning, and execution. Timeouts contribute 120\,s.}
+\label{tab:runtime-comparison}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.08}
+\fitwidth{\textwidth}{%
+\begin{tabular}{@{}l|rrrr|rrrr|rrrr|rrrr@{}}
+\toprule
+& \multicolumn{4}{c|}{\textbf{STATS-CEB (146 queries)}}
+& \multicolumn{4}{c|}{\textbf{IMDb-JOB-light (70 queries)}}
+& \multicolumn{4}{c|}{\textbf{Financial (106 queries)}}
+& \multicolumn{4}{c}{\textbf{SKEW (64 queries)}} \\
+& \multicolumn{2}{c}{E2E} & \multicolumn{2}{c|}{Execution}
+& \multicolumn{2}{c}{E2E} & \multicolumn{2}{c|}{Execution}
+& \multicolumn{2}{c}{E2E} & \multicolumn{2}{c|}{Execution}
+& \multicolumn{2}{c}{E2E} & \multicolumn{2}{c}{Execution} \\
+Method & Mean & Median & Mean & Median
+& Mean & Median & Mean & Median
+& Mean & Median & Mean & Median
+& Mean & Median & Mean & Median \\
+\midrule
+\textbf{PP}
+& 1298 & 43.81 & 1293 & 40.52
+& 1700 & 650.2 & 1699 & 649.5
+& 11.02 & 2.699 & 10.22 & 1.789
+& 7.929 & 6.604 & 7.177 & 5.851 \\
+FactorJoin 200-bin
+& 1391 & 120.8 & 1286 & 40.75
+& 1784 & 730.6 & 1763 & 693.9
+& 20.17 & 16.73 & 10.53 & 2.341
+& 18.61 & 17.16 & 7.174 & 5.923 \\
+FactorJoin 100-bin greedy
+& 1323 & 67.03 & 1299 & 40
+& n/e & n/e & n/e & n/e
+& n/e & n/e & n/e & n/e
+& n/e & n/e & n/e & n/e \\
+FactorJoin sampling$^{*}$
+& n/e & n/e & n/e & n/e
+& 1815 & 805.9 & 1793 & 790.4
+& n/e & n/e & n/e & n/e
+& n/e & n/e & n/e & n/e \\
+TkHist
+& 1408 & 131.6 & 1260 & 41.42
+& 1971 & 806.5 & 1889 & 673.2
+& 12.76 & 4.509 & 10.26 & 1.833
+& 13.78 & 12.37 & 7.161 & 5.904 \\
+BayesCard
+& 1544 & 158.3 & 1385 & 42.34
+& 1748 & 732.6 & 1713 & 666.1
+& 20.87 & 12.93 & 10.38 & 1.823
+& 22.19 & 20.46 & 7.227 & 5.961 \\
+Native DuckDB
+& 2647 & 55.8 & 2646 & 54.85
+& 2033 & 655.7 & 2033 & 655
+& 10.63 & 2.228 & 10.24 & 1.793
+& 7.76 & 6.46 & 7.257 & 5.965 \\
+PostgreSQL 19
+& 1416 & 48.76 & 1409 & 42.09
+& 1688 & 676.6 & 1685 & 672.6
+& 11.61 & 3.407 & 10.25 & 1.812
+& 8.664 & 7.332 & 7.196 & 5.867 \\
+DeepDB RDC
+& 1692 & 250.7 & 1350 & 42.08
+& 1919 & 806.1 & 1864 & 750.5
+& 27.22 & 19.55 & 10.28 & 1.382
+& 19.29 & 17.56 & 7.162 & 5.831 \\
+DeepDB relationship
+& 1619 & 238.6 & 1300 & 41.54
+& 1755 & 750.3 & 1700 & 659.8
+& 22.52 & 13.73 & 10.26 & 1.832
+& 17.34 & 15.66 & 7.19 & 5.872 \\
+PRICE
+& 1654 & 392.6 & 1198 & 43.07
+& 1934 & 915.3 & 1751 & 705.7
+& 53.5 & 53.92 & 10.31 & 1.858
+& 68.85 & 64.59 & 7.271 & 5.942 \\
+WanderJoin (10 ms)
+& 1699 & 279.3 & 1302 & 40.59
+& 1901 & 914.7 & 1700 & 640.6
+& 63.16 & 63.93 & 10.30 & 1.869
+& 59.72 & 58.32 & 7.179 & 5.922 \\
+LpBound
+& 1816 & 371.7 & 1390 & 39.75
+& 1901 & 886.1 & 1756 & 720.5
+& 78.82 & 92.36 & 10.68 & 1.938
+& 51.39 & 49.42 & 7.277 & 5.991 \\
+TrueCard$^{\dagger}$
+& n/a & n/a & 1300 & 40.25
+& n/a & n/a & 1675 & 640.8
+& n/a & n/a & 10.05 & 1.499
+& n/a & n/a & 6.985 & 5.746 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}
+\scriptsize
+n/e: not evaluated; n/a: not applicable. $^{*}$IMDb sampling covers 69/70 queries. $^{\dagger}$TrueCard execution was measured in the separate oracle campaign; offline exact-count preparation is excluded and no comparable E2E time is reported. FactorJoin 200-bin uses greedy binning except on IMDb (\texttt{fixed\_start\_key}); DeepDB RDC uses interpreted inference.
+\end{minipage}
+\end{table*}

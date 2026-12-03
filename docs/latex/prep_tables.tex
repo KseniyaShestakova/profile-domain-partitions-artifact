@@ -1,0 +1,72 @@
+\begin{table*}[!tp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Preprocessing time (s) and serialized inference-state size (MiB); --: unavailable, n/e: not evaluated.}
+\label{tab:prep}
+\fitwidth{\textwidth}{%
+\begin{tabular}{l|rr|rr|rr|rr}
+\toprule
+Method
+& \multicolumn{2}{c|}{STATS-CEB}
+& \multicolumn{2}{c|}{IMDb-JOB-light}
+& \multicolumn{2}{c|}{Financial}
+& \multicolumn{2}{c}{SKEW} \\
+& Prep. (s) & State (MiB)
+& Prep. (s) & State (MiB)
+& Prep. (s) & State (MiB)
+& Prep. (s) & State (MiB) \\
+\midrule
+PP
+& 2.544 & 3.547 & 14.50 & 24.46
+& 0.4445 & 1.944 & 0.03479 & 0.8180 \\
+FactorJoin 200-bin
+& 54.40 & 6.158 & 912.2 & 1.087
+& 20.04 & 5.326 & 3.462 & 0.1398 \\
+FactorJoin 100-bin greedy
+& 43.02 & 2.384 & n/e & n/e
+& n/e & n/e & n/e & n/e \\
+FactorJoin sampling
+& n/e & n/e & 401.1 & 45.73
+& n/e & n/e & n/e & n/e \\
+TkHist
+& 40.57 & -- & 475.9 & --
+& 24.96 & -- & 0.4107 & -- \\
+BayesCard
+& 59.48 & 6.083 & 289.3 & 22.21
+& 28.73 & 2.525 & 4.070 & 0.1964 \\
+Native DuckDB
+& -- & -- & -- & --
+& -- & -- & -- & -- \\
+PostgreSQL 19
+& 0.1972 & -- & 14.19 & --
+& 0.1598 & -- & 0.05155 & -- \\
+DeepDB RDC
+& 1206 & 175.2 & 504.6 & 37.82
+& 662.1 & 362.0 & 11.49 & 0.09140 \\
+DeepDB relationship
+& 874.9 & 184.6 & 343.8 & 12.32
+& 130.2 & 83.49 & 3.204 & 0.04748 \\
+PRICE
+& 17.34 & 41.23 & 415.6 & 48.54
+& 19.61 & 41.21 & 4.279 & 41.12 \\
+WanderJoin (10 ms)
+& 5.439 & 140.5 & 250.4 & 5799
+& 6.817 & 156.2 & 0.6831 & 18.56 \\
+LpBound
+& 28.68 & -- & 329.1 & 1.264
+& 18.28 & 21.44 & 1.120 & 0.7790 \\
+\bottomrule
+\end{tabular}%
+}
+
+\par\smallskip
+\begin{minipage}{0.98\textwidth}
+\footnotesize
+PostgreSQL preprocessing reports \texttt{ANALYZE} only;
+isolated catalog sizes are unavailable.
+DuckDB's isolated statistics-build time and state size are unavailable.
+TkHist state sizes and the isolated STATS-CEB LpBound state size were not reported in the server summary.
+PRICE includes its pretrained checkpoint but excludes pretraining time.
+\end{minipage}
+\end{table*}

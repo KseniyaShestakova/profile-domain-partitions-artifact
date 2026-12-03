@@ -1,0 +1,91 @@
+\begin{table*}[!tp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Preprocessing time, serialized state size, and mean CE latency for partitioning strategies. }
+\label{tab:partition-cost-latency}
+\fitwidth{\textwidth}{%
+\begin{tabular}{l|rrr|rrr|rrr|rrr}
+\toprule
+& \multicolumn{3}{c|}{\textbf{STATS-CEB}}
+& \multicolumn{3}{c|}{\textbf{IMDb-JOB-light}}
+& \multicolumn{3}{c|}{\textbf{Financial}}
+& \multicolumn{3}{c}{\textbf{SKEW}} \\
+Strategy
+& Prep. (s) & State (MiB) & CE (ms)
+& Prep. (s) & State (MiB) & CE (ms)
+& Prep. (s) & State (MiB) & CE (ms)
+& Prep. (s) & State (MiB) & CE (ms) \\
+\midrule
+\textbf{Profile-based (PP)}
+& 2.491 & 3.547 & 0.212
+& 14.14 & 24.46 & 0.015
+& 0.4203 & 1.944 & 0.048
+& 0.02772 & 0.8180 & 0.015 \\
+Frequency
+& 0.1290 & 3.690 & 0.215
+& 3.818 & 23.46 & 0.015
+& 0.06053 & 1.944 & 0.050
+& 0.01191 & 0.8272 & 0.015 \\
+Serial V-optimal
+& 0.1371 & 3.559 & 0.214
+& 4.015 & 30.17 & 0.015
+& 0.06779 & 1.944 & 0.051
+& 0.01231 & 0.8242 & 0.015 \\
+End-biased
+& 0.1175 & 3.556 & 0.231
+& 3.809 & 13.51 & 0.015
+& 0.06070 & 1.944 & 0.055
+& 0.01147 & 0.8075 & 0.015 \\
+Compressed
+& 0.1343 & 3.624 & 0.213
+& 3.960 & 14.66 & 0.016
+& 0.06276 & 1.944 & 0.051
+& 0.01183 & 0.8332 & 0.015 \\
+MaxDiff
+& 0.1293 & 3.569 & 0.212
+& 3.884 & 13.87 & 0.015
+& 0.06143 & 1.944 & 0.054
+& 0.01190 & 0.8234 & 0.015 \\
+FactorJoin-inspired greedy
+& 0.1524 & 3.618 & 0.218
+& 5.988 & 27.24 & 0.015
+& 0.06654 & 1.943 & 0.051
+& 0.01336 & 0.8164 & 0.015 \\
+Characteristic sets
+& 0.1483 & 3.571 & 0.224
+& 6.842 & 16.36 & 0.014
+& 0.06631 & 1.935 & 0.052
+& 0.01339 & 0.7851 & 0.014 \\
+SumRDF typed
+& 0.2568 & 3.571 & 0.223
+& 10.99 & 16.36 & 0.015
+& 0.06949 & 1.940 & 0.048
+& 0.01248 & 0.8331 & 0.015 \\
+MHIST-2 adaptation
+& 9.048 & 3.503 & 0.218
+& 11.62 & 19.67 & 0.016
+& 0.6133 & 1.944 & 0.048
+& 0.02840 & 0.8238 & 0.015 \\
+STHoles adaptation
+& 1.704 & 3.611 & 0.215
+& 11.84 & 17.30 & 0.014
+& 0.3762 & 1.937 & 0.045
+& 0.02820 & 0.8037 & 0.014 \\
+\bottomrule
+\end{tabular}%
+}
+
+\par\smallskip
+\begin{minipage}{0.98\textwidth}
+\scriptsize
+Preprocessing is the median full native synopsis construction time
+across three builds, excluding source I/O, process startup,
+serialization, and external validation.
+State includes the serialized synopsis and conditional summaries.
+Mean CE latency averages per-query medians of seven timed calls after two warm-ups, excluding SQL frontend, synopsis loading, and DuckDB planning and execution.
+All strategies use at most 64 blocks per join domain, 8,192 fallback sample rows per table, and seed 17.
+FactorJoin-inspired greedy, SumRDF typed, MHIST-2, and STHoles
+are partitioning adaptations within our estimator.
+\end{minipage}
+\end{table*}

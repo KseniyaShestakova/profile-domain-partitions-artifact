@@ -1,0 +1,312 @@
+\appendix
+\section{Proofs}\label{app:proofs}
+
+The following proofs concern partition approximation with exact
+filtered block counts. They do not include error introduced by
+sampling those counts. Empty products are interpreted as one.
+
+\subsection{Proof of Theorem~\ref{thm:two}}
+\label{app:proof-two}
+
+\begin{proof}
+Write $P=P_\pi$ and $T=I-P$.
+For a vector $u$ indexed by the shared join-key domain,
+the block-averaging operator satisfies
+\[
+(Pu)(x)=\frac{1}{|B|}\sum_{y\in B}u(y),
+\qquad x\in B.
+\]
+Thus, $Pu$ is constant within each block, while
+\[
+\sum_{x\in B}(Tu)(x)
+=
+\sum_{x\in B}\bigl(u(x)-(Pu)(x)\bigr)
+=0.
+\]
+Consequently, every block-constant vector is orthogonal
+to every block-centered residual. Equivalently, $P$ is
+an orthogonal projection:
+\[
+P^\top=P,\qquad P^2=P,\qquad PT=TP=0.
+\]
+
+Decompose the filtered frequency vectors as
+$f=Pf+Tf$ and $s=Ps+Ts$. Expanding the exact join
+cardinality gives
+\begin{align*}
+C=f^\top s
+&=(Pf+Tf)^\top(Ps+Ts)\\
+&=(Pf)^\top(Ps)+(Tf)^\top(Ts),
+\end{align*}
+because the two cross terms vanish by orthogonality.
+Since $C_\pi=(Pf)^\top(Ps)$, we obtain
+\[
+C-C_\pi=(Tf)^\top(Ts).
+\]
+
+For a block $B$, let
+\[
+\bar f_B=\frac{1}{|B|}\sum_{x\in B}f(x),
+\qquad
+\bar s_B=\frac{1}{|B|}\sum_{x\in B}s(x).
+\]
+The residual identity can therefore be written blockwise as
+\[
+C-C_\pi
+=
+\sum_{B\in\pi}\sum_{x\in B}
+\bigl(f(x)-\bar f_B\bigr)
+\bigl(s(x)-\bar s_B\bigr).
+\]
+Applying the triangle inequality and then
+Cauchy--Schwarz within each block yields
+\begin{align*}
+|C-C_\pi|
+&\le
+\sum_{B\in\pi}
+\left|
+\sum_{x\in B}
+(f(x)-\bar f_B)(s(x)-\bar s_B)
+\right|\\
+&\le
+\sum_{B\in\pi}
+\sqrt{
+\sum_{x\in B}(f(x)-\bar f_B)^2
+}
+\sqrt{
+\sum_{x\in B}(s(x)-\bar s_B)^2
+}\\
+&=
+\sum_{B\in\pi}\sqrt{V_f(B)V_s(B)}.
+\end{align*}
+
+The constant one is sharp. For a single block containing
+two keys, take $f=s=(1,3)^\top$. Both block averages
+equal two, so $C=10$, $C_\pi=8$, and
+$V_f(B)=V_s(B)=2$. Hence equality holds in the bound.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:general}}
+\label{app:proof-general}
+
+\begin{proof}
+Fix a complete block cell
+\[
+\mathcal B(b)=\prod_{v\in V}B_{v,b_v},
+\qquad
+N_b=|\mathcal B(b)|
+=\prod_{v\in V}n_v(b_v).
+\]
+Let $X=(X_v)_{v\in V}$ be uniform on $\mathcal B(b)$,
+with its coordinates selected independently.
+Throughout this proof, write $f_i$ for
+$f_i(X_{V_i})$ and omit the argument $b$ from
+$\mu_i$, $\sigma_i$, $\ell_i$, and $M_i$.
+
+The exact and partition-based contributions of this cell are
+\[
+C(b)=N_b\,\mathbb E_b\!\left[\prod_{i=1}^m f_i\right],
+\qquad
+C_\pi(b)=N_b\prod_{i=1}^m\mu_i.
+\]
+It therefore suffices to bound
+\[
+\Delta_b
+=
+\mathbb E_b\!\left[\prod_{i=1}^m f_i\right]
+-\prod_{i=1}^m\mu_i.
+\]
+
+\paragraph{Variance-based bound.}
+Put $e_i=f_i-\mu_i$, so that
+$\mathbb E_b[e_i]=0$ and
+$\mathbb E_b[e_i^2]=\sigma_i^2$.
+The telescoping product identity gives
+\[
+\prod_{i=1}^m f_i-\prod_{i=1}^m\mu_i
+=
+\sum_{i=1}^m
+\left(\prod_{k<i}\mu_k\right)
+e_i\prod_{k>i}f_k.
+\]
+Taking expectations, and using
+$\mathbb E_b[e_i]=0$, yields
+\begin{align*}
+\Delta_b
+&=
+\sum_{i=1}^m
+\left(\prod_{k<i}\mu_k\right)
+\mathbb E_b\!\left[e_i\prod_{k>i}f_k\right]\\
+&=
+\sum_{i=1}^m
+\left(\prod_{k<i}\mu_k\right)
+\mathbb E_b\!\left[
+e_i\left(
+\prod_{k>i}f_k-\prod_{k>i}\mu_k
+\right)\right].
+\end{align*}
+Applying the same telescoping identity to the suffix product,
+\[
+\prod_{k>i}f_k-\prod_{k>i}\mu_k
+=
+\sum_{j>i}
+\left(\prod_{i<k<j}\mu_k\right)
+e_j\prod_{k>j}f_k,
+\]
+we obtain the exact expansion
+\[
+\Delta_b
+=
+\sum_{i<j}
+\left(\prod_{\substack{k<j\\k\ne i}}\mu_k\right)
+\mathbb E_b\!\left[e_i e_j\prod_{k>j}f_k\right].
+\]
+
+All filtered frequencies are nonnegative and satisfy
+$f_k\le M_k$. Therefore,
+\[
+\left|
+\mathbb E_b\!\left[e_i e_j\prod_{k>j}f_k\right]
+\right|
+\le
+\left(\prod_{k>j}M_k\right)
+\mathbb E_b[|e_i e_j|].
+\]
+By Cauchy--Schwarz,
+\[
+\mathbb E_b[|e_i e_j|]
+\le
+\sqrt{\mathbb E_b[e_i^2]\mathbb E_b[e_j^2]}
+=
+\sigma_i\sigma_j.
+\]
+Combining these inequalities proves
+\[
+|\Delta_b|
+\le
+\sum_{i<j}
+\sigma_i\sigma_j
+\left(\prod_{\substack{k<j\\k\ne i}}\mu_k\right)
+\left(\prod_{k>j}M_k\right)
+=
+B_{\rm var}(b).
+\]
+
+\paragraph{Boundary-sensitive bound.}
+For atom $i$, define its boundary and private coordinates by
+\[
+J_i=V_i\cap\bigcup_{j>i}V_j,
+\qquad
+W_i=V_i\setminus J_i.
+\]
+Let
+\[
+\mathcal B_{J_i}(b)=\prod_{v\in J_i}B_{v,b_v},
+\qquad
+\mathcal B_{W_i}(b)=\prod_{v\in W_i}B_{v,b_v}.
+\]
+For $y\in\mathcal B_{J_i}(b)$, define
+\[
+q_i(y)
+=
+\frac{
+\displaystyle
+\sum_{z\in\mathcal B_{W_i}(b)}f_i(y,z)
+}{
+\displaystyle
+\prod_{v\in W_i}n_v(b_v)
+}.
+\]
+Thus, $q_i$ averages $f_i$ over the private coordinates.
+If $\mathbb E_y$ denotes uniform averaging over
+$\mathcal B_{J_i}(b)$, then
+\[
+\mathbb E_y[q_i(y)]=\mu_i,
+\qquad
+a_i=\frac12\mathbb E_y[|q_i(y)-\mu_i|].
+\]
+
+Write $h_i=\prod_{j>i}f_j$.
+By construction, $h_i$ does not depend on $X_{W_i}$.
+Averaging first over these private coordinates therefore gives
+\[
+\mathbb E_b[e_i h_i]
+=
+\mathbb E_b\!\left[
+\bigl(q_i(X_{J_i})-\mu_i\bigr)h_i
+\right].
+\]
+Now define
+\[
+g_i(y)=\mathbb E_b[h_i\mid X_{J_i}=y].
+\]
+Since each suffix frequency lies in $[\ell_j,M_j]$,
+\[
+L_i\le g_i(y)\le U_i,
+\qquad
+L_i=\prod_{j>i}\ell_j,
+\quad
+U_i=\prod_{j>i}M_j.
+\]
+Consequently,
+\[
+\mathbb E_b[e_i h_i]
+=
+\mathbb E_y[(q_i(y)-\mu_i)g_i(y)].
+\]
+
+For any centered random variable $D$ and any
+$L\le g\le U$, subtracting the interval midpoint gives
+\begin{align*}
+|\mathbb E[Dg]|
+&=
+\left|
+\mathbb E\!\left[
+D\left(g-\frac{L+U}{2}\right)
+\right]\right|\\
+&\le
+\frac{U-L}{2}\mathbb E[|D|].
+\end{align*}
+Apply this inequality with $D=q_i(y)-\mu_i$ to obtain
+\[
+|\mathbb E_b[e_i h_i]|
+\le
+a_i\left(
+\prod_{j>i}M_j-\prod_{j>i}\ell_j
+\right).
+\]
+Substituting into the first telescoping expansion yields
+\[
+|\Delta_b|
+\le
+\sum_i
+a_i\left(\prod_{j<i}\mu_j\right)
+\left(
+\prod_{j>i}M_j-\prod_{j>i}\ell_j
+\right)
+=
+B_{\rm bd}(b).
+\]
+
+\paragraph{Combining the cellwise bounds.}
+Both inequalities hold for every complete cell, so
+\[
+|\Delta_b|
+\le
+\min\{B_{\rm var}(b),B_{\rm bd}(b)\}.
+\]
+Finally,
+\begin{align*}
+|C-C_\pi|
+&=
+\left|\sum_b N_b\Delta_b\right|\\
+&\le
+\sum_b N_b|\Delta_b|\\
+&\le
+\sum_b N_b
+\min\{B_{\rm var}(b),B_{\rm bd}(b)\}.
+\end{align*}
+The independent coordinates above define uniform averaging
+over a Cartesian cell; they do not impose independence
+on the data or on the overlapping atom factors $f_i$.
+\end{proof}

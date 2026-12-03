@@ -1,0 +1,82 @@
+\begin{table*}[p]\centering\small
+\caption{Full-query estimation latency (ms) and P50/P95/P99 q-error. Quantiles use successful queries; CE/E2E coverage is reported in Table~\ref{tab:e2e}. PostgreSQL uses freshly built native statistics. Real-data configurations; TPC configurations appear in Table~\ref{tab:tpc-accuracy} in Appendix~\ref{app:tpc-results}.}\label{tab:accuracy}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{2}{c}{CE (ms)} & \multicolumn{3}{c}{q-error}\\
+Method & Mean & Median & P50 & P95 & P99\\\midrule
+\multicolumn{6}{l}{\textbf{STATS-CEB}}\\*
+\midrule
+\label{tab:accuracy-stats}
+CC & 0.130 & 0.127 & 1.153 & 3.244 & 13.57 \\
+Serial V-optimal (F,F) & 0.125 & 0.121 & 1.266 & 3.953 & 33.06 \\
+FactorJoin & 5.226 & 5.192 & 5.544 & 1003.22 & 11045 \\
+TKHist & 10.07 & 8.109 & 2.071 & 22.73 & 74.10 \\
+BayesCard & 9.167 & 8.899 & 1.616 & 63.55 & 137.58 \\
+DuckDB & 0.376 & 0.333 & 259.81 & 152173 & 1165705 \\
+PostgreSQL & 0.200 & 0.164 & 10.60 & 3847.67 & 1462161 \\
+DeepDB (RDC) & 16.18 & 13.54 & 3.835 & 2623.90 & 29611 \\
+PRICE & 18.71 & 16.09 & 5.475 & 1465.05 & 158085 \\
+Wander Join & 141.55 & 105.64 & 1.028 & 1.576 & 10.19 \\
+LpBound & 14.45 & 13.94 & 30.80 & 2848.04 & 34290 \\
+DeepDB (rel.) & 18.27 & 15.75 & 2.744 & 158.61 & 62958 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Full IMDb}}\\*
+\midrule
+\label{tab:accuracy-imdb_full}
+CC & 0.011 & 0.011 & 1.072 & 1.826 & 15.68 \\
+Serial V-optimal (F,F) & 0.011 & 0.012 & 1.174 & 2.007 & 16.58 \\
+FactorJoin & 1.527 & 1.501 & 4.130 & 36.04 & 89.60 \\
+TKHist & 11.26 & 9.576 & 2.324 & 24.66 & 58.58 \\
+BayesCard & 2.729 & 2.192 & 1.289 & 4.837 & 14.57 \\
+DuckDB & 0.247 & 0.234 & 183.74 & 123422 & 523970 \\
+PostgreSQL & 0.111 & 0.104 & 2.349 & 15.28 & 40.09 \\
+DeepDB (RDC) & 1.401 & 1.341 & 1.241 & 5.161 & 35.27 \\
+DeepDB (Python) & 4.365 & 4.028 & 1.201 & 5.164 & 35.28 \\
+PRICE & 10.36 & 9.875 & 2.854 & 8.499 & 11.25 \\
+Wander Join & 111.73 & 105.31 & 1.218 & 11004 & 515962 \\
+LpBound & 9.706 & 9.282 & 6.501 & 200.66 & 1733.96 \\
+DeepDB (rel.) & 4.741 & 4.319 & 1.263 & 3.847 & 23.86 \\
+\midrule
+\multicolumn{6}{l}{\textbf{Financial}}\\*
+\midrule
+\label{tab:accuracy-financial}
+CC & 0.032 & 0.032 & 1.015 & 1.267 & 1.898 \\
+Serial V-optimal (F,F) & 0.039 & 0.041 & 1.025 & 1.560 & 101.00 \\
+FactorJoin & 3.167 & 2.489 & 2.522 & 237.10 & 597.02 \\
+TKHist & 0.564 & 0.554 & 1.227 & 3.321 & 19.70 \\
+BayesCard & 2.371 & 1.936 & 1.044 & 11.76 & 12.37 \\
+DuckDB & 0.170 & 0.173 & 6.439 & 136.04 & 454.91 \\
+PostgreSQL & 0.070 & 0.069 & 1.130 & 2.741 & 20.14 \\
+DeepDB (rel.) & 2.102 & 1.672 & 1.018 & 1.443 & 108.46 \\
+PRICE & 8.511 & 8.444 & 1.371 & 4.729 & 57.53 \\
+Wander Join & 100.57 & 100.50 & 1.004 & 1.018 & 1.074 \\
+LpBound & 12.26 & 13.47 & 2.117 & 29.86 & 17921 \\
+\bottomrule\end{tabular}}\end{table*}
+% SKEW_ACCURACY_START
+\clearpage
+\begin{table*}[p]\centering\small
+\ContinuedFloat
+\caption{Full-query estimation latency and q-error (continued): SKEW, seed 17, $\rho=0.95$, $\beta=0.5$. CE includes the common SQL frontend and backend estimation; each query uses the median of three calls after one warmup. Q-error quantiles pool the three observations per successful query. This is a separate timing cohort. All measured rows cover 64/64 queries except PRICE$^{\dagger}$ (62/64). PostgreSQL uses a fresh 27 November 2026 statistics snapshot. SKEW has no E2E results in Table~\ref{tab:e2e}.}\label{tab:accuracy-skew}
+\fitwidth{\textwidth}{\begin{tabular}{lrrrrr}\toprule
+ & \multicolumn{2}{c}{CE (ms)} & \multicolumn{3}{c}{q-error}\\
+Method & Mean & Median & P50 & P95 & P99\\\midrule
+\multicolumn{6}{l}{\textbf{SKEW (64 queries)}}\\*
+\midrule
+CC & 0.466 & 0.456 & 1.009 & 4.292 & 6.437 \\
+Serial V-optimal (F,F) & 0.470 & 0.450 & 6.285 & 99.48 & 195.93 \\
+FactorJoin (greedy200) & 2.628 & 2.627 & 3.882 & 15447 & 31534 \\
+FactorJoin optimized (greedy100) & 1.971 & 1.975 & 3.982 & 18367 & 39131 \\
+TKHist & 2.375 & 2.353 & 10.31 & 121.45 & 244.93 \\
+BayesCard & 3.226 & 3.151 & 9.479 & 117.45 & 242.57 \\
+DuckDB & 0.701 & 0.702 & 2.237 & 14583 & 29962 \\
+PostgreSQL & 0.640 & 0.629 & 9.650 & 121.14 & 245.33 \\
+DeepDB (rel.) & 2.266 & 2.243 & 9.496 & 119.25 & 239.26 \\
+PRICE$^{\dagger}$ & 13.38 & 12.94 & 10.82 & 170.65 & 351.70 \\
+Wander Join (1 ms) & 1.806 & 1.730 & 1.180 & 576.00 & 16299 \\
+Wander Join (10 ms) & 10.91 & 10.84 & 1.054 & 132.00 & 151.00 \\
+Wander Join (100 ms) & 101.06 & 101.00 & 1.014 & 87.70 & 151.00 \\
+LpBound & 7.683 & 7.889 & 10.57 & 88415 & 149465 \\
+\bottomrule\end{tabular}}\par\medskip
+\begin{minipage}{0.96\textwidth}\footnotesize $\dagger$ The original PRICE feature pipeline rejects two upper-end range predicates; its quantiles use the other 62 queries. FactorJoin optimized uses greedy100 and query-local parser/BN/intermediate-factor reuse; each call estimates only the full query and includes cache setup/teardown. All estimates match uncached inference on the same greedy100 model. The original greedy200 row is retained; these configurations differ in bin budget as well as inference setup. Wander Join rows are single calls at the indicated walk budgets, without a median-of-three ensemble. Model construction/loading and validation are excluded.\end{minipage}
+\end{table*}
+\clearpage
+% SKEW_ACCURACY_END
